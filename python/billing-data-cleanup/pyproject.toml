@@ -1,0 +1,32 @@
+[project]
+name = "billing-cleanup"
+version = "1.0.0"
+description = "Cleans messy medical billing exports into validated, analysis-ready tables (pandas)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "pyarrow>=16", "pyyaml>=6"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib>=3.8", "ipykernel>=6.29", "nbconvert>=7.16", "nbformat>=5.10"]
+
+[project.scripts]
+billing-cleanup = "billing_cleanup.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "numpy>=1.26"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/billing_cleanup"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

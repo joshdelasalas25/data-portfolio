@@ -1,0 +1,40 @@
+# Rebuilds each SQL warehouse on every change and on a schedule. A failed data check fails that project's job.
+name: sql
+
+on:
+  push:
+    paths: ["sql/**", ".github/workflows/sql.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 11 * * 1-5"   # weekdays, before the business day starts
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false        # one project's failed check doesn't cancel the others
+      matrix:
+        project: [billing-reconciliation, customer-acquisition-cost, call-center-agent-kpis]
+    defaults:
+      run:
+        working-directory: sql/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install DuckDB CLI
+        run: |
+          curl -fsSL https://install.duckdb.org | sh
+          echo "$HOME/.duckdb/cli/latest" >> "$GITHUB_PATH"
+
+      - name: Run pipeline
+        run: duckdb warehouse.duckdb -c ".read run_all.sql"
+
+      - name: Show check results
+        if: always()
+        run: duckdb warehouse.duckdb -c "SELECT * FROM ops.check_results"
+
+      - name: Upload Power BI files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-powerbi
+          path: sql/${{ matrix.project }}/output/

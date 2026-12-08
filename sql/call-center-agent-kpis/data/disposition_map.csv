@@ -1,0 +1,15 @@
+raw_label,disposition,is_contact,is_qualified
+NO ANSWER,No Answer,False,False
+VOICEMAIL,Voicemail,False,False
+VM LEFT,Voicemail,False,False
+BUSY,Busy,False,False
+WRONG NUMBER,Wrong Number,False,False
+WRONG #,Wrong Number,False,False
+NOT INTERESTED,Not Interested,True,False
+NOT INTRESTED,Not Interested,True,False
+CALLBACK REQUESTED,Callback Requested,True,False
+CALL BACK,Callback Requested,True,False
+DNC,Do Not Call,True,False
+DO NOT CALL,Do Not Call,True,False
+QUALIFIED,Qualified,True,True
+QUALIFIED - APPT REQUESTED,Qualified,True,True

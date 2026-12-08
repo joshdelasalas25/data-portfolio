@@ -1,0 +1,7 @@
+payer_id,payer_name,payer_type
+P01,Summit Health Plan,Commercial
+P02,Keystone Mutual,Commercial
+P03,Harbor Health Insurance,Commercial
+P04,Medicare,Medicare
+P05,State Medicaid,Medicaid
+P06,Pioneer Care PPO,Commercial

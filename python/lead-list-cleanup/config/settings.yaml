@@ -1,0 +1,41 @@
+# Local settings. For production, copy to config/settings.prod.yaml (git-ignored) and run with
+# PIPELINE_CONFIG=config/settings.prod.yaml. Paths can also be set with PIPELINE_RAW_DIR, etc.
+
+paths:
+  raw_dir: data/raw                # list exports land here
+  clean_dir: data/clean            # master contact list and analysis tables for Power BI
+  quarantine_dir: data/quarantine  # rejected rows, merge audit, run report
+
+# One block per lead source. To add a source, add a block: map its columns to the standard names.
+# priority: when two sources disagree on a field, the lower number wins.
+sources:
+  crm:
+    file: crm_contacts.csv
+    priority: 1
+    columns: {record_id: contact_id, full_name: full_name, email: email, phone: phone, company: account,
+              title: title, lifecycle_stage: lifecycle_stage}
+  trade_show:
+    file: trade_show.csv
+    priority: 2
+    columns: {full_name: name, email: email, phone: phone_number, company: company_name, title: title, notes: notes}
+  vendor_list:
+    file: vendor_list.csv
+    priority: 3
+    columns: {first_name: First Name, last_name: Last Name, email: Email Address, phone: Phone, company: Company,
+              title: Job Title, industry: Industry, employees: Employees, state: State}
+  linkedin:
+    file: linkedin_export.csv
+    priority: 4
+    columns: {first_name: first_name, last_name: last_name, email: email, company: company, title: headline,
+              profile_url: profile_url}
+
+suppression_file: suppression.csv  # unsubscribes and bounces; CRM customers are suppressed too
+outreach_file: outreach_log.csv    # one row per contacted lead, read by the response analysis
+
+# Test and placeholder values that mean "not a real contact".
+junk_email_domains: [test.com, example.com]
+junk_names: [test, sample, "n/a", info, unknown]
+
+thresholds:
+  max_reject_rate: 0.01            # a source rejecting over 1% of rows fails the run
+  max_no_email_rate: 0.10          # warn when over 10% of people have no usable email

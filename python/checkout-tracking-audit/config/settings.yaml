@@ -1,0 +1,15 @@
+# Local settings. For production, copy to config/settings.prod.yaml (git-ignored) and run with
+# PIPELINE_CONFIG=config/settings.prod.yaml. Paths can also be set with PIPELINE_RAW_DIR, etc.
+
+paths:
+  raw_dir: data/raw                # exports land here: Ads Manager, product analytics, billing
+  output_dir: data/output          # reconciliation tables for Power BI
+  quarantine_dir: data/quarantine  # rejected rows, removed duplicate events, run report
+
+audit:
+  dedupe_seconds: 60               # a second checkout event from the same user inside this window is a double fire
+  click_window_days: 7             # Ads Manager's default click attribution window
+
+thresholds:
+  max_reject_rate: 0.01            # a source rejecting over 1% of rows fails the run
+  max_meta_overcount: 2.0          # warn when Ads Manager reports over 2x the purchases billing can confirm

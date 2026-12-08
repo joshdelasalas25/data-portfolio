@@ -1,0 +1,32 @@
+# Lints, tests and runs each Python pipeline on every change. A failed validation check fails that project's job.
+name: python
+
+on:
+  push:
+    paths: ["python/**", ".github/workflows/python.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {project: billing-data-cleanup, command: billing-cleanup, output: data/clean}
+          - {project: checkout-tracking-audit, command: checkout-audit, output: data/output}
+          - {project: lead-list-cleanup, command: lead-cleanup, output: data/clean}
+    defaults:
+      run:
+        working-directory: python/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra analysis
+      - run: uv run ruff check src tests
+      - run: uv run pytest -q
+      - run: uv run ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-tables
+          path: python/${{ matrix.project }}/${{ matrix.output }}/

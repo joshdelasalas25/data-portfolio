@@ -1,0 +1,15 @@
+# private build helpers and old drafts
+_tools/
+_archive/
+
+# local environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# real-data configs never get committed
+**/config/settings.prod.yaml
+.env

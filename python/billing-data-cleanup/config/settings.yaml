@@ -1,0 +1,15 @@
+# Local settings. For production, copy to config/settings.prod.yaml (git-ignored) and run with
+# PIPELINE_CONFIG=config/settings.prod.yaml. Paths can also be set with PIPELINE_RAW_DIR, etc.
+
+paths:
+  raw_dir: data/raw               # extracts land here
+  clean_dir: data/clean           # typed tables for Power BI
+  quarantine_dir: data/quarantine # rejected rows and the run report
+  reference_dir: reference        # payer alias table
+
+# Every date format seen in the exports, tried in this order.
+date_formats: ["%Y-%m-%d", "%m/%d/%Y", "%d-%b-%Y"]
+
+thresholds:
+  max_reject_rate: 0.03           # a table rejecting over 3% of rows fails the run
+  max_unmatched_rate: 0.01        # warn when over 1% of payments match no claim
