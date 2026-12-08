@@ -13,3 +13,7 @@ __pycache__/
 # real-data configs never get committed
 **/config/settings.prod.yaml
 .env
+
+# local Claude Code instructions (name employers, so never committed)
+CLAUDE.md
+.claude/
