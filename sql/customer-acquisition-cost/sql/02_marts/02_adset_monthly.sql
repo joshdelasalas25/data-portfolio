@@ -1,62 +1,70 @@
 -- Monthly performance per Meta ad set. Signups and customers are counted by signup month,
 -- so each month's spend is matched to the people it brought in.
+SET NOCOUNT ON;
 
-CREATE OR REPLACE TABLE marts.adset_monthly AS
+DROP TABLE IF EXISTS build.adset_monthly, build.kpi_monthly;
+
 WITH spend AS (
     SELECT
-        date_trunc('month', spend_date)::DATE AS month,
+        DATETRUNC(month, spend_date) AS [month],
         campaign_name,
         adset_name,
-        sum(spend)       AS spend,
-        sum(impressions) AS impressions,
-        sum(clicks)      AS clicks
+        SUM(spend)       AS spend,
+        SUM(impressions) AS impressions,
+        SUM(clicks)      AS clicks
     FROM staging.meta_ads
-    GROUP BY 1, 2, 3
+    GROUP BY DATETRUNC(month, spend_date), campaign_name, adset_name
 ),
 acquired AS (
     SELECT
-        signup_month AS month,
+        signup_month AS [month],
         campaign_name,
         adset_name,
-        count(*)                                           AS signups,
-        count(*) FILTER (WHERE activated_at IS NOT NULL)   AS activated,
-        count(*) FILTER (WHERE is_customer)                AS customers
-    FROM marts.fct_users
+        COUNT(*)                                           AS signups,
+        COUNT(CASE WHEN activated_at IS NOT NULL THEN 1 END) AS activated,
+        COUNT(CASE WHEN is_customer = 1 THEN 1 END)        AS customers
+    FROM build.fct_users
     WHERE channel = 'Meta Ads'
-    GROUP BY 1, 2, 3
+    GROUP BY signup_month, campaign_name, adset_name
 )
 SELECT
-    s.month,
+    s.[month],
     s.campaign_name,
     s.adset_name,
     s.spend,
     s.impressions,
     s.clicks,
-    coalesce(a.signups, 0)                                   AS signups,
-    coalesce(a.activated, 0)                                 AS activated,
-    coalesce(a.customers, 0)                                 AS customers,
-    round(s.spend / nullif(s.impressions, 0) * 1000, 2)      AS cpm,
-    round(s.clicks / nullif(s.impressions, 0), 4)            AS ctr,
-    round(s.spend / nullif(a.signups, 0), 2)                 AS cost_per_signup,
-    round(s.spend / nullif(a.customers, 0), 2)               AS cac
+    COALESCE(a.signups, 0)                                              AS signups,
+    COALESCE(a.activated, 0)                                            AS activated,
+    COALESCE(a.customers, 0)                                            AS customers,
+    -- ratios in float: SQL Server's decimal division can drop scale on large sums
+    ROUND(CAST(s.spend AS float) / NULLIF(s.impressions, 0) * 1000, 2)  AS cpm,
+    ROUND(CAST(s.clicks AS float) / NULLIF(s.impressions, 0), 4)        AS ctr,
+    ROUND(CAST(s.spend AS float) / NULLIF(a.signups, 0), 2)             AS cost_per_signup,
+    ROUND(CAST(s.spend AS float) / NULLIF(a.customers, 0), 2)           AS cac
+INTO build.adset_monthly
 FROM spend AS s
-LEFT JOIN acquired AS a USING (month, campaign_name, adset_name);
+LEFT JOIN acquired AS a
+    ON  a.[month] = s.[month]
+    AND a.campaign_name = s.campaign_name
+    AND a.adset_name = s.adset_name;
 
 -- Company-level month view for the Power BI overview page.
-CREATE OR REPLACE TABLE marts.kpi_monthly AS
 WITH months AS (
-    SELECT unnest(range(DATE '2025-01-01', DATE '2026-01-01', INTERVAL 1 MONTH))::DATE AS month
+    SELECT DATEADD(month, value, CAST('2025-01-01' AS date)) AS [month] FROM GENERATE_SERIES(0, 11)
 )
 SELECT
-    m.month,
-    (SELECT sum(spend) FROM staging.meta_ads WHERE date_trunc('month', spend_date) = m.month)          AS ad_spend,
-    (SELECT count(*) FROM marts.fct_users WHERE signup_month = m.month)                                AS signups,
-    (SELECT count(*) FROM marts.fct_users WHERE date_trunc('month', subscribed_at) = m.month)          AS new_customers,
+    m.[month],
+    (SELECT SUM(spend) FROM staging.meta_ads WHERE DATETRUNC(month, spend_date) = m.[month])          AS ad_spend,
+    (SELECT COUNT(*) FROM build.fct_users WHERE signup_month = m.[month])                              AS signups,
+    (SELECT COUNT(*) FROM build.fct_users WHERE DATETRUNC(month, subscribed_at) = m.[month])           AS new_customers,
     -- subscribers still active on the last day of the month
-    (SELECT count(*) FROM staging.subscriptions
-      WHERE started_at < m.month + INTERVAL 1 MONTH
-        AND (canceled_at IS NULL OR canceled_at >= m.month + INTERVAL 1 MONTH))                         AS active_subscribers,
-    (SELECT sum(amount) FROM staging.payments
-      WHERE status = 'succeeded' AND date_trunc('month', charged_at) = m.month)                        AS revenue,
-    (SELECT sum(cost_usd) FROM staging.ai_usage WHERE date_trunc('month', usage_date) = m.month)       AS ai_cost
+    (SELECT COUNT(*) FROM staging.subscriptions
+      WHERE started_at < DATEADD(month, 1, m.[month])
+        AND (canceled_at IS NULL OR canceled_at >= DATEADD(month, 1, m.[month])))                      AS active_subscribers,
+    (SELECT SUM(amount) FROM staging.payments
+      WHERE status = 'succeeded' AND DATETRUNC(month, charged_at) = m.[month])                        AS revenue,
+    (SELECT SUM(cost_usd) FROM staging.ai_usage WHERE DATETRUNC(month, usage_date) = m.[month])       AS ai_cost
+INTO build.kpi_monthly
 FROM months AS m;
+GO

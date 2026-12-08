@@ -6,10 +6,10 @@ Matches every insurance claim to the payments received and the contract rate, th
 
 | | |
 |---|---|
-| **Built with** | SQL (DuckDB) |
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
 | **Data** | 6,150 claim rows and 5,819 payment lines, synthetic |
 | **Output** | 7 reporting tables, ready for Power BI |
-| **Runs in** | under 1 second, one command |
+| **Runs in** | a few seconds, one command |
 
 ## The problem
 
@@ -28,10 +28,10 @@ The team needs to know which claims were paid correctly, which were not, and how
 A SQL pipeline that loads the raw files, cleans them, reconciles them and checks its own work before publishing anything.
 
 1. **Load.** Every file lands as text, so a bad value can't crash the load.
-2. **Clean.** Reusable SQL functions (macros) parse dates, money and IDs. Payer names map to one ID through a lookup table. Exact duplicate rows are removed. Rows that can't be used go to a quarantine table with the reason and the original row.
+2. **Clean.** Reusable SQL functions parse dates, money and IDs. Payer names map to one ID through a lookup table. Exact duplicate rows are removed. Rows that can't be used go to a quarantine table with the reason and the original row.
 3. **Reconcile.** Each claim is priced against the payer's contract rate, matched to its payments and given one status: paid as expected, denied, underpaid, overpaid, duplicate payment or unpaid.
-4. **Check.** Eight data checks run on every build. If a blocking check fails, the run stops and the last good output stays in place.
-5. **Export.** Star-schema tables (facts and dimensions) go out as Parquet for Power BI.
+4. **Check.** Eight data checks run on every build. If a blocking check fails, the run stops and Power BI keeps reading the last good tables.
+5. **Publish.** Tables are built in a `build` schema and, once the checks pass, moved into `marts` in one transaction. Power BI reads `marts`: a star schema of facts and dimensions.
 
 ## What it found
 
@@ -69,12 +69,16 @@ Of 6,150 raw claim rows, 120 were exact duplicates and 30 were quarantined, leav
 The date parser tries each known format in a fixed order, so `03/04/2025` always means March 4 and an impossible date like `2025-13-45` is caught:
 
 ```sql
-CREATE OR REPLACE MACRO parse_date(s) AS
-    coalesce(
-        try_strptime(clean_text(s), '%Y-%m-%d'),
-        try_strptime(clean_text(s), '%m/%d/%Y'),
-        try_strptime(clean_text(s), '%d-%b-%Y')
-    )::DATE;
+-- Style 23 = yyyy-mm-dd, 101 = mm/dd/yyyy, 106 = dd mon yyyy.
+CREATE FUNCTION dbo.parse_date (@s nvarchar(4000))
+RETURNS date WITH SCHEMABINDING AS
+BEGIN
+    RETURN COALESCE(
+        TRY_CONVERT(date, dbo.clean_text(@s), 23),
+        TRY_CONVERT(date, dbo.clean_text(@s), 101),
+        TRY_CONVERT(date, REPLACE(dbo.clean_text(@s), '-', ' '), 106)
+    );
+END;
 ```
 
 ## How the reconciliation works
@@ -83,11 +87,11 @@ Payments are rolled up per claim first, then joined to the claim and its contrac
 
 ```sql
 CASE
-    WHEN remit_count = 0                                                       THEN 'Unpaid'
-    WHEN positive_payments > 1                                                 THEN 'Duplicate payment'
-    WHEN paid_amount = 0 AND expected_payer_paid > getvariable('variance_tolerance') THEN 'Denied'
-    WHEN paid_amount < expected_payer_paid - getvariable('variance_tolerance') THEN 'Underpaid'
-    WHEN paid_amount > expected_payer_paid + getvariable('variance_tolerance') THEN 'Overpaid'
+    WHEN j.remit_count = 0                                                  THEN 'Unpaid'
+    WHEN j.positive_payments > 1                                            THEN 'Duplicate payment'
+    WHEN j.paid_amount = 0 AND j.expected_payer_paid > cfg.variance_tolerance THEN 'Denied'
+    WHEN j.paid_amount < j.expected_payer_paid - cfg.variance_tolerance     THEN 'Underpaid'
+    WHEN j.paid_amount > j.expected_payer_paid + cfg.variance_tolerance     THEN 'Overpaid'
     ELSE 'Paid as expected'
 END AS reconciliation_status
 ```
@@ -98,42 +102,49 @@ Full logic: [`sql/02_marts/02_fct_claim_reconciliation.sql`](sql/02_marts/02_fct
 
 ![Data checks](images/05_data_checks.png)
 
-The most important one is the tie-out: every dollar received has to land either on a claim or on the unmatched list, to the cent. If the gate finds a failed blocking check, `error()` stops the script before export:
+The most important one is the tie-out: every dollar received has to land either on a claim or on the unmatched list, to the cent. If the gate finds a failed blocking check, `THROW` stops the script before anything is published:
 
 ```sql
-SELECT CASE
-    WHEN count(*) > 0 THEN error('Blocking data checks failed: ' || string_agg(check_name, ', '))
-    ELSE 'all blocking checks passed'
-END
-FROM ops.check_results
-WHERE severity = 'error' AND failing_rows > 0;
+DECLARE @failed nvarchar(2000) =
+    (SELECT STRING_AGG(check_name, ', ') FROM ops.check_results WHERE severity = 'error' AND failing_rows > 0);
+
+IF @failed IS NOT NULL
+BEGIN
+    DECLARE @msg nvarchar(2048) = CONCAT('Blocking data checks failed: ', @failed);
+    THROW 50001, @msg, 1;
+END;
 ```
+
+Publishing then swaps the new tables into `marts` inside one transaction, so a report never sees half of one run and half of another.
 
 ## SQL skills shown
 
 - CTEs and multi-step transformations
 - Joins: left joins for matching, `NOT EXISTS` for the unmatched list, date-effective joins to the fee schedule
-- Window functions: `count(*) OVER (PARTITION BY ...)` to find reused IDs, `RANK()` for the scorecard, `LAG()` for month-over-month change
-- Conditional aggregation with `FILTER (WHERE ...)` and `CASE`
-- Reusable macros for cleaning, `try_cast` and `try_strptime` for safe typing
-- Parameterized runs with `SET VARIABLE` / `getvariable()`
-- Data quality checks with a blocking gate, a run log and a quarantine table
+- Window functions: `COUNT(*) OVER (PARTITION BY ...)` to find reused IDs, `ROW_NUMBER()` to pick the first payment, `RANK()` for the scorecard, `LAG()` for month-over-month change, `PERCENTILE_CONT` for medians
+- Conditional aggregation with `COUNT(CASE WHEN ...)`
+- Reusable scalar functions for cleaning, `TRY_CAST` and `TRY_CONVERT` with date styles for safe typing
+- `BULK INSERT` for loading CSV files, `FOR JSON` to keep each rejected row whole
+- Parameterized runs from a config table
+- Data quality checks with a blocking `THROW` gate, a run log and a quarantine table
+- Transactional publish with `ALTER SCHEMA ... TRANSFER`
 - Star schema output: `fct_claim_reconciliation`, `dim_payer`, `dim_provider`, `dim_date`
 
 ## Run it
 
-Needs the [DuckDB CLI](https://duckdb.org/docs/installation/) (`brew install duckdb` on Mac).
+Needs [Docker](https://docs.docker.com/get-docker/). SQL Server runs in a container; nothing else to install.
 
 ```bash
 git clone <this repo>
-cd billing-reconciliation
-duckdb warehouse.duckdb -c ".read run_all.sql"
+cd data-portfolio/sql
+docker compose up -d --wait            # SQL Server 2022, Developer edition
+./run.sh billing-reconciliation
 ```
 
-Results land in `output/`. To explore the tables:
+The tables land in the `billing_reconciliation` database. Connect with SSMS, Azure Data Studio or Power BI at `localhost,1433` (user `sa`, password in [`docker-compose.yml`](../docker-compose.yml)) and query:
 
-```bash
-duckdb warehouse.duckdb -c "SELECT * FROM marts.payer_scorecard ORDER BY denial_rank"
+```sql
+SELECT * FROM marts.payer_scorecard ORDER BY denial_rank;
 ```
 
 Run settings (reporting date, tolerance, reject threshold) live in [`sql/00_config.sql`](sql/00_config.sql).
@@ -147,14 +158,14 @@ sql/
   01_staging/                load as text, clean, quarantine
   02_marts/                  dimensions, claim fact, aging, unmatched list, scorecard
   03_checks/                 data checks and the blocking gate
-  04_export/                 Parquet and CSV for Power BI
+  04_publish/                move checked tables into marts in one transaction
 run_all.sql                  runs everything in order
 images/                      results from a real run of this repo
 ```
 
 ## Power BI
 
-Point Power BI at `output/`. Relationships: `fct_claim_reconciliation` to `dim_payer` (payer_id), `dim_provider` (provider_id) and `dim_date` (service_date to date). Mark `dim_date` as the date table.
+Connect Power BI to SQL Server (`localhost,1433`, database `billing_reconciliation`) and import the `marts` tables. Relationships: `fct_claim_reconciliation` to `dim_payer` (payer_id), `dim_provider` (provider_id) and `dim_date` (service_date to date). Mark `dim_date` as the date table.
 
 ## About the data
 

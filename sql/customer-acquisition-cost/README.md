@@ -6,10 +6,10 @@ Joins Meta Ads spend, product signups, subscriptions, payments and AI generation
 
 | | |
 |---|---|
-| **Built with** | SQL (DuckDB) |
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
 | **Data** | 1 year: 10,220 Meta Ads rows, 14,824 signups, 24,992 product events, 7,959 charges, 138,280 AI usage rows (synthetic) |
 | **Output** | 7 reporting tables, ready for Power BI |
-| **Runs in** | under 1 second, one command |
+| **Runs in** | a few seconds, one command |
 
 ## The problem
 
@@ -29,7 +29,7 @@ A SQL pipeline that joins all four sources at the user level and rolls them up b
 1. **Clean.** Spend parsed from text. Free-text UTM tags (`fb`, `IG`, `instagram`, blank) mapped to one channel, campaign and ad set. Checkout events that fired twice (client and server tag) removed with a window function.
 2. **Model.** One row per user (`fct_users`) with source, funnel steps, revenue, AI cost and gross profit. Monthly ad set performance, cohort retention, AI cost by provider and a company KPI table on top.
 3. **Unit economics.** CAC, margin per month, churn, LTV, LTV:CAC and payback per ad set, with subtotals from `GROUPING SETS`.
-4. **Check.** Nine data checks, including one that proves product analytics and billing agree on who bought. A failed blocking check stops the run before export.
+4. **Check.** Nine data checks, including one that proves product analytics and billing agree on who bought. A failed blocking check stops the run, and checked tables move into the `marts` schema Power BI reads in one transaction.
 
 ## What it found
 
@@ -66,13 +66,15 @@ The same models run on both providers. Running all `wan-video` traffic on the ch
 
 ```sql
 WITH with_prev AS (
-    SELECT *, lag(event_ts) OVER (PARTITION BY user_id, event_name ORDER BY event_ts, event_id) AS prev_ts
+    SELECT *, LAG(event_ts) OVER (PARTITION BY user_id, event_name ORDER BY event_ts, event_id) AS prev_ts
     FROM typed
 )
-SELECT event_id, user_id, event_name, event_ts
-FROM with_prev
-WHERE prev_ts IS NULL
-   OR date_diff('second', prev_ts, event_ts) > getvariable('dedupe_seconds');
+SELECT w.event_id, w.user_id, w.event_name, w.event_ts
+INTO staging.events
+FROM with_prev AS w
+CROSS JOIN ops.run_config AS cfg
+WHERE w.prev_ts IS NULL
+   OR DATEDIFF(second, w.prev_ts, w.event_ts) > cfg.dedupe_seconds;
 ```
 
 ![Dedupe example](images/07_dedupe_example.png)
@@ -100,24 +102,30 @@ The checks caught a real bug while I built this: AI cost rounded to the cent per
 ## SQL skills shown
 
 - Multi-source joins at the user level, then roll-ups by ad set, month and cohort
-- Window functions: `LAG()` for event deduplication
-- `GROUPING SETS` and `grouping()` for subtotals
-- Conditional aggregation with `FILTER (WHERE ...)`
-- Cohort analysis with `range()`, `CROSS JOIN` and date math
+- Window functions: `LAG()` for event deduplication, `ROW_NUMBER()` to pick the cheapest provider per model
+- `GROUPING SETS` and `GROUPING()` for subtotals
+- Conditional aggregation with `COUNT(CASE WHEN ...)` and `SUM(CASE WHEN ...)`
+- Cohort analysis with `GENERATE_SERIES`, `CROSS JOIN` and `DATEADD`
 - Correlated subqueries for a monthly KPI table
-- `arg_min()` to pick the cheapest provider per model
-- Parameterized runs, data checks with a blocking gate, a run log
+- `DATETRUNC` and ISO timestamp parsing with `TRY_CONVERT`
+- Parameterized runs from a config table, data checks with a blocking `THROW` gate, a run log, transactional publish
 - Star-schema style output for Power BI
 
 ## Run it
 
-Needs the [DuckDB CLI](https://duckdb.org/docs/installation/) (`brew install duckdb` on Mac).
+Needs [Docker](https://docs.docker.com/get-docker/). SQL Server runs in a container; nothing else to install.
 
 ```bash
 git clone <this repo>
-cd customer-acquisition-cost
-duckdb warehouse.duckdb -c ".read run_all.sql"
-duckdb warehouse.duckdb -c "SELECT * FROM marts.unit_economics ORDER BY ltv_to_cac DESC"
+cd data-portfolio/sql
+docker compose up -d --wait            # SQL Server 2022, Developer edition
+./run.sh customer-acquisition-cost
+```
+
+The tables land in the `customer_acquisition_cost` database. Connect with SSMS, Azure Data Studio or Power BI at `localhost,1433` (user `sa`, password in [`docker-compose.yml`](../docker-compose.yml)) and query:
+
+```sql
+SELECT * FROM marts.unit_economics ORDER BY ltv_to_cac DESC;
 ```
 
 Run settings (reporting date, dedupe window, card fee) live in [`sql/00_config.sql`](sql/00_config.sql).
@@ -131,14 +139,14 @@ sql/
   01_staging/             load as text, clean, map UTMs, dedupe events
   02_marts/               fct_users, ad set monthly, KPIs, retention, unit economics, AI cost
   03_checks/              data checks and the blocking gate
-  04_export/              Parquet and CSV for Power BI
+  04_publish/             move checked tables into marts in one transaction
 run_all.sql               runs everything in order
 images/                   results from a real run of this repo
 ```
 
 ## Power BI
 
-Point Power BI at `output/`. `fct_users` is the main fact table; slice it by channel, campaign, ad set, signup month and plan. `kpi_monthly` feeds the overview page and `unit_economics` the budget page.
+Connect Power BI to SQL Server (`localhost,1433`, database `customer_acquisition_cost`) and import the `marts` tables. `fct_users` is the main fact table; slice it by channel, campaign, ad set, signup month and plan. `kpi_monthly` feeds the overview page and `unit_economics` the budget page.
 
 ## About the data
 

@@ -1,24 +1,27 @@
 -- Subscription retention by start month. A cohort only counts toward month N once all of
 -- its members could have reached month N, so recent cohorts don't drag the curve down.
+SET NOCOUNT ON;
 
-CREATE OR REPLACE TABLE marts.cohort_retention AS
+DROP TABLE IF EXISTS build.cohort_retention;
+
 WITH subs AS (
-    SELECT date_trunc('month', started_at)::DATE AS cohort_month, started_at, canceled_at
+    SELECT CAST(DATETRUNC(month, started_at) AS date) AS cohort_month, started_at, canceled_at
     FROM staging.subscriptions
 ),
-offsets AS (
-    SELECT unnest(range(0, 12)) AS months_since_start
+counted AS (
+    SELECT
+        s.cohort_month,
+        o.value                                                                   AS months_since_start,
+        COUNT(*)                                                                  AS eligible,
+        COUNT(CASE WHEN s.canceled_at IS NULL
+                     OR s.canceled_at > DATEADD(month, o.value, s.started_at) THEN 1 END) AS still_subscribed
+    FROM subs AS s
+    CROSS JOIN GENERATE_SERIES(0, 11) AS o
+    CROSS JOIN ops.run_config AS cfg
+    WHERE DATEADD(month, o.value, s.started_at) <= cfg.as_of
+    GROUP BY s.cohort_month, o.value
 )
-SELECT
-    s.cohort_month,
-    o.months_since_start,
-    count(*)                                                                   AS eligible,
-    count(*) FILTER (
-        WHERE s.canceled_at IS NULL
-           OR s.canceled_at > s.started_at + to_months(o.months_since_start)
-    )                                                                          AS still_subscribed,
-    round(still_subscribed / eligible, 4)                                      AS retention
-FROM subs AS s
-CROSS JOIN offsets AS o
-WHERE s.started_at + to_months(o.months_since_start) <= getvariable('as_of')
-GROUP BY s.cohort_month, o.months_since_start;
+SELECT *, ROUND(CAST(still_subscribed AS float) / eligible, 4) AS retention
+INTO build.cohort_retention
+FROM counted;
+GO

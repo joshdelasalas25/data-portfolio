@@ -4,73 +4,77 @@
 --   monthly churn    = cancellations / paid months observed
 --   LTV              = margin per month / monthly churn
 --   payback          = CAC / margin per month
+SET NOCOUNT ON;
 
-CREATE OR REPLACE TABLE marts.unit_economics AS
+DROP TABLE IF EXISTS build.unit_economics;
+
 WITH spend AS (
-    SELECT campaign_name, adset_name, sum(spend) AS spend
+    SELECT campaign_name, adset_name, SUM(spend) AS spend
     FROM staging.meta_ads
-    GROUP BY 1, 2
+    GROUP BY campaign_name, adset_name
 ),
 users AS (
     SELECT
         channel,
         campaign_name,
         adset_name,
-        count(*)                                                         AS signups,
-        count(*) FILTER (WHERE is_customer)                              AS customers,
-        sum(paid_months)                                                 AS paid_months,
-        sum(net_revenue)                                                 AS net_revenue,
-        sum(ai_cost) FILTER (WHERE is_customer)                          AS customer_ai_cost,
-        coalesce(sum(ai_cost) FILTER (WHERE NOT is_customer), 0)         AS free_user_ai_cost,
-        count(*) FILTER (WHERE is_customer AND canceled_at IS NOT NULL)  AS cancellations
-    FROM marts.fct_users
-    GROUP BY 1, 2, 3
+        COUNT(*)                                                             AS signups,
+        COUNT(CASE WHEN is_customer = 1 THEN 1 END)                          AS customers,
+        SUM(paid_months)                                                     AS paid_months,
+        SUM(net_revenue)                                                     AS net_revenue,
+        SUM(CASE WHEN is_customer = 1 THEN ai_cost END)                      AS customer_ai_cost,
+        COALESCE(SUM(CASE WHEN is_customer = 0 THEN ai_cost END), 0)         AS free_user_ai_cost,
+        COUNT(CASE WHEN is_customer = 1 AND canceled_at IS NOT NULL THEN 1 END) AS cancellations
+    FROM build.fct_users
+    GROUP BY channel, campaign_name, adset_name
 ),
 segments AS (
-    SELECT u.*, coalesce(s.spend, 0) AS spend
+    SELECT u.*, COALESCE(s.spend, 0) AS spend
     FROM users AS u
-    LEFT JOIN spend AS s USING (campaign_name, adset_name)
+    LEFT JOIN spend AS s ON s.campaign_name = u.campaign_name AND s.adset_name = u.adset_name
 ),
 -- one row per ad set, plus a subtotal for all of Meta Ads and one for each channel
 rolled AS (
     SELECT
         channel,
-        CASE WHEN grouping(adset_name) = 1 THEN 'All ' || channel ELSE coalesce(adset_name, channel) END AS segment,
-        grouping(adset_name) = 1                   AS is_subtotal,
-        sum(spend)              AS spend,
-        sum(signups)            AS signups,
-        sum(customers)          AS customers,
-        sum(paid_months)        AS paid_months,
-        sum(net_revenue)        AS net_revenue,
-        sum(customer_ai_cost)   AS customer_ai_cost,
-        sum(free_user_ai_cost)  AS free_user_ai_cost,
-        sum(cancellations)      AS cancellations
+        CASE WHEN GROUPING(adset_name) = 1 THEN CONCAT('All ', channel) ELSE COALESCE(adset_name, channel) END AS segment,
+        CAST(GROUPING(adset_name) AS bit) AS is_subtotal,
+        SUM(spend)              AS spend,
+        SUM(signups)            AS signups,
+        SUM(customers)          AS customers,
+        SUM(paid_months)        AS paid_months,
+        SUM(net_revenue)        AS net_revenue,
+        SUM(customer_ai_cost)   AS customer_ai_cost,
+        SUM(free_user_ai_cost)  AS free_user_ai_cost,
+        SUM(cancellations)      AS cancellations
     FROM segments
     GROUP BY GROUPING SETS ((channel, campaign_name, adset_name), (channel))
 ),
 ratios AS (
     SELECT
         *,
-        (spend + free_user_ai_cost) / nullif(customers, 0)                AS cac,
-        (net_revenue - customer_ai_cost) / nullif(paid_months, 0)          AS margin_per_month,
-        cancellations / nullif(paid_months, 0)                             AS monthly_churn
+        CAST(spend + free_user_ai_cost AS float) / NULLIF(customers, 0)          AS cac,
+        CAST(net_revenue - customer_ai_cost AS float) / NULLIF(paid_months, 0)   AS margin_per_month,
+        CAST(cancellations AS float) / NULLIF(paid_months, 0)                    AS monthly_churn
     FROM rolled
     -- Organic has a single segment, so its ad-set row and subtotal are the same; keep one
-    WHERE NOT (channel = 'Organic' AND is_subtotal)
+    WHERE NOT (channel = 'Organic' AND is_subtotal = 1)
 )
 SELECT
     channel,
     segment,
     is_subtotal,
-    round(spend, 2)                                       AS spend,
+    ROUND(spend, 2)                                                   AS spend,
     signups,
     customers,
-    round(customers / signups, 4)                         AS signup_to_paid,
-    round(cac, 2)                                         AS cac,
-    round(customer_ai_cost / nullif(paid_months, 0), 2)   AS ai_cost_per_paid_month,
-    round(margin_per_month, 2)                            AS margin_per_month,
-    round(monthly_churn, 4)                               AS monthly_churn,
-    round(margin_per_month / nullif(monthly_churn, 0), 2) AS ltv,
-    round(margin_per_month / nullif(monthly_churn, 0) / nullif(cac, 0), 2) AS ltv_to_cac,
-    round(cac / nullif(margin_per_month, 0), 1)           AS payback_months
+    ROUND(CAST(customers AS float) / signups, 4)                      AS signup_to_paid,
+    ROUND(cac, 2)                                                     AS cac,
+    ROUND(CAST(customer_ai_cost AS float) / NULLIF(paid_months, 0), 2) AS ai_cost_per_paid_month,
+    ROUND(margin_per_month, 2)                                        AS margin_per_month,
+    ROUND(monthly_churn, 4)                                           AS monthly_churn,
+    ROUND(margin_per_month / NULLIF(monthly_churn, 0), 2)             AS ltv,
+    ROUND(margin_per_month / NULLIF(monthly_churn, 0) / NULLIF(cac, 0), 2) AS ltv_to_cac,
+    ROUND(cac / NULLIF(margin_per_month, 0), 1)                       AS payback_months
+INTO build.unit_economics
 FROM ratios;
+GO

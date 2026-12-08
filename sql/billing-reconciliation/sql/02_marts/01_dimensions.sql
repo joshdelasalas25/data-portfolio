@@ -1,27 +1,29 @@
 -- Dimensions for the Power BI star schema.
+SET NOCOUNT ON;
 
-CREATE OR REPLACE TABLE marts.dim_payer AS
-SELECT payer_id, payer_name, payer_type
-FROM staging.payers;
+DROP TABLE IF EXISTS build.dim_payer, build.dim_provider, build.dim_date;
 
-CREATE OR REPLACE TABLE marts.dim_provider AS
-SELECT provider_id, provider_name, specialty, state
-FROM staging.providers;
+SELECT payer_id, payer_name, payer_type INTO build.dim_payer FROM staging.payers;
+
+SELECT provider_id, provider_name, specialty, state INTO build.dim_provider FROM staging.providers;
 
 -- Calendar from the first service date to the as-of date. Power BI marks this as the date table.
-CREATE OR REPLACE TABLE marts.dim_date AS
+WITH days AS (
+    SELECT DATEADD(day, s.value, b.first_date) AS d
+    FROM (SELECT MIN(c.service_date) AS first_date, MAX(cfg.as_of_date) AS as_of_date
+          FROM staging.claims AS c CROSS JOIN ops.run_config AS cfg) AS b
+    CROSS APPLY GENERATE_SERIES(0, DATEDIFF(day, b.first_date, b.as_of_date)) AS s
+)
 SELECT
-    d::DATE                          AS date,
-    year(d)                          AS year,
-    quarter(d)                       AS quarter,
-    month(d)                         AS month_number,
-    strftime(d, '%b')                AS month_name,
-    strftime(d, '%Y-%m')             AS year_month,
-    date_trunc('month', d)::DATE     AS month_start,
-    isodow(d)                        AS iso_weekday,
-    isodow(d) IN (6, 7)              AS is_weekend
-FROM range(
-    (SELECT min(service_date) FROM staging.claims),
-    getvariable('as_of_date')::DATE + INTERVAL 1 DAY,
-    INTERVAL 1 DAY
-) AS t(d);
+    CAST(d AS date)                                       AS [date],
+    YEAR(d)                                               AS [year],
+    DATEPART(quarter, d)                                  AS [quarter],
+    MONTH(d)                                              AS month_number,
+    LEFT(DATENAME(month, d), 3)                           AS month_name,
+    CONVERT(char(7), d, 126)                              AS year_month,       -- yyyy-mm
+    DATETRUNC(month, CAST(d AS date))                     AS month_start,
+    (DATEPART(weekday, d) + @@DATEFIRST - 2) % 7 + 1      AS iso_weekday,      -- Monday = 1, whatever DATEFIRST is
+    CAST(CASE WHEN (DATEPART(weekday, d) + @@DATEFIRST - 2) % 7 + 1 IN (6, 7) THEN 1 ELSE 0 END AS bit) AS is_weekend
+INTO build.dim_date
+FROM days;
+GO

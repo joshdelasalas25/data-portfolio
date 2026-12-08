@@ -2,7 +2,7 @@
 
 Six projects that rebuild analytics work I did in production: three in SQL, three in Python. Each one runs end to end on synthetic data with the same structure and the same problems as the original, and each README is a short case study: the problem, what I built, what the analysis found, and how to run it.
 
-## SQL (DuckDB)
+## SQL (T-SQL on Microsoft SQL Server)
 
 | Project | What it does |
 |---|---|
@@ -22,8 +22,8 @@ Six projects that rebuild analytics work I did in production: three in SQL, thre
 
 - Raw exports load as text, get typed and cleaned explicitly, and every rejected row is kept with its reason.
 - Data checks run before anything is published. If a blocking check fails, the last good output stays in place.
-- Outputs are Parquet and CSV tables shaped for Power BI.
-- GitHub Actions runs every project on each push. Python projects are linted with ruff and tested with pytest against a planted answer key.
+- Outputs are shaped for Power BI: the SQL projects publish star-schema tables in SQL Server, and the Python projects write Parquet and CSV.
+- GitHub Actions runs every project on each push, the SQL ones against a SQL Server container. Python projects are linted with ruff and tested with pytest against a planted answer key.
 - The charts and tables in each README are screenshots of a real run.
 
 All names, companies, figures and records are synthetic.

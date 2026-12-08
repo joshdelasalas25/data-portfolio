@@ -1,6 +1,0 @@
-# rebuilt on every run
-warehouse.duckdb
-warehouse.duckdb.wal
-output/*
-!output/.gitkeep
-.DS_Store

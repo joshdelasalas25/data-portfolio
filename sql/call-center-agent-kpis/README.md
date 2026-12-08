@@ -6,10 +6,10 @@ Joins the dialer's call log, the phone system's login sessions, the CRM and QA r
 
 | | |
 |---|---|
-| **Built with** | SQL (DuckDB) |
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
 | **Data** | One quarter: 113,711 dialer rows, 2,770 login sessions, 33,308 CRM leads, 965 QA reviews, 22 agents (synthetic) |
 | **Output** | Call-level fact table, daily and weekly agent KPIs, a quarter scorecard, 3 lead funnel tables, ready for Power BI |
-| **Runs in** | under 1 second, one command |
+| **Runs in** | under a minute, one command |
 
 ## The problem
 
@@ -29,7 +29,7 @@ A SQL pipeline that cleans the four exports and joins them at the call, day, wee
 1. **Clean.** Overlapping dialer exports deduplicated. US-format timestamps parsed. Agent IDs like `' a21'` normalized. Fourteen spellings of eight dispositions mapped to one label with contact and qualified flags. Missing logouts capped at shift end and flagged. QA scores typed as `85%` parsed.
 2. **Model.** A call-level fact table with attempt number and speed to lead, daily agent activity next to logged-in time, a weekly coaching view and a quarter scorecard with team and floor totals.
 3. **Score.** Dials per hour, contact rate, talk time, occupancy, qualification rate, the client's reject and close rate on each agent's leads, closed revenue per logged-in hour and QA score. Agents far from the floor median get a coaching flag.
-4. **Check.** Eleven data checks, including two that prove the dialer and the CRM agree on every qualified lead in both directions. A failed blocking check stops the run before export.
+4. **Check.** Eleven data checks, including two that prove the dialer and the CRM agree on every qualified lead in both directions. A failed blocking check stops the run, and checked tables move into the `marts` schema Power BI reads in one transaction.
 
 ## What it found
 
@@ -74,18 +74,18 @@ A broken row (no start time, a negative duration) goes to `ops.rejects` with its
 **Attempt number and speed to lead** come from window functions over each lead's calls:
 
 ```sql
-row_number() OVER (PARTITION BY c.lead_id ORDER BY c.call_ts, c.call_id) AS attempt_number,
-date_diff('minute', l.created_ts, min(c.call_ts) OVER (PARTITION BY c.lead_id)) AS minutes_to_first_dial,
+ROW_NUMBER() OVER (PARTITION BY c.lead_id ORDER BY c.call_ts, c.call_id) AS attempt_number,
+DATEDIFF(minute, l.created_ts, MIN(c.call_ts) OVER (PARTITION BY c.lead_id)) AS minutes_to_first_dial,
 ```
 
 **The weekly coaching view** puts week-over-week change, a 4-week rolling rate, team rank and floor quartile on each row:
 
 ```sql
-qualified_per_hour - lag(qualified_per_hour) OVER (PARTITION BY agent_id ORDER BY week_start) AS qph_change_wow,
-sum(qualified) OVER (PARTITION BY agent_id ORDER BY week_start ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)
-  / nullif(sum(contacts) OVER (PARTITION BY agent_id ORDER BY week_start ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 0),
-rank()   OVER (PARTITION BY team, week_start ORDER BY qualified_per_hour DESC) AS team_rank,
-ntile(4) OVER (PARTITION BY week_start ORDER BY qualified_per_hour DESC)       AS floor_quartile
+qualified_per_hour - LAG(qualified_per_hour) OVER (PARTITION BY agent_id ORDER BY week_start) AS qph_change_wow,
+CAST(SUM(qualified) OVER (PARTITION BY agent_id ORDER BY week_start ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) AS float)
+  / NULLIF(SUM(contacts) OVER (PARTITION BY agent_id ORDER BY week_start ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 0),
+RANK()   OVER (PARTITION BY team, week_start ORDER BY qualified_per_hour DESC)           AS team_rank,
+NTILE(4) OVER (PARTITION BY week_start ORDER BY qualified_per_hour DESC, agent_id)       AS floor_quartile
 ```
 
 ![Weekly view](images/06_agent_weekly_new_hire.png)
@@ -95,10 +95,10 @@ ntile(4) OVER (PARTITION BY week_start ORDER BY qualified_per_hour DESC)       A
 ```sql
 GROUP BY ROLLUP (p.team, (p.agent_id, p.agent_name))
 ...
-WHEN r.qualification_rate > f.med_qual * getvariable('flag_ratio')
- AND r.client_reject_rate > f.med_reject * 2                       THEN 'Qualifies leads the client rejects'
-WHEN r.dials_per_hour > f.med_dph * getvariable('flag_ratio')
- AND r.qualification_rate < f.med_qual / getvariable('flag_ratio') THEN 'Dials fast, qualifies little'
+WHEN r.qualification_rate > f.med_qual * cfg.flag_ratio
+ AND r.client_reject_rate > f.med_reject * 2                THEN 'Qualifies leads the client rejects'
+WHEN r.dials_per_hour > f.med_dph * cfg.flag_ratio
+ AND r.qualification_rate < f.med_qual / cfg.flag_ratio     THEN 'Dials fast, qualifies little'
 ```
 
 Full logic: [`sql/02_marts/`](sql/02_marts/)
@@ -112,23 +112,29 @@ The two `warn` rows are real findings from the data: 4 calls were placed just af
 ## SQL skills shown
 
 - Joining four systems at the call level, then rolling up by day, week and quarter
-- Window functions: `ROW_NUMBER()`, `LAG()`, `RANK()`, `NTILE()`, rolling frames with `ROWS BETWEEN`, running totals, `min() OVER` for per-lead values
-- `ROLLUP` and `grouping()` for team and floor totals
+- Window functions: `ROW_NUMBER()`, `LAG()`, `RANK()`, `NTILE()`, rolling frames with `ROWS BETWEEN`, running totals, `MIN() OVER` for per-lead values, `PERCENTILE_CONT` for medians
+- `ROLLUP` and `GROUPING()` for team and floor totals
 - `FULL OUTER JOIN` so logins without calls and calls without logins both show up
-- Conditional aggregation with `FILTER (WHERE ...)`, `bool_or()`, `median()`
-- Cleaning macros, a reference-table mapping, a quarantine table with reasons
-- Parameterized runs, data checks with a blocking gate, a run log
+- Conditional aggregation with `COUNT(CASE WHEN ...)`, `DATETRUNC(iso_week, ...)` for Monday weeks
+- Scalar cleaning functions, a reference-table mapping, a quarantine table with reasons
+- Parameterized runs from a config table, data checks with a blocking `THROW` gate, a run log, transactional publish
 - Output shaped for Power BI
 
 ## Run it
 
-Needs the [DuckDB CLI](https://duckdb.org/docs/installation/) (`brew install duckdb` on Mac).
+Needs [Docker](https://docs.docker.com/get-docker/). SQL Server runs in a container; nothing else to install.
 
 ```bash
 git clone <this repo>
-cd call-center-agent-kpis
-duckdb warehouse.duckdb -c ".read run_all.sql"
-duckdb warehouse.duckdb -c "SELECT * FROM marts.agent_scorecard"
+cd data-portfolio/sql
+docker compose up -d --wait            # SQL Server 2022, Developer edition
+./run.sh call-center-agent-kpis
+```
+
+The tables land in the `call_center_agent_kpis` database. Connect with SSMS, Azure Data Studio or Power BI at `localhost,1433` (user `sa`, password in [`docker-compose.yml`](../docker-compose.yml)) and query:
+
+```sql
+SELECT * FROM marts.agent_scorecard ORDER BY team, row_type, revenue_per_hour DESC;
 ```
 
 Run settings (shift end, reject limit, new-hire window, flag threshold) live in [`sql/00_config.sql`](sql/00_config.sql).
@@ -142,14 +148,14 @@ sql/
   01_staging/             load as text, dedupe, type, map labels, quarantine bad rows
   02_marts/               fct_calls, agent daily and weekly, scorecard, lead funnel
   03_checks/              data checks and the blocking gate
-  04_export/              Parquet and CSV for Power BI
+  04_publish/             move checked tables into marts in one transaction
 run_all.sql               runs everything in order
 images/                   results from a real run of this repo
 ```
 
 ## Power BI
 
-Point Power BI at `output/`. `fct_calls` is the main fact table, joined to `dim_agents`. `agent_weekly` feeds the coaching page, `agent_scorecard` the manager page, and the three funnel tables the dialing strategy page.
+Connect Power BI to SQL Server (`localhost,1433`, database `call_center_agent_kpis`) and import the `marts` tables. `fct_calls` is the main fact table, joined to `dim_agents`. `agent_weekly` feeds the coaching page, `agent_scorecard` the manager page, and the three funnel tables the dialing strategy page.
 
 ## About the data
 

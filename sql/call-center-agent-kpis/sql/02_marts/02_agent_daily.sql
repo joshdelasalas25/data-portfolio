@@ -1,32 +1,36 @@
 -- One row per agent per working day: time logged in (phone system) next to call activity (dialer).
 -- FULL OUTER JOIN so a day with logins and no calls, or calls and no login record, still shows up.
+SET NOCOUNT ON;
 
-CREATE OR REPLACE TABLE marts.agent_daily AS
+DROP TABLE IF EXISTS build.agent_daily;
+
 WITH logged AS (
-    SELECT agent_id, login_ts::DATE AS work_date, sum(date_diff('second', login_ts, logout_ts)) AS logged_seconds
+    SELECT agent_id, CAST(login_ts AS date) AS work_date, SUM(DATEDIFF(second, login_ts, logout_ts)) AS logged_seconds
     FROM staging.sessions
-    GROUP BY ALL
+    GROUP BY agent_id, CAST(login_ts AS date)
 ),
 activity AS (
     SELECT
         agent_id,
-        call_date                                          AS work_date,
-        count(*)                                           AS dials,
-        count(*) FILTER (WHERE is_contact)                 AS contacts,
-        count(*) FILTER (WHERE is_qualified)               AS qualified,
-        sum(talk_seconds) FILTER (WHERE is_contact)        AS contact_talk_seconds,
-        sum(handle_seconds)                                AS handle_seconds
-    FROM marts.fct_calls
-    GROUP BY ALL
+        call_date                                                  AS work_date,
+        COUNT(*)                                                   AS dials,
+        COUNT(CASE WHEN is_contact = 1 THEN 1 END)                 AS contacts,
+        COUNT(CASE WHEN is_qualified = 1 THEN 1 END)               AS qualified,
+        SUM(CASE WHEN is_contact = 1 THEN talk_seconds END)        AS contact_talk_seconds,
+        SUM(handle_seconds)                                        AS handle_seconds
+    FROM build.fct_calls
+    GROUP BY agent_id, call_date
 )
 SELECT
-    agent_id,
-    work_date,
-    coalesce(logged_seconds, 0)        AS logged_seconds,
-    coalesce(dials, 0)                 AS dials,
-    coalesce(contacts, 0)              AS contacts,
-    coalesce(qualified, 0)             AS qualified,
-    coalesce(contact_talk_seconds, 0)  AS contact_talk_seconds,
-    coalesce(handle_seconds, 0)        AS handle_seconds
-FROM logged
-FULL OUTER JOIN activity USING (agent_id, work_date);
+    COALESCE(g.agent_id, a.agent_id)     AS agent_id,
+    COALESCE(g.work_date, a.work_date)   AS work_date,
+    COALESCE(g.logged_seconds, 0)        AS logged_seconds,
+    COALESCE(a.dials, 0)                 AS dials,
+    COALESCE(a.contacts, 0)              AS contacts,
+    COALESCE(a.qualified, 0)             AS qualified,
+    COALESCE(a.contact_talk_seconds, 0)  AS contact_talk_seconds,
+    COALESCE(a.handle_seconds, 0)        AS handle_seconds
+INTO build.agent_daily
+FROM logged AS g
+FULL OUTER JOIN activity AS a ON a.agent_id = g.agent_id AND a.work_date = g.work_date;
+GO

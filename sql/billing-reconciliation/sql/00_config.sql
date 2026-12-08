@@ -1,20 +1,29 @@
 -- Run parameters. Change these, not the queries.
-SET VARIABLE as_of_date         = DATE '2026-01-31';  -- aging and "pending" are measured from here
-SET VARIABLE variance_tolerance = 0.50;               -- dollars; smaller differences count as paid in full
-SET VARIABLE max_reject_rate    = 0.03;               -- a table rejecting more than 3% of rows fails the run
-SET VARIABLE max_unmatched_rate = 0.01;               -- warn when over 1% of payments match no claim
+SET NOCOUNT ON;
 
-CREATE SCHEMA IF NOT EXISTS raw;
-CREATE SCHEMA IF NOT EXISTS staging;
-CREATE SCHEMA IF NOT EXISTS marts;
-CREATE SCHEMA IF NOT EXISTS ops;
+IF SCHEMA_ID('raw')     IS NULL EXEC ('CREATE SCHEMA raw');
+IF SCHEMA_ID('staging') IS NULL EXEC ('CREATE SCHEMA staging');
+IF SCHEMA_ID('build')   IS NULL EXEC ('CREATE SCHEMA build');    -- marts are built and checked here
+IF SCHEMA_ID('marts')   IS NULL EXEC ('CREATE SCHEMA marts');    -- what Power BI reads, replaced only by a passing run
+IF SCHEMA_ID('ops')     IS NULL EXEC ('CREATE SCHEMA ops');
+GO
 
--- One row per run, closed out by the export step. A run that dies mid-way stays 'running'.
-CREATE TABLE IF NOT EXISTS ops.run_log (
-    run_id      BIGINT,
-    started_at  TIMESTAMP,
-    finished_at TIMESTAMP,
-    status      VARCHAR
+DROP TABLE IF EXISTS ops.run_config;
+CREATE TABLE ops.run_config (
+    as_of_date         date          NOT NULL,   -- aging and "pending" are measured from here
+    variance_tolerance decimal(9, 2) NOT NULL,   -- dollars; smaller differences count as paid in full
+    max_reject_rate    decimal(9, 4) NOT NULL,   -- a table rejecting more than this share of rows fails the run
+    max_unmatched_rate decimal(9, 4) NOT NULL    -- warn when this share of payments match no claim
 );
-INSERT INTO ops.run_log
-SELECT coalesce(max(run_id), 0) + 1, current_timestamp, NULL, 'running' FROM ops.run_log;
+INSERT INTO ops.run_config VALUES ('2026-01-31', 0.50, 0.03, 0.01);
+
+-- One row per run, closed out by the publish step. A run that dies mid-way stays 'running'.
+IF OBJECT_ID('ops.run_log') IS NULL
+    CREATE TABLE ops.run_log (
+        run_id      int IDENTITY PRIMARY KEY,
+        started_at  datetime2(0) NOT NULL DEFAULT SYSUTCDATETIME(),
+        finished_at datetime2(0) NULL,
+        status      varchar(20)  NOT NULL DEFAULT 'running'
+    );
+INSERT INTO ops.run_log DEFAULT VALUES;
+GO
