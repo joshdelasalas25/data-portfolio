@@ -1,0 +1,9 @@
+Carrier Code,Carrier Name,Plan Code,Plan Name,Financial Class,Timely Filing Days
+SHP,Summit Health Plan,SHP01,Summit PPO,Commercial,180
+SHP,Summit Health Plan,SHP02,Summit HMO,Commercial,180
+KMU,Keystone Mutual,KMU01,Keystone Choice PPO,Commercial,180
+HHI,Harbor Health Insurance,HHI01,Harbor Open Access,Commercial,90
+MCR,Medicare,MCR01,Medicare Part B,Medicare,365
+MAD,Meridian Advantage,MAD01,Meridian Advantage HMO,Medicare Advantage,90
+MCD,State Medicaid,MCD01,State Medicaid FFS,Medicaid,90
+SELF,Self Pay,SELF,Self Pay,Self-pay,9999

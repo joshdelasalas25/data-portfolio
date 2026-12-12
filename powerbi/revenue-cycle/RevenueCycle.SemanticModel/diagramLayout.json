@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1514.7079890187565,
+            "y": 542.13153015401883
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "fe816e91-8548-47d5-93be-f421597c0e47",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 765.71972448160409,
+            "y": 1158.2630603080377
+          },
+          "nodeIndex": "dim_adjustment_type",
+          "nodeLineageTag": "51973347-585b-47d1-b60f-c996d5e8369c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 993.51437360880982,
+            "y": 805.03552720601317
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "de15aab9-2d01-40ba-91c0-ed0e7405909b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 627.352068975342,
+            "y": 32.604742808117635
+          },
+          "nodeIndex": "dim_payer",
+          "nodeLineageTag": "6bff6271-ab40-4cf9-8d7b-555e1a57d72e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1280.7079890187565,
+            "y": 323.53840518864342
+          },
+          "nodeIndex": "dim_practice",
+          "nodeLineageTag": "5f8c84ac-7fc1-4012-8b3f-b333e968dd86",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 53.411970644776147,
+            "y": 571.12528481575089
+          },
+          "nodeIndex": "dim_procedure",
+          "nodeLineageTag": "add85209-bb58-49c8-a7d7-439ddf05c7f3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 144.19565505308674
+          },
+          "nodeIndex": "dim_provider",
+          "nodeLineageTag": "212e29e0-6dfe-4f14-a515-4d18a1dff311",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 914.31747676899249,
+            "y": 285.95898455382655
+          },
+          "nodeIndex": "dim_service_center",
+          "nodeLineageTag": "a724efe4-b295-4576-9b78-1c56110529e6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340.40779190074147,
+            "y": 303.5784541849323
+          },
+          "nodeIndex": "fct_ar_snapshot",
+          "nodeLineageTag": "29ccb949-4f76-49cb-b61c-4c7a9fb19516",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 627.31474965825714,
+            "y": 635.79306069296763
+          },
+          "nodeIndex": "fct_charges",
+          "nodeLineageTag": "408cc709-9d07-4c71-8529-039824afefae",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.00455625825964,
+            "y": -50
+          },
+          "nodeIndex": "fct_denials",
+          "nodeLineageTag": "9bb9847c-1d5e-44c7-9fc3-921f3b43ef8b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 479.67214140254407,
+            "y": 989.40585753868231
+          },
+          "nodeIndex": "fct_transactions",
+          "nodeLineageTag": "76c048c7-313f-4ae5-9787-81867e815a8a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1280.6491888020009,
+            "y": 503.70419393972406
+          },
+          "nodeIndex": "kpi_monthly",
+          "nodeLineageTag": "8e1b7b32-d4cf-4dda-addf-aac85384570a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

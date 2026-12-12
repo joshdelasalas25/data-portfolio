@@ -1,0 +1,199 @@
+table kpi_monthly
+	isHidden
+	lineageTag: 8e1b7b32-d4cf-4dda-addf-aac85384570a
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: b311fcb8-2839-48c6-82f6-edbe524b1f9d
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_end
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fffeaca6-3977-463b-b855-c442503122ce
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: ef92283f-cf49-4372-8ce4-f6758bcf18f7
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2118e9de-f027-488e-a75a-6872c2f32d2c
+		summarizeBy: sum
+		sourceColumn: charges
+
+	column receipts
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ba0675bd-05cb-41e3-844d-28ff99056cf0
+		summarizeBy: sum
+		sourceColumn: receipts
+
+	column contractual_adj
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c7208a54-1ef2-481d-92f9-a9435291f607
+		summarizeBy: sum
+		sourceColumn: contractual_adj
+
+	column other_adj
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 763a9487-6963-4531-b7e2-5d084a2ea584
+		summarizeBy: sum
+		sourceColumn: other_adj
+
+	column denial_writeoff
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8c5dc8ca-583b-486b-a4ba-b286b8aa10af
+		summarizeBy: sum
+		sourceColumn: denial_writeoff
+
+	column net_collection_rate
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 1d6bbf43-e248-4472-8181-3c3a18637cd2
+		summarizeBy: sum
+		sourceColumn: net_collection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_charge_lag_days
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 42002aa5-337d-4aad-9de3-6588abd9ff22
+		summarizeBy: sum
+		sourceColumn: median_charge_lag_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column adjudicated_lines
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97dbd663-9c4b-4b22-a234-63c7fbf79952
+		summarizeBy: sum
+		sourceColumn: adjudicated_lines
+
+	column denied_lines
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03447129-10b2-4caf-b865-5c15a26c9448
+		summarizeBy: sum
+		sourceColumn: denied_lines
+
+	column denial_rate
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: b6dd09b8-2629-4eab-974b-acd80e1d7a95
+		summarizeBy: sum
+		sourceColumn: denial_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ending_ar
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1ffbecb7-0e18-4c64-a1a9-104f6ad6f5b3
+		summarizeBy: sum
+		sourceColumn: ending_ar
+
+	column ins_ar
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c22e54f8-8c9d-47cf-ba7a-576c3f914726
+		summarizeBy: sum
+		sourceColumn: ins_ar
+
+	column patient_ar
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 113526ee-409a-4c07-9539-cae0f4559ae7
+		summarizeBy: sum
+		sourceColumn: patient_ar
+
+	column ar_over_90
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c0126c1c-a95c-48df-a65e-dd61c45ff0ea
+		summarizeBy: sum
+		sourceColumn: ar_over_90
+
+	column ins_ar_61_90
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6af130d6-b1a1-4e7e-9256-f129bcf27c25
+		summarizeBy: sum
+		sourceColumn: ins_ar_61_90
+
+	column days_in_ar
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 8bf7afab-b80a-4d8c-b80d-4a4f0bf90a98
+		summarizeBy: sum
+		sourceColumn: days_in_ar
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_ar_over_90
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 2af67ce9-8254-4ef4-8a4a-b6a3bb73317a
+		summarizeBy: sum
+		sourceColumn: pct_ar_over_90
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_ins_ar_61_90
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: be5e7e3e-d62d-4e15-8584-aa6191fed4ee
+		summarizeBy: sum
+		sourceColumn: pct_ins_ar_61_90
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\kpi_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"month_start", type date}, {"month_end", type date}, {"practice_code", type text}, {"charges", Currency.Type}, {"receipts", Currency.Type}, {"contractual_adj", Currency.Type}, {"other_adj", Currency.Type}, {"denial_writeoff", Currency.Type}, {"net_collection_rate", type number}, {"median_charge_lag_days", type number}, {"adjudicated_lines", Int64.Type}, {"denied_lines", Int64.Type}, {"denial_rate", type number}, {"ending_ar", Currency.Type}, {"ins_ar", Currency.Type}, {"patient_ar", Currency.Type}, {"ar_over_90", Currency.Type}, {"ins_ar_61_90", Currency.Type}, {"days_in_ar", type number}, {"pct_ar_over_90", type number}, {"pct_ins_ar_61_90", type number}}, "en-US"),
+				    Result = Data
+				in
+				    Result
+

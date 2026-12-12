@@ -10,6 +10,10 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
+# Power BI project local state: data cache and per-user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
 # real-data configs never get committed
 **/config/settings.prod.yaml
 .env

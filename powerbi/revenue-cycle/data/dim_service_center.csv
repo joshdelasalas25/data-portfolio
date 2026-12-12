@@ -1,0 +1,9 @@
+svc_cntr_code,svc_cntr_name,svc_cntr_class,practice_code,practice_name
+CVR-INF,Cedar Valley Infusion Suite,Infusion,CVR,Cedar Valley Rheumatology
+CVR-OFC,Cedar Valley Clinic,Office,CVR,Cedar Valley Rheumatology
+LKO-ASC,Lakeside Surgery Center,Surgery,LKO,Lakeside Orthopedics
+LKO-IMG,Lakeside Imaging,Imaging,LKO,Lakeside Orthopedics
+LKO-OFC,Lakeside Main Office,Office,LKO,Lakeside Orthopedics
+RIM-LAB,Riverbend Lab,Lab,RIM,Riverbend Internal Medicine
+RIM-NTH,Riverbend North Clinic,Office,RIM,Riverbend Internal Medicine
+RIM-OFC,Riverbend Clinic,Office,RIM,Riverbend Internal Medicine

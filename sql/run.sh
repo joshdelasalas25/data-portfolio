@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build one SQL project in the local SQL Server container.
 #   docker compose up -d --wait
-#   ./run.sh billing-reconciliation
+#   ./run.sh revenue-cycle
 set -euo pipefail
 
 project="${1:?usage: ./run.sh <project-folder>}"

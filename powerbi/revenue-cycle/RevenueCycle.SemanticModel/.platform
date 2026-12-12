@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RevenueCycle"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "84cce210-6daf-4e55-9a03-24067772e4b7"
+  }
+}

@@ -1,0 +1,166 @@
+table fct_denials
+	lineageTag: 9bb9847c-1d5e-44c7-9fc3-921f3b43ef8b
+
+	column charge_sid
+		dataType: int64
+		formatString: 0
+		lineageTag: 04485788-790f-414a-98bf-2fee9982db69
+		summarizeBy: sum
+		sourceColumn: charge_sid
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_number
+		dataType: string
+		lineageTag: e26f54cf-a3cf-4168-8ee0-00356b67cef5
+		summarizeBy: none
+		sourceColumn: claim_number
+
+	column denial_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f351be9f-8df9-41cd-9295-bed88b7912b3
+		summarizeBy: none
+		sourceColumn: denial_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column reason_code
+		dataType: string
+		isHidden
+		lineageTag: 2828ffc8-b966-436c-a850-f15286e7d562
+		summarizeBy: none
+		sourceColumn: reason_code
+
+	column reason_desc
+		dataType: string
+		lineageTag: 45c5aca0-7f3e-4909-b1f2-3320b4623d5b
+		summarizeBy: none
+		sourceColumn: reason_desc
+
+	column denial_group
+		dataType: string
+		lineageTag: 2adfd88c-db6e-4514-80a0-a2e38ef38dae
+		summarizeBy: none
+		sourceColumn: denial_group
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: 4313f081-8a84-4166-adaf-0ef501ba67a0
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: 0984b577-a337-4310-aa85-0f3ee9e3d19d
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column provider_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d27aac8-c159-4f85-a708-52b531c1bd2e
+		summarizeBy: none
+		sourceColumn: provider_id
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: 6e0cc060-3c6f-4adb-a065-0d4b831b1cd9
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column procedure_code
+		dataType: string
+		isHidden
+		lineageTag: 127db315-d16b-478c-91e7-8a53a16e3f6d
+		summarizeBy: none
+		sourceColumn: procedure_code
+
+	column service_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 427c8db0-525b-4284-8466-15d0ff54305f
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column denied_amount
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 63cb91f7-2104-4c69-a7bc-6c5826acf042
+		summarizeBy: sum
+		sourceColumn: denied_amount
+
+	column days_service_to_denial
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f212392-ea79-42aa-9204-5afa20a843ad
+		summarizeBy: sum
+		sourceColumn: days_service_to_denial
+
+	column outcome
+		dataType: string
+		lineageTag: 81f89bbc-0000-4255-9ddd-a4c51a35a210
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column resolved_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: db27d193-0d0a-4c2b-87a7-6d42a9b3fd75
+		summarizeBy: none
+		sourceColumn: resolved_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column open_age_days
+		dataType: int64
+		formatString: 0
+		lineageTag: fa18291a-d7c9-4465-bd23-02323597070a
+		summarizeBy: sum
+		sourceColumn: open_age_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_age_range
+		dataType: string
+		lineageTag: 154dbc53-b368-4d66-acf8-65299fbd5a51
+		summarizeBy: none
+		sourceColumn: open_age_range
+
+	column days_left_to_refile
+		dataType: int64
+		formatString: 0
+		lineageTag: 70f94405-9663-48e3-9f8b-100434a9561b
+		summarizeBy: sum
+		sourceColumn: days_left_to_refile
+
+	column at_filing_risk
+		dataType: boolean
+		lineageTag: 029f337c-b965-4788-b4c1-d3ddd9bd930a
+		summarizeBy: none
+		sourceColumn: at_filing_risk
+
+	column past_filing_limit
+		dataType: boolean
+		lineageTag: 3356f4f1-f9d0-4071-9543-e573e72f6dd7
+		summarizeBy: none
+		sourceColumn: past_filing_limit
+
+	partition fct_denials = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_denials.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"charge_sid", Int64.Type}, {"claim_number", type text}, {"denial_date", type date}, {"reason_code", type text}, {"reason_desc", type text}, {"denial_group", type text}, {"practice_code", type text}, {"svc_cntr_code", type text}, {"provider_id", Int64.Type}, {"plan_code", type text}, {"procedure_code", type text}, {"service_date", type date}, {"denied_amount", Currency.Type}, {"days_service_to_denial", Int64.Type}, {"outcome", type text}, {"resolved_date", type date}, {"open_age_days", Int64.Type}, {"open_age_range", type text}, {"days_left_to_refile", Int64.Type}, {"at_filing_risk", type logical}, {"past_filing_limit", type logical}}, "en-US"),
+				    Result = Data
+				in
+				    Result
+

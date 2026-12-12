@@ -1,0 +1,119 @@
+relationship fct_transactions__post_date
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_transactions.post_date
+	toColumn: dim_date.date
+
+relationship fct_transactions__service_date
+	isActive: false
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_transactions.service_date
+	toColumn: dim_date.date
+
+relationship fct_transactions__svc_cntr_code
+	fromColumn: fct_transactions.svc_cntr_code
+	toColumn: dim_service_center.svc_cntr_code
+
+relationship fct_transactions__provider_id
+	fromColumn: fct_transactions.provider_id
+	toColumn: dim_provider.provider_id
+
+relationship fct_transactions__plan_code
+	fromColumn: fct_transactions.plan_code
+	toColumn: dim_payer.plan_code
+
+relationship fct_transactions__procedure_code
+	fromColumn: fct_transactions.procedure_code
+	toColumn: dim_procedure.procedure_code
+
+relationship fct_transactions__gl_acct_tag
+	fromColumn: fct_transactions.gl_acct_tag
+	toColumn: dim_adjustment_type.gl_acct_tag
+
+relationship fct_charges__charge_post_date
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_charges.charge_post_date
+	toColumn: dim_date.date
+
+relationship fct_charges__service_date
+	isActive: false
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_charges.service_date
+	toColumn: dim_date.date
+
+relationship fct_charges__decision_date
+	isActive: false
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_charges.decision_date
+	toColumn: dim_date.date
+
+relationship fct_charges__svc_cntr_code
+	fromColumn: fct_charges.svc_cntr_code
+	toColumn: dim_service_center.svc_cntr_code
+
+relationship fct_charges__provider_id
+	fromColumn: fct_charges.provider_id
+	toColumn: dim_provider.provider_id
+
+relationship fct_charges__plan_code
+	fromColumn: fct_charges.plan_code
+	toColumn: dim_payer.plan_code
+
+relationship fct_charges__procedure_code
+	fromColumn: fct_charges.procedure_code
+	toColumn: dim_procedure.procedure_code
+
+relationship fct_ar_snapshot__month_end
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_ar_snapshot.month_end
+	toColumn: dim_date.date
+
+relationship fct_ar_snapshot__svc_cntr_code
+	fromColumn: fct_ar_snapshot.svc_cntr_code
+	toColumn: dim_service_center.svc_cntr_code
+
+relationship fct_ar_snapshot__provider_id
+	fromColumn: fct_ar_snapshot.provider_id
+	toColumn: dim_provider.provider_id
+
+relationship fct_ar_snapshot__plan_code
+	fromColumn: fct_ar_snapshot.plan_code
+	toColumn: dim_payer.plan_code
+
+relationship fct_ar_snapshot__procedure_code
+	fromColumn: fct_ar_snapshot.procedure_code
+	toColumn: dim_procedure.procedure_code
+
+relationship fct_denials__denial_date
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_denials.denial_date
+	toColumn: dim_date.date
+
+relationship fct_denials__svc_cntr_code
+	fromColumn: fct_denials.svc_cntr_code
+	toColumn: dim_service_center.svc_cntr_code
+
+relationship fct_denials__provider_id
+	fromColumn: fct_denials.provider_id
+	toColumn: dim_provider.provider_id
+
+relationship fct_denials__plan_code
+	fromColumn: fct_denials.plan_code
+	toColumn: dim_payer.plan_code
+
+relationship fct_denials__procedure_code
+	fromColumn: fct_denials.procedure_code
+	toColumn: dim_procedure.procedure_code
+
+relationship kpi_monthly__month_end
+	joinOnDateBehavior: datePartOnly
+	fromColumn: kpi_monthly.month_end
+	toColumn: dim_date.date
+
+relationship kpi_monthly__practice_code
+	fromColumn: kpi_monthly.practice_code
+	toColumn: dim_practice.practice_code
+
+relationship dim_service_center__practice_code
+	fromColumn: dim_service_center.practice_code
+	toColumn: dim_practice.practice_code
+

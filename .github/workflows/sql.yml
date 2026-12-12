@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false        # one project's failed check doesn't cancel the others
       matrix:
-        project: [billing-reconciliation, customer-acquisition-cost, call-center-agent-kpis]
+        project: [revenue-cycle, claim-follow-up, customer-acquisition-cost, call-center-agent-kpis]
     defaults:
       run:
         working-directory: sql

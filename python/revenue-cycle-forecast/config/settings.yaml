@@ -1,0 +1,32 @@
+# Local settings. For production, copy to config/settings.prod.yaml (git-ignored) and run with
+# PIPELINE_CONFIG=config/settings.prod.yaml. Paths can also be set with PIPELINE_RAW_DIR and PIPELINE_OUTPUT_DIR.
+
+paths:
+  raw_dir: data/raw               # base pull, daily drops in drops/, masters
+  output_dir: data/output         # tables, forecast, scores, run report
+
+as_of_date: "2025-12-31"          # last day of data; nothing may be dated after it
+base_extract_date: "2025-11-30"   # the date the base file was pulled (drops carry their date in the file name)
+
+# One ledger row = one activity on one charge. This key is what makes a re-exported row the same row.
+key_columns: ["Charge SID", "Chg Activity Cnt"]
+# The key the old script used. Balance1 changes every time a charge gets paid, so re-pulled rows looked new.
+legacy_key_columns: ["Practice Code", "Acct Nbr", "Date Post", "PaymentSID", "Charge SID", "Chg Activity Cnt",
+                     "Record Type Desc", "Balance1"]
+
+date_formats: ["%Y-%m-%d", "%m/%d/%Y"]   # every format seen in the exports, tried in order
+
+forecast:
+  max_lag_months: 9               # cash on a month's charges keeps arriving for about 9 months (patients, appeals)
+  curve_window_months: 12         # learn the payment pattern from the last 12 months of charges
+  horizon_months: 3               # forecast this far ahead
+  backtest_origins: 9             # rolling backtests: forecast from each of the last 9 month-ends
+
+risk:
+  train_end: "2025-06-30"         # fit on services up to here
+  test_end: "2025-09-30"          # score and measure on the next quarter (late-2025 claims are still in flight)
+  top_share: 0.10                 # the work list: the riskiest 10% of new charges
+
+thresholds:
+  max_reject_rate: 0.01           # a load rejecting over 1% of rows fails the run
+  min_test_auc: 0.60              # below this the risk model isn't worth acting on (warn)

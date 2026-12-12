@@ -1,0 +1,21 @@
+Procedure Code,Procedure Desc,Procedure Class Desc,Charge Per Unit
+99203,"Office visit, new patient, low",E&M,230.0
+99204,"Office visit, new patient, moderate",E&M,340.0
+99213,"Office visit, established, low",E&M,185.0
+99214,"Office visit, established, moderate",E&M,260.0
+20610,"Arthrocentesis/injection, major joint",Procedure,210.0
+96372,"Therapeutic injection, IM/SC",Procedure,60.0
+73721,MRI lower extremity joint,Imaging,1450.0
+72148,MRI lumbar spine,Imaging,1500.0
+73030,"X-ray shoulder, 2+ views",Imaging,140.0
+29881,Knee arthroscopy with meniscectomy,Surgery,5200.0
+29827,"Shoulder arthroscopy, rotator cuff repair",Surgery,7400.0
+80053,Comprehensive metabolic panel,Lab,60.0
+85025,Complete blood count,Lab,45.0
+83036,Hemoglobin A1c,Lab,55.0
+36415,Venipuncture,Lab,20.0
+96413,"Infusion, first hour",Infusion admin,520.0
+96365,"IV infusion, first hour",Infusion admin,310.0
+J1745,"Infliximab, 10 mg",Drug,95.0
+J2350,"Ocrelizumab, 1 mg",Drug,62.0
+J0897,"Denosumab, 1 mg",Drug,32.0

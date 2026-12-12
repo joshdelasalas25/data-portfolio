@@ -1,29 +1,51 @@
 # Data portfolio
 
-Six projects that rebuild analytics work I did in production: three in SQL, three in Python. Each one runs end to end on synthetic data with the same structure and the same problems as the original, and each README is a short case study: the problem, what I built, what the analysis found, and how to run it.
+Eight case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and one in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
 
 ## SQL (T-SQL on Microsoft SQL Server)
 
-| Project | What it does |
-|---|---|
-| [Medical billing reconciliation](sql/billing-reconciliation) | Matches every insurance claim to its payments and contract rate, then flags denied, short-paid, double-paid and unpaid claims with how long each dollar has been outstanding. |
-| [Customer acquisition cost](sql/customer-acquisition-cost) | Joins Meta Ads spend, signups, subscriptions, payments and AI generation cost to show which ad sets bring in customers worth more than they cost. |
-| [Call center agent KPIs](sql/call-center-agent-kpis) | Joins dialer logs, login sessions, CRM outcomes and QA reviews into one agent scorecard that measures what each agent's calls are worth. |
+1. **[Revenue cycle reporting](sql/revenue-cycle)**
+   - **Problem:** a medical billing export of 109,103 transactions had to become trusted reporting on charges, cash, A/R, denials and underpayments for three practices.
+   - **Found:** $2.76M of denials traced to their outcome, $737K still open. Net collection of 69% to 82% against a 95% target. One payer paid drug lines $62,031 below contract.
 
-## Python (pandas)
+2. **[Claim follow-up and collections](sql/claim-follow-up)**
+   - **Problem:** billers and collectors were ranked on notes and calls, and nobody could see which work brought in cash or which claims sat untouched.
+   - **Found:** the biller with the most actions (34 a day, 97% status notes) ranks last on cash. $127,394 of open claims need a rebill or appeal and have only had notes. Patient balances reached within 14 days were 74% collected, against 13% after 60 days.
 
-| Project | What it does |
-|---|---|
-| [Medical billing data cleanup](python/billing-data-cleanup) | Turns messy billing exports into validated tables, then finds where revenue is lost. |
-| [Checkout tracking audit](python/checkout-tracking-audit) | Reconciles Meta Ads Manager, product analytics and billing, which all count sales differently, and finds why each one is off. |
-| [Lead list cleanup and response analysis](python/lead-list-cleanup) | Merges four overlapping lead lists into one row per person, removes do-not-contact people, and measures which script, titles and lists got replies. |
+3. **[Customer acquisition cost](sql/customer-acquisition-cost)**
+   - **Problem:** ad spend, signups, billing and AI costs sat in four systems, so nobody could see what a customer cost to win or how long payback took.
+   - **Found:** $190 to win a customer, 8.8 months to pay it back. Two ad sets took a third of spend ($57,444) and returned less than they cost. Retargeting pricing-page visitors returned 5x.
 
-## How every project is built
+More SQL:
 
-- Raw exports load as text, get typed and cleaned explicitly, and every rejected row is kept with its reason.
-- Data checks run before anything is published. If a blocking check fails, the last good output stays in place.
-- Outputs are shaped for Power BI: the SQL projects publish star-schema tables in SQL Server, and the Python projects write Parquet and CSV.
-- GitHub Actions runs every project on each push, the SQL ones against a SQL Server container. Python projects are linted with ruff and tested with pytest against a planted answer key.
-- The charts and tables in each README are screenshots of a real run.
+- **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour.
+
+## Python (pandas, scikit-learn)
+
+1. **[Cash forecast and denial risk](python/revenue-cycle-forecast)**
+   - **Problem:** overlapping daily billing exports, loaded with a key that counted $43,475 of charges twice, plus a need to forecast cash and rank claims by denial risk.
+   - **Found:** every transaction kept once and every balance tied to the billing system. Next month's cash forecast within 4.7% in backtests, against 7.4% for a 3-month average. The riskiest 10% of claims were denied 2.2x as often as average.
+
+2. **[Checkout tracking audit](python/checkout-tracking-audit)**
+   - **Problem:** Meta Ads Manager, product analytics and billing each reported a different number of sales.
+   - **Found:** Ads Manager reported 2,465 purchases and billing confirms 910. 70 double-fired checkout events explain the analytics gap. The ad set Ads Manager put at $85 per purchase costs $344 per real sale.
+
+3. **[Lead list cleanup and response analysis](python/lead-list-cleanup)**
+   - **Problem:** four overlapping lead lists, with customers and unsubscribes mixed in, had to become one send list, and the team wanted to know what got replies.
+   - **Found:** 7,709 rows were 5,200 people, and 489 of them must not be emailed. The problem-first script got 19.9% positive replies, against 10.0% for the credentials-first script.
+
+## Power BI
+
+1. **[Revenue cycle executive dashboard](powerbi/revenue-cycle)**
+   - **Problem:** the owners of three practices needed to see each month whether billing was turning into cash, whether unpaid balances were aging, and which practice needed help first.
+   - **Found:** A/R over 90 days rose from 25% to 39% in 2025 while charges grew 10%. All three practices missed at least one target in December 2025. Every measure matches the SQL pipeline for all 72 practice months.
+
+## How the SQL and Python projects are built
+
+- One command runs it end to end. Data checks run before anything is published, and a failed blocking check keeps the last good output in place.
+- Rejected rows are kept with their reason.
+- Outputs are shaped for Power BI: SQL projects publish star-schema tables, Python projects write Parquet and CSV.
+- GitHub Actions runs every project on each push. Python projects are tested with pytest against a planted answer key.
+- Charts in each write-up come from a real run.
 
 All names, companies, figures and records are synthetic.

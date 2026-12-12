@@ -1,0 +1,47 @@
+table dim_service_center
+	lineageTag: a724efe4-b295-4576-9b78-1c56110529e6
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: afd44658-8140-4c0e-b497-051887d4248c
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column svc_cntr_name
+		dataType: string
+		lineageTag: ca00d10d-b53a-4fd1-b313-6f02ac61c30c
+		summarizeBy: none
+		sourceColumn: svc_cntr_name
+
+	column svc_cntr_class
+		dataType: string
+		lineageTag: 172c9302-2b54-425a-b34d-262b1ff63d7b
+		summarizeBy: none
+		sourceColumn: svc_cntr_class
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: e73086b9-b4be-4b17-9b08-bce6e1990fcd
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column practice_name
+		dataType: string
+		lineageTag: 81b6a99d-8411-4d6a-b9c5-6304caa310e9
+		summarizeBy: none
+		sourceColumn: practice_name
+
+	partition dim_service_center = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_service_center.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"svc_cntr_code", type text}, {"svc_cntr_name", type text}, {"svc_cntr_class", type text}, {"practice_code", type text}, {"practice_name", type text}}, "en-US"),
+				    Result = Data
+				in
+				    Result
+

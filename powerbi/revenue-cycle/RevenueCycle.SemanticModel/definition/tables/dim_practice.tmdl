@@ -1,0 +1,29 @@
+table dim_practice
+	lineageTag: 5f8c84ac-7fc1-4012-8b3f-b333e968dd86
+
+	column practice_code
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 2abb05ed-16cb-4df6-b706-fe8edd0dc5c8
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column practice_name
+		dataType: string
+		lineageTag: 038180c6-dc7e-4d43-9ada-38b576fb26e8
+		summarizeBy: none
+		sourceColumn: practice_name
+
+	partition dim_practice = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_service_center.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"practice_code", type text}, {"practice_name", type text}}, "en-US"),
+				    Result = Table.Distinct(Table.SelectColumns(Data, {"practice_code", "practice_name"}))
+				in
+				    Result
+

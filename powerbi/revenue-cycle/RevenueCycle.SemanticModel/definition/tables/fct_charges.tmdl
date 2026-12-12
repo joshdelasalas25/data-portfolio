@@ -1,0 +1,298 @@
+table fct_charges
+	lineageTag: 408cc709-9d07-4c71-8529-039824afefae
+
+	column charge_sid
+		dataType: int64
+		formatString: 0
+		lineageTag: eff21eb5-9264-41a8-957f-c82294e2d481
+		summarizeBy: sum
+		sourceColumn: charge_sid
+
+		annotation SummarizationSetBy = Automatic
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: 07a3b698-ca7d-479c-a6a5-82e14419c99e
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: ce19c0e5-50ba-4a7c-8153-4d5238751d70
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column provider_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76b8811d-c596-4b76-9f41-e81f3f3e49f6
+		summarizeBy: none
+		sourceColumn: provider_id
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: c5b1d76c-95a7-44f4-a256-98944ef8236b
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column procedure_code
+		dataType: string
+		isHidden
+		lineageTag: bf4d3cd9-d1f3-46b8-a76e-3f4d5d60eef3
+		summarizeBy: none
+		sourceColumn: procedure_code
+
+	column modifier
+		dataType: string
+		lineageTag: 1eda22fc-e16c-4ebc-9718-744fd525e69f
+		summarizeBy: none
+		sourceColumn: modifier
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: 79bf7d93-3baa-4490-81ab-22d391191ad7
+		summarizeBy: sum
+		sourceColumn: units
+
+	column service_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 92b23b2e-c4ca-4522-873c-d3f127d75ee3
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column charge_post_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b577086e-463b-4620-8710-025c759cb7fd
+		summarizeBy: none
+		sourceColumn: charge_post_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column charge_lag_days
+		dataType: int64
+		formatString: 0
+		lineageTag: e8b73fba-945c-477e-b006-c4165b77b6ea
+		summarizeBy: sum
+		sourceColumn: charge_lag_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_charge
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e54f95db-ea52-46e2-a2ea-999f08ad62c7
+		summarizeBy: sum
+		sourceColumn: gross_charge
+
+	column net_charge
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1f46c9c1-d3e8-4739-bedb-b8626d411351
+		summarizeBy: sum
+		sourceColumn: net_charge
+
+	column is_voided
+		dataType: boolean
+		lineageTag: 0f15f821-9b67-403e-81f0-ee9bea4a2635
+		summarizeBy: none
+		sourceColumn: is_voided
+
+	column ins_paid
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e8a9bf89-e79b-4880-a109-38946d647b3c
+		summarizeBy: sum
+		sourceColumn: ins_paid
+
+	column patient_paid
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 37db1784-3244-404c-9f54-834d2f45f313
+		summarizeBy: sum
+		sourceColumn: patient_paid
+
+	column contractual_adj
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 72520a71-4954-416a-b52c-5fb31c1ddc3a
+		summarizeBy: sum
+		sourceColumn: contractual_adj
+
+	column denial_writeoff
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4c207f4c-fc1a-4eb7-847f-5ff66f1fbbfa
+		summarizeBy: sum
+		sourceColumn: denial_writeoff
+
+	column bad_debt
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 35d18953-0f2f-430f-8648-2bd4819295dc
+		summarizeBy: sum
+		sourceColumn: bad_debt
+
+	column small_balance_writeoff
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d31115ad-e350-4831-9537-e7b843d70a77
+		summarizeBy: sum
+		sourceColumn: small_balance_writeoff
+
+	column self_pay_discount
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6c8f3502-0312-44ff-b441-f955f851bba0
+		summarizeBy: sum
+		sourceColumn: self_pay_discount
+
+	column admin_adj
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 46cc2432-d4e4-4f8c-8812-181eb17405b6
+		summarizeBy: sum
+		sourceColumn: admin_adj
+
+	column balance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 777f5001-e801-4d86-801f-25d8a5d4cb7b
+		summarizeBy: sum
+		sourceColumn: balance
+
+	column patient_balance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2b3a9e0c-ccf7-4625-a72e-e346fd19f4bf
+		summarizeBy: sum
+		sourceColumn: patient_balance
+
+	column ins_balance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6a5391e6-5110-475b-a961-ba3fee6cdd2d
+		summarizeBy: sum
+		sourceColumn: ins_balance
+
+	column contract_allowed
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a58bb2b1-f0dc-4d78-aab6-903bba0985cf
+		summarizeBy: sum
+		sourceColumn: contract_allowed
+
+	column payer_approved
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 85fb60cf-14f8-4e75-85cf-8b3999d7b0b8
+		summarizeBy: sum
+		sourceColumn: payer_approved
+
+	column expected_ins_paid
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5adf5022-2260-4f0e-b79b-7288428634e6
+		summarizeBy: sum
+		sourceColumn: expected_ins_paid
+
+	column ins_paid_variance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ed6c5fd2-4f26-461a-b48d-10a348995ef4
+		summarizeBy: sum
+		sourceColumn: ins_paid_variance
+
+	column first_ins_payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: dc3c9b43-a852-4a36-b47b-7933b3449539
+		summarizeBy: none
+		sourceColumn: first_ins_payment_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_to_ins_payment
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e1ad017-f9d9-444c-b8a5-489792e7714c
+		summarizeBy: sum
+		sourceColumn: days_to_ins_payment
+
+	column last_payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 49528c9b-ae61-4b2a-b756-64fa2a0ad2a6
+		summarizeBy: none
+		sourceColumn: last_payment_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ins_payment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: aa9034ea-99b7-4bd2-ad21-ca40426180d5
+		summarizeBy: sum
+		sourceColumn: ins_payment_count
+
+	column denial_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c671955-b7e5-4a42-9cbf-bdc28ff19cb1
+		summarizeBy: sum
+		sourceColumn: denial_count
+
+	column first_denial_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cfb8102d-5973-4b89-b6f9-474cc0a8614d
+		summarizeBy: none
+		sourceColumn: first_denial_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_reason_code
+		dataType: string
+		isHidden
+		lineageTag: 7b496553-a8ff-4e21-aabd-209b9331df31
+		summarizeBy: none
+		sourceColumn: last_reason_code
+
+	column decision_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8bcc7d21-87cd-4f40-902f-83ac2017da9b
+		summarizeBy: none
+		sourceColumn: decision_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_denied
+		dataType: boolean
+		isHidden
+		lineageTag: 9a5f29b7-65e3-49ff-9157-fae99cdd7224
+		summarizeBy: none
+		sourceColumn: is_denied
+
+	partition fct_charges = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_charges.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"charge_sid", Int64.Type}, {"practice_code", type text}, {"svc_cntr_code", type text}, {"provider_id", Int64.Type}, {"plan_code", type text}, {"procedure_code", type text}, {"modifier", type text}, {"units", Int64.Type}, {"service_date", type date}, {"charge_post_date", type date}, {"charge_lag_days", Int64.Type}, {"gross_charge", Currency.Type}, {"net_charge", Currency.Type}, {"is_voided", type logical}, {"ins_paid", Currency.Type}, {"patient_paid", Currency.Type}, {"contractual_adj", Currency.Type}, {"denial_writeoff", Currency.Type}, {"bad_debt", Currency.Type}, {"small_balance_writeoff", Currency.Type}, {"self_pay_discount", Currency.Type}, {"admin_adj", Currency.Type}, {"balance", Currency.Type}, {"patient_balance", Currency.Type}, {"ins_balance", Currency.Type}, {"contract_allowed", Currency.Type}, {"payer_approved", Currency.Type}, {"expected_ins_paid", Currency.Type}, {"ins_paid_variance", Currency.Type}, {"first_ins_payment_date", type date}, {"days_to_ins_payment", Int64.Type}, {"last_payment_date", type date}, {"ins_payment_count", Int64.Type}, {"denial_count", Int64.Type}, {"first_denial_date", type date}, {"last_reason_code", type text}}, "en-US"),
+				    Decision = Table.AddColumn(Data, "decision_date", each if [first_denial_date] <> null then [first_denial_date] else [first_ins_payment_date], type nullable date),
+				    Result = Table.AddColumn(Decision, "is_denied", each [first_denial_date] <> null, type logical)
+				in
+				    Result
+

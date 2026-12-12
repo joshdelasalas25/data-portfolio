@@ -1,0 +1,21 @@
+procedure_code,procedure_desc,procedure_class,charge_per_unit,procedure_label
+20610,"Arthrocentesis/injection, major joint",Procedure,210.00,"20610 Arthrocentesis/injection, major joint"
+29827,"Shoulder arthroscopy, rotator cuff repair",Surgery,7400.00,"29827 Shoulder arthroscopy, rotator cuff repair"
+29881,Knee arthroscopy with meniscectomy,Surgery,5200.00,29881 Knee arthroscopy with meniscectomy
+36415,Venipuncture,Lab,20.00,36415 Venipuncture
+72148,MRI lumbar spine,Imaging,1500.00,72148 MRI lumbar spine
+73030,"X-ray shoulder, 2+ views",Imaging,140.00,"73030 X-ray shoulder, 2+ views"
+73721,MRI lower extremity joint,Imaging,1450.00,73721 MRI lower extremity joint
+80053,Comprehensive metabolic panel,Lab,60.00,80053 Comprehensive metabolic panel
+83036,Hemoglobin A1c,Lab,55.00,83036 Hemoglobin A1c
+85025,Complete blood count,Lab,45.00,85025 Complete blood count
+96365,"IV infusion, first hour",Infusion admin,310.00,"96365 IV infusion, first hour"
+96372,"Therapeutic injection, IM/SC",Procedure,60.00,"96372 Therapeutic injection, IM/SC"
+96413,"Infusion, first hour",Infusion admin,520.00,"96413 Infusion, first hour"
+99203,"Office visit, new patient, low",E&M,230.00,"99203 Office visit, new patient, low"
+99204,"Office visit, new patient, moderate",E&M,340.00,"99204 Office visit, new patient, moderate"
+99213,"Office visit, established, low",E&M,185.00,"99213 Office visit, established, low"
+99214,"Office visit, established, moderate",E&M,260.00,"99214 Office visit, established, moderate"
+J0897,"Denosumab, 1 mg",Drug,32.00,"J0897 Denosumab, 1 mg"
+J1745,"Infliximab, 10 mg",Drug,95.00,"J1745 Infliximab, 10 mg"
+J2350,"Ocrelizumab, 1 mg",Drug,62.00,"J2350 Ocrelizumab, 1 mg"

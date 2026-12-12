@@ -1,0 +1,9 @@
+FURC Code,FURC Desc,FURC Group,Fixing Action
+NOREC,No record of claim at payer,No response,Rebill
+REJ,Clearinghouse rejection,Rejection,Rebill
+ELIG,Denied: eligibility or coverage,Denial,Appeal
+AUTH,Denied: no authorization,Denial,Appeal
+MEDREC,Denied: medical records requested,Denial,Appeal
+COB,Denied: coordination of benefits,Denial,Appeal
+PEND,In process at payer,Pending,Note
+UNDPD,Paid below contract,Underpayment,Appeal

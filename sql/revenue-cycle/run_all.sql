@@ -1,0 +1,44 @@
+-- Full rebuild: load the practice-management exports, clean, model, check, publish.
+-- Run from the sql/ folder:  ./run.sh revenue-cycle
+-- Safe to rerun: every object is rebuilt from the files in data/. Power BI reads the marts schema,
+-- which is only replaced after every blocking check passes.
+
+:setvar db revenue_cycle
+:on error exit
+
+SET NOCOUNT ON;
+-- case-sensitive like the source system: 'mcd01' and 'MCD01' are different raw values
+IF DB_ID('$(db)') IS NULL CREATE DATABASE [$(db)] COLLATE Latin1_General_100_CS_AS_SC;
+GO
+USE [$(db)];
+GO
+
+PRINT '1/5 config';
+GO
+:r sql/00_config.sql
+
+PRINT '2/5 staging: load and clean raw exports';
+GO
+:r sql/01_staging/00_functions.sql
+:r sql/01_staging/01_load_raw.sql
+:r sql/01_staging/02_transactions.sql
+:r sql/01_staging/03_denials_eom.sql
+:r sql/01_staging/04_reference.sql
+
+PRINT '3/5 marts: revenue cycle model';
+GO
+:r sql/02_marts/01_dimensions.sql
+:r sql/02_marts/02_fct_transactions.sql
+:r sql/02_marts/03_fct_charges.sql
+:r sql/02_marts/04_fct_ar_snapshot.sql
+:r sql/02_marts/05_fct_denials.sql
+:r sql/02_marts/06_kpi_monthly.sql
+
+PRINT '4/5 data checks';
+GO
+:r sql/03_checks/01_checks.sql
+:r sql/03_checks/02_gate.sql
+
+PRINT '5/5 publish for Power BI';
+GO
+:r sql/04_publish/01_publish.sql

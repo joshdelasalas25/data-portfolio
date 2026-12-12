@@ -1,0 +1,12 @@
+provider_id,provider_name,practice_code,specialty
+1,"Ivy Tran, NP",CVR,Nurse Practitioner
+2,"Lena Moravec, MD",CVR,Rheumatology
+3,"Victor Salonga, MD",CVR,Rheumatology
+4,"Dana Whitfield, MD",LKO,Orthopedic Surgery
+5,"Marcus Ilagan, MD",LKO,Orthopedic Surgery
+6,"Owen Castellano, MD",LKO,Radiology
+7,"Priya Raman, PA-C",LKO,Physician Assistant
+8,"Grace Lindqvist, NP",RIM,Nurse Practitioner
+9,"Helen Okafor, MD",RIM,Internal Medicine
+10,"Samuel Achebe, MD",RIM,Internal Medicine
+11,"Tomas Reyes, MD",RIM,Internal Medicine

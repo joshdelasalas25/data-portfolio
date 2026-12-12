@@ -1,0 +1,8 @@
+gl_acct_tag,gl_acct_desc,adjustment_category,resp_party
+ADJ-ADM,Administrative adjustment,Administrative,Insurance
+ADJ-BD,"Bad debt, sent to collections",Bad debt,Guarantor
+ADJ-CON,Contractual adjustment,Contractual,Insurance
+ADJ-DEN,Denial write-off,Denial write-off,Insurance
+ADJ-SBW,Small balance write-off,Small balance,Guarantor
+ADJ-SPD,Self-pay discount,Self-pay discount,Guarantor
+ADJ-TF,Timely filing write-off,Denial write-off,Insurance

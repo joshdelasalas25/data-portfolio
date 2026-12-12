@@ -1,0 +1,132 @@
+table fct_ar_snapshot
+	lineageTag: 29ccb949-4f76-49cb-b61c-4c7a9fb19516
+
+	column month_end
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 62f8e68c-c96d-45ad-a708-16742289f40e
+		summarizeBy: none
+		sourceColumn: month_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column charge_sid
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30ee4c09-af21-41c0-8466-218879a4f511
+		summarizeBy: sum
+		sourceColumn: charge_sid
+
+		annotation SummarizationSetBy = Automatic
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: 31a0feba-e6e9-46f4-8eb2-0fdc19423bfb
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: f018cc40-2970-4e42-be66-e30de09bd9e3
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column provider_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f7a5789-6bfd-43d6-9abe-b4725349d46d
+		summarizeBy: none
+		sourceColumn: provider_id
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: b3e50c5b-d7af-4cef-ad46-f19d35a53a11
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column procedure_code
+		dataType: string
+		isHidden
+		lineageTag: 0b08eb5f-03f5-4ae2-aa76-0ad10fee6294
+		summarizeBy: none
+		sourceColumn: procedure_code
+
+	column service_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 5e6e2867-f62a-4ec1-8595-a8f2e6be210c
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b16b243-b1ef-46cc-9d14-3c2610e117e7
+		summarizeBy: sum
+		sourceColumn: age_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_bucket
+		dataType: string
+		lineageTag: d2c8503e-71cf-4b88-bef8-ae44f0bae56e
+		summarizeBy: none
+		sourceColumn: aging_bucket
+		sortByColumn: aging_bucket_order
+
+	column aging_bucket_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f683a6fb-5d83-43ea-a3f2-02038d72a1af
+		summarizeBy: sum
+		sourceColumn: aging_bucket_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column ins_balance
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 558a10d2-85e5-48c1-b9d1-e40810bbc44a
+		summarizeBy: sum
+		sourceColumn: ins_balance
+
+	column patient_balance
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d19763b8-f129-4393-ad4e-394a3c7c0e16
+		summarizeBy: sum
+		sourceColumn: patient_balance
+
+	column total_balance
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a14a6b9f-70ef-431f-ac0b-fc100c7d50a9
+		summarizeBy: sum
+		sourceColumn: total_balance
+
+	partition fct_ar_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_ar_snapshot.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"month_end", type date}, {"charge_sid", Int64.Type}, {"practice_code", type text}, {"svc_cntr_code", type text}, {"provider_id", Int64.Type}, {"plan_code", type text}, {"procedure_code", type text}, {"service_date", type date}, {"age_days", Int64.Type}, {"aging_bucket", type text}, {"aging_bucket_order", Int64.Type}, {"ins_balance", Currency.Type}, {"patient_balance", Currency.Type}, {"total_balance", Currency.Type}}, "en-US"),
+				    Result = Data
+				in
+				    Result
+

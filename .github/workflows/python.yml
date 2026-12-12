@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {project: billing-data-cleanup, command: billing-cleanup, output: data/clean}
+          - {project: revenue-cycle-forecast, command: rcm-forecast, output: data/output}
           - {project: checkout-tracking-audit, command: checkout-audit, output: data/output}
           - {project: lead-list-cleanup, command: lead-cleanup, output: data/clean}
     defaults:
