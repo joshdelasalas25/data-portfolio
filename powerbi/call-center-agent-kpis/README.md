@@ -136,7 +136,7 @@ Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/call-center-agent-kpis/data` on your machine.
 3. Click **Refresh**.
 
-The project files are written by [`_tools/build_callcenter.ps1`](../../_tools/build_callcenter.ps1) from the CSV exports of the [SQL project](../../sql/call-center-agent-kpis)'s `marts` tables (`_tools/export_marts.ps1 call-center-agent-kpis`).
+The CSVs in `data/` are exports of the `marts` tables from the [SQL project](../../sql/call-center-agent-kpis).
 
 ## Structure
 
