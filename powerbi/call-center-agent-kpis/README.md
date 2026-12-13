@@ -128,6 +128,10 @@ RETURN IF ( HASONEVALUE ( dim_agents[agent_id] ), MAXX ( Weakest, [Step] ) )
 
 Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows).
 
+**Quickest:** download [`CallCenterPipeline.pbix`](CallCenterPipeline.pbix) and open it. The data is saved inside the file, so every page works right away.
+
+**From the project files**, to read or change the model and report as text:
+
 1. Clone the repo and open `powerbi/call-center-agent-kpis/CallCenterPipeline.pbip`.
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/call-center-agent-kpis/data` on your machine.
 3. Click **Refresh**.
@@ -138,7 +142,8 @@ The project files are written by [`_tools/build_callcenter.ps1`](../../_tools/bu
 
 ```
 call-center-agent-kpis/
-├── CallCenterPipeline.pbip              # open this in Power BI Desktop
+├── CallCenterPipeline.pbix              # the report with its data saved inside: open this first
+├── CallCenterPipeline.pbip              # the project file, for editing as text
 ├── CallCenterPipeline.SemanticModel/    # tables, relationships and measures as TMDL text
 ├── CallCenterPipeline.Report/           # the three pages, visuals and theme as PBIR JSON
 ├── data/                                # CSV exports of the SQL project's published tables

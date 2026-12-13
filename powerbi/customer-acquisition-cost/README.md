@@ -130,6 +130,10 @@ RETURN IF ( N = 0, "Every ad set earns back more than it costs",
 
 Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows).
 
+**Quickest:** download [`CustomerAcquisitionCost.pbix`](CustomerAcquisitionCost.pbix) and open it. The data is saved inside the file, so every page works right away.
+
+**From the project files**, to read or change the model and report as text:
+
 1. Clone the repo and open `powerbi/customer-acquisition-cost/CustomerAcquisitionCost.pbip`.
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/customer-acquisition-cost/data` on your machine.
 3. Click **Refresh**.
@@ -138,7 +142,8 @@ Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power
 
 ```
 customer-acquisition-cost/
-├── CustomerAcquisitionCost.pbip              # open this in Power BI Desktop
+├── CustomerAcquisitionCost.pbix              # the report with its data saved inside: open this first
+├── CustomerAcquisitionCost.pbip              # the project file, for editing as text
 ├── CustomerAcquisitionCost.SemanticModel/    # tables, relationships and measures as TMDL text
 ├── CustomerAcquisitionCost.Report/           # the two pages, visuals and theme as PBIR JSON
 ├── data/                                     # CSV exports of the SQL project's published tables
