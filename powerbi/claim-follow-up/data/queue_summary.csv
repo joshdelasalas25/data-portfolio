@@ -1,0 +1,65 @@
+practice_code,furc_group,bill_age_bucket,open_claims,open_balance,snooze_overdue_claims,notes_only_claims
+CVR,Denial,16-30,3,1281.18,0,1
+CVR,Denial,31-45,29,61285.80,0,12
+CVR,Denial,46-60,21,36693.46,0,4
+CVR,Denial,Over 60,34,46248.90,18,1
+CVR,No response,31-45,9,21430.11,0,4
+CVR,No response,46-60,3,2234.96,0,0
+CVR,No response,Over 60,11,9305.60,0,3
+CVR,Pending,16-30,1,119.72,0,0
+CVR,Pending,31-45,11,14276.70,0,0
+CVR,Pending,46-60,18,49648.21,0,0
+CVR,Pending,Over 60,20,30767.90,0,0
+CVR,Rejection,16-30,10,15975.39,0,5
+CVR,Rejection,31-45,1,171.64,0,0
+CVR,Rejection,46-60,4,1480.61,0,1
+CVR,Rejection,7-15,6,6308.42,0,5
+CVR,Rejection,Not billed,1,170.45,0,0
+CVR,Rejection,Over 60,5,1594.90,0,2
+CVR,Underpayment,31-45,6,2204.81,0,4
+CVR,Underpayment,46-60,11,1701.59,0,1
+CVR,Underpayment,Over 60,22,4990.82,4,2
+LKO,Denial,16-30,5,3620.09,0,2
+LKO,Denial,31-45,42,42262.00,0,11
+LKO,Denial,46-60,38,29792.71,1,8
+LKO,Denial,Not billed,2,3964.62,0,0
+LKO,Denial,Over 60,49,45971.70,19,3
+LKO,No response,31-45,11,16763.05,0,6
+LKO,No response,46-60,13,6779.18,0,5
+LKO,No response,Not billed,2,2096.24,0,1
+LKO,No response,Over 60,25,17848.31,0,2
+LKO,Pending,16-30,2,1897.27,0,0
+LKO,Pending,31-45,26,20035.73,0,0
+LKO,Pending,46-60,19,19186.95,0,0
+LKO,Pending,Over 60,47,34079.45,0,0
+LKO,Rejection,16-30,12,8719.00,0,4
+LKO,Rejection,31-45,7,2362.14,0,2
+LKO,Rejection,46-60,7,6744.63,0,4
+LKO,Rejection,7-15,5,8387.01,0,4
+LKO,Rejection,Over 60,3,1488.59,0,0
+LKO,Underpayment,31-45,4,332.97,0,2
+LKO,Underpayment,46-60,13,2476.80,0,2
+LKO,Underpayment,Over 60,47,4245.60,3,2
+RIM,Denial,16-30,4,1086.40,0,3
+RIM,Denial,31-45,46,8722.50,0,20
+RIM,Denial,46-60,38,7863.36,0,9
+RIM,Denial,Not billed,5,1654.57,1,1
+RIM,Denial,Over 60,52,10267.73,17,7
+RIM,No response,31-45,11,2110.02,0,5
+RIM,No response,46-60,20,5029.18,0,5
+RIM,No response,Over 60,33,6445.76,0,9
+RIM,Pending,16-30,2,207.23,0,0
+RIM,Pending,31-45,29,7212.66,0,0
+RIM,Pending,46-60,30,6779.86,0,0
+RIM,Pending,Not billed,1,180.65,0,0
+RIM,Pending,Over 60,27,6013.95,0,0
+RIM,Rejection,16-30,18,3056.97,0,6
+RIM,Rejection,31-45,3,848.96,0,0
+RIM,Rejection,46-60,7,1757.36,0,1
+RIM,Rejection,7-15,7,1416.81,0,6
+RIM,Rejection,Not billed,3,576.98,0,0
+RIM,Rejection,Over 60,6,944.91,0,0
+RIM,Underpayment,16-30,2,71.09,0,0
+RIM,Underpayment,31-45,8,259.64,0,2
+RIM,Underpayment,46-60,14,586.14,0,3
+RIM,Underpayment,Over 60,61,2067.34,5,6

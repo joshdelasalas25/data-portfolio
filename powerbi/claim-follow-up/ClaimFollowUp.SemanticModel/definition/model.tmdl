@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_furc","dim_payer","dim_service_center","dim_practice","dim_user","fct_claims","fct_claim_activity","fct_guarantor_accounts","fct_guarantor_activity","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_furc
+ref table dim_payer
+ref table dim_service_center
+ref table dim_practice
+ref table dim_user
+ref table fct_claims
+ref table fct_claim_activity
+ref table fct_guarantor_accounts
+ref table fct_guarantor_activity
+ref table _Measures

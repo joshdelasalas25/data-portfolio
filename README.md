@@ -1,6 +1,6 @@
 # Data portfolio
 
-Eight case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and one in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
+Nine case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and two in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
 
 ## SQL (T-SQL on Microsoft SQL Server)
 
@@ -39,6 +39,10 @@ More SQL:
 1. **[Revenue cycle executive dashboard](powerbi/revenue-cycle)**
    - **Problem:** the owners of three practices needed to see each month whether billing was turning into cash, whether unpaid balances were aging, and which practice needed help first.
    - **Found:** A/R over 90 days rose from 25% to 39% in 2025 while charges grew 10%. All three practices missed at least one target in December 2025. Every measure matches the SQL pipeline for all 72 practice months.
+
+2. **[Claim follow-up and collections dashboard](powerbi/claim-follow-up)**
+   - **Problem:** a billing manager needed a weekly view of which claims to work now, which billers turn work into cash, and which collectors get patient balances paid.
+   - **Found:** the busiest biller (34 actions a day) ranks last of 6 on cash recovered. 186 open claims ($127K) that need a rebill or appeal have only had notes, listed with whoever touched each one last. Collectors who reach guarantors within 14 days collect 74%.
 
 ## How the SQL and Python projects are built
 

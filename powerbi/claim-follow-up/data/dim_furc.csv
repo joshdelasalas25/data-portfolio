@@ -1,0 +1,9 @@
+furc_code,furc_desc,furc_group,fixing_action
+AUTH,Denied: no authorization,Denial,Appeal
+COB,Denied: coordination of benefits,Denial,Appeal
+ELIG,Denied: eligibility or coverage,Denial,Appeal
+MEDREC,Denied: medical records requested,Denial,Appeal
+NOREC,No record of claim at payer,No response,Rebill
+PEND,In process at payer,Pending,Note
+REJ,Clearinghouse rejection,Rejection,Rebill
+UNDPD,Paid below contract,Underpayment,Appeal

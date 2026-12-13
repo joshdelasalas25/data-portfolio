@@ -1,0 +1,11 @@
+{
+  "config": {
+    "version": "2.0",
+    "logicalId": "88ca44c2-dcd4-0af9-bed4-03124bbcd8d1"
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "displayName": "ClaimFollowUp",
+    "type": "Report"
+  }
+}

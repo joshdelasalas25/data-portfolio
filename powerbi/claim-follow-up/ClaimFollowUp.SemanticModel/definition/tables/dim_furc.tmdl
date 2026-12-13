@@ -1,0 +1,39 @@
+table dim_furc
+	lineageTag: 641f9134-368e-f744-bdc0-fb055beab10a
+
+	column furc_code
+		dataType: string
+		isHidden
+		lineageTag: 08f3cddf-5aad-363f-ed28-59404411b1c3
+		summarizeBy: none
+		sourceColumn: furc_code
+
+	column furc_desc
+		dataType: string
+		lineageTag: a9a0804f-5928-10f8-95a8-a9a59c526a96
+		summarizeBy: none
+		sourceColumn: furc_desc
+
+	column furc_group
+		dataType: string
+		lineageTag: 84bfc4ae-bbe8-a521-f9e9-bbcffebd9cec
+		summarizeBy: none
+		sourceColumn: furc_group
+
+	column fixing_action
+		dataType: string
+		lineageTag: dceffbf1-8ae7-446b-204d-06ea2b99f0a1
+		summarizeBy: none
+		sourceColumn: fixing_action
+
+	partition dim_furc = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_furc.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"furc_code", type text}, {"furc_desc", type text}, {"furc_group", type text}, {"fixing_action", type text}}, "en-US"),
+				    Result = Table.SelectColumns(Data, {"furc_code", "furc_desc", "furc_group", "fixing_action"})
+				in
+				    Result

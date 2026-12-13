@@ -1,0 +1,5 @@
+/// Folder holding the exported CSV files. Change this to where you cloned the repo.
+expression DataFolder = "\\Mac\Home\data-portfolio\powerbi\claim-follow-up\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4276c93c-ec11-df3a-7adb-7584882235fd
+
+	annotation PBI_ResultType = Text

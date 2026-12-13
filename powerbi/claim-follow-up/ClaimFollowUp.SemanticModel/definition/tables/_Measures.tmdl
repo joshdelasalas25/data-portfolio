@@ -1,0 +1,301 @@
+table _Measures
+	lineageTag: 24255ccf-09e0-720f-a1c5-5bdb631680ac
+
+	measure 'Open Claims' = CALCULATE ( COUNTROWS ( fct_claims ), fct_claims[claim_status] = "Open" )
+		formatString: #,0
+		displayFolder: 1 Queue
+		lineageTag: 8cfb44ec-561d-bdb0-eea3-1a1355bd9554
+
+	/// Balance still owed on claims in the queue, as exported.
+	measure 'Open Balance' = CALCULATE ( SUM ( fct_claims[balance] ), fct_claims[claim_status] = "Open" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Queue
+		lineageTag: dfab1cee-0dbd-e1af-4b63-5d5f4a7eeca5
+
+	measure 'Open Balance Billed Over 60' = CALCULATE ( [Open Balance], fct_claims[bill_age_bucket] = "Over 60" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Queue
+		lineageTag: f6ccfc6d-e258-79b1-2745-f2fdb76c8f67
+
+	measure 'Open Claims Billed Over 60' = CALCULATE ( [Open Claims], fct_claims[bill_age_bucket] = "Over 60" )
+		formatString: #,0
+		displayFolder: 1 Queue
+		lineageTag: 578a5508-25bf-edac-1dc8-805eee8d5076
+
+	/// Open claims whose reason code needs a rebill or appeal but that have only had notes.
+	measure 'Notes Only Balance' = CALCULATE ( SUM ( fct_claims[balance] ), fct_claims[notes_only] = 1 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Queue
+		lineageTag: 26b1dc47-5fa9-49b9-8b93-25b0c5d00c37
+
+	measure 'Notes Only Claims' = CALCULATE ( COUNTROWS ( fct_claims ), fct_claims[notes_only] = 1 )
+		formatString: #,0
+		displayFolder: 1 Queue
+		lineageTag: 03bb8378-2496-bb71-9196-c0e8d3dab536
+
+	/// Open claims whose snooze date passed more than the grace days ago: on nobody's list.
+	measure 'Snooze Overdue Balance' = CALCULATE ( SUM ( fct_claims[balance] ), fct_claims[snooze_overdue] = 1 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Queue
+		lineageTag: ed364c06-fbd7-e51f-1a4b-465b53b90f8e
+
+	measure 'Snooze Overdue Claims' = CALCULATE ( COUNTROWS ( fct_claims ), fct_claims[snooze_overdue] = 1 )
+		formatString: #,0
+		displayFolder: 1 Queue
+		lineageTag: af2433f6-4221-1ce4-b6bd-b30e10c7a442
+
+	measure 'Balance to Work' = CALCULATE ( SUM ( fct_claims[balance] ), NOT ISBLANK ( fct_claims[work_flag] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Queue
+		lineageTag: 88e35aed-af58-ceab-ce7c-b0e018c72f7b
+
+	measure 'Actions' = COUNTROWS ( fct_claim_activity )
+		formatString: #,0
+		displayFolder: 2 Billers
+		lineageTag: 5df44b25-2379-e25b-6098-cb0a1824de6d
+
+	measure 'Notes' = CALCULATE ( COUNTROWS ( fct_claim_activity ), fct_claim_activity[is_fix] = 0 )
+		formatString: #,0
+		displayFolder: 2 Billers
+		lineageTag: 03ecddaf-3530-52d6-72f6-2a6b19da1c17
+
+	measure 'Rebills and Appeals' = CALCULATE ( COUNTROWS ( fct_claim_activity ), fct_claim_activity[is_fix] = 1 )
+		formatString: #,0
+		displayFolder: 2 Billers
+		lineageTag: 9bc2637b-2fd3-8709-c9f3-26a415a77b70
+
+	/// Person-days with at least one action, as in biller_scorecard.
+	measure 'Active Days' = COUNTROWS ( SUMMARIZE ( fct_claim_activity, fct_claim_activity[user_key], fct_claim_activity[act_date] ) )
+		formatString: #,0
+		displayFolder: 2 Billers
+		lineageTag: 23b52ddc-e07e-1a1c-0cc0-484d854f1941
+
+	measure 'Actions per Day' = DIVIDE ( [Actions], [Active Days] )
+		formatString: #,0.0
+		displayFolder: 2 Billers
+		lineageTag: 02183d28-9b61-a619-522e-084ddadab58a
+
+	measure 'Note Share' = DIVIDE ( [Notes], [Actions] )
+		formatString: 0%
+		displayFolder: 2 Billers
+		lineageTag: aac7278d-72bb-37a7-0168-f50315b85d7e
+
+	measure 'Fix Share' = DIVIDE ( [Rebills and Appeals], [Actions] )
+		formatString: 0%
+		displayFolder: 2 Billers
+		lineageTag: 08ca0d96-166f-da4d-12c4-b014ed0751c8
+
+	measure 'Share on Claims Over 60' = DIVIDE ( CALCULATE ( [Actions], fct_claim_activity[days_since_dos] > 60 ), [Actions] )
+		formatString: 0%
+		displayFolder: 2 Billers
+		lineageTag: 7585f1c4-6836-6d89-1bc4-f464ea98bed1
+
+	measure 'Claims Worked' = DISTINCTCOUNT ( fct_claim_activity[claim_no] )
+		formatString: #,0
+		displayFolder: 2 Billers
+		lineageTag: 55370845-b3d5-a6e7-0dfe-146ad59064e7
+
+	/// Insurance payments credited to the last rebill or appeal in the 60 days before them. Notes never get credit.
+	measure 'Cash After Fixes' = SUM ( fct_claim_activity[credited_receipts] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Billers
+		lineageTag: 840ccd8b-9b1e-8aca-2d19-4b2f71933584
+
+	measure 'Cash per Day' = DIVIDE ( [Cash After Fixes], [Active Days] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Billers
+		lineageTag: 22de01f9-83e6-fac8-73d0-cf2f1e48e53f
+
+	measure 'Share of Team Cash' = DIVIDE ( [Cash After Fixes], CALCULATE ( [Cash After Fixes], REMOVEFILTERS ( dim_user ) ) )
+		formatString: 0%
+		displayFolder: 2 Billers
+		lineageTag: 01f071ee-c40d-2c7e-8ca4-7ca50cee81c4
+
+	/// Accounts that entered the queue at least 92 days before the export, so each had time to pay.
+	measure 'Accounts Placed' = CALCULATE ( COUNTROWS ( fct_guarantor_accounts ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ) )
+		formatString: #,0
+		displayFolder: 3 Patients
+		lineageTag: 3cd73277-ed70-2daf-3ad6-c0068c86df59
+
+	measure 'Placed Balance' = CALCULATE ( SUM ( fct_guarantor_accounts[original_balance] ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 Patients
+		lineageTag: 2256ce57-78f5-6bb0-8989-9f0136941afb
+
+	measure 'Collected' = CALCULATE ( SUM ( fct_guarantor_accounts[collected] ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 Patients
+		lineageTag: ec94908a-bad3-a150-f726-ee91b6559e9a
+
+	measure 'Collection Rate' = DIVIDE ( [Collected], [Placed Balance] )
+		formatString: 0.0%
+		displayFolder: 3 Patients
+		lineageTag: b5a5fe9c-8e61-97e9-2612-1b1c5c7805f7
+
+	measure 'Accounts Reached' = CALCULATE ( COUNTROWS ( fct_guarantor_accounts ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ), NOT ISBLANK ( fct_guarantor_accounts[first_live_contact_date] ) )
+		formatString: #,0
+		displayFolder: 3 Patients
+		lineageTag: 87cb103b-37b8-c05c-129d-3da5e09ca30a
+
+	measure 'Reach Rate' = DIVIDE ( [Accounts Reached], [Accounts Placed] )
+		formatString: 0%
+		displayFolder: 3 Patients
+		lineageTag: 39b74170-5f29-0168-c503-863d1e299563
+
+	/// Days from Date In to the first call where the collector spoke with the guarantor.
+	measure 'Avg Days to Contact' = CALCULATE ( AVERAGE ( fct_guarantor_accounts[days_to_live_contact] ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ) )
+		formatString: #,0
+		displayFolder: 3 Patients
+		lineageTag: 793e56af-849b-cd7d-fd4d-3ae3a8a57cb6
+
+	measure 'Activities per Account' = DIVIDE ( CALCULATE ( SUM ( fct_guarantor_accounts[activities] ), KEEPFILTERS ( fct_guarantor_accounts[days_since_date_in] >= 92 ) ), [Accounts Placed] )
+		formatString: #,0.0
+		displayFolder: 3 Patients
+		lineageTag: 0bf069c9-5f7b-be1b-8ae3-d2c18652daf1
+
+	/// What guarantors still owe, every account in the queue.
+	measure 'Patient Balance Open' = SUM ( fct_guarantor_accounts[balance] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 Patients
+		lineageTag: 3d775d2d-71f6-05f9-2c74-cf9bdc6652d9
+
+	measure 'Guarantor Activities' = COUNTROWS ( fct_guarantor_activity )
+		formatString: #,0
+		displayFolder: 3 Patients
+		lineageTag: c63c1ae8-6acb-95e8-a094-bed0466034c3
+
+	measure 'Header Queue' =
+			"Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[date_key] ), REMOVEFILTERS ( dim_date ) ), "d mmm yyyy" )
+			    & "   |   Biller work " & FORMAT ( MIN ( dim_date[date_key] ), "d mmm" ) & " to " & FORMAT ( MAX ( dim_date[date_key] ), "d mmm yyyy" )
+		displayFolder: 4 Titles
+		lineageTag: 1719ff3f-28de-fcac-a563-61a20defa4da
+
+	measure 'Header Patients' = "Accounts in collections 92+ days  |  Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[date_key] ), REMOVEFILTERS ( dim_date ) ), "d mmm yyyy" )
+		displayFolder: 4 Titles
+		lineageTag: 4f7a82ab-3d34-30eb-5e43-6584af84050e
+
+	measure 'Title Queue Aging' =
+			VAR Over = [Open Balance Billed Over 60]
+			VAR Total = [Open Balance]
+			RETURN "$" & FORMAT ( Over / 1000, "#,0" ) & "K (" & FORMAT ( DIVIDE ( Over, Total ), "0%" ) & " of unpaid claims) was billed over 60 days ago"
+		displayFolder: 4 Titles
+		lineageTag: b301dc9c-d906-a939-083b-5626b9340e97
+
+	measure 'Title Reasons' =
+			VAR TopGroup = TOPN ( 1, VALUES ( dim_furc[furc_group] ), [Open Balance], DESC )
+			VAR GroupName = MAXX ( TopGroup, dim_furc[furc_group] )
+			VAR Plural = SWITCH ( GroupName, "Denial", "Denials", "Rejection", "Rejections", "Underpayment", "Underpayments",
+			    "Pending", "Claims pending at the payer", "No response", "Claims with no payer response", GroupName )
+			RETURN Plural & " hold the most: $" & FORMAT ( CALCULATE ( [Open Balance], TopGroup ) / 1000, "#,0" ) & "K in "
+			    & FORMAT ( CALCULATE ( [Open Claims], TopGroup ), "#,0" ) & " claims"
+		displayFolder: 4 Titles
+		lineageTag: 4ce1fc00-d305-78c5-f17c-1b75b1c7814c
+
+	measure 'Title Billers' =
+			VAR Billers = FILTER ( ADDCOLUMNS ( VALUES ( dim_user[user_name] ), "@apd", [Actions per Day], "@cpd", [Cash per Day] ), NOT ISBLANK ( [@apd] ) )
+			VAR Busiest = TOPN ( 1, Billers, [@apd], DESC )
+			VAR BusiestCash = MAXX ( Busiest, [@cpd] )
+			VAR CashRank = COUNTROWS ( FILTER ( Billers, [@cpd] >= BusiestCash ) )
+			VAR N = COUNTROWS ( Billers )
+			VAR RankText = SWITCH ( CashRank, N, "last", 1, "first", "number " & CashRank )
+			RETURN MAXX ( Busiest, dim_user[user_name] ) & " is the busiest biller (" & FORMAT ( MAXX ( Busiest, [@apd] ), "0" )
+			    & " actions a day)" & IF ( CashRank > N / 2, " but ranks ", " and ranks " ) & RankText & " of " & N & " on cash recovered"
+		displayFolder: 4 Titles
+		lineageTag: 2322b45b-9bea-0d3a-e8d8-eca45c9002aa
+
+	measure 'Title Work List' =
+			"Work these first: " & FORMAT ( [Notes Only Claims], "#,0" ) & " claims need a rebill or appeal but have only had notes, and "
+			    & FORMAT ( [Snooze Overdue Claims], "#,0" ) & " are overdue for follow-up"
+		displayFolder: 4 Titles
+		lineageTag: 400e2bde-47ee-1028-c789-7e268b7373f4
+
+	measure 'Title Contact' =
+			VAR Fast = CALCULATE ( [Collection Rate], fct_guarantor_accounts[contact_bucket] = "0-14 days" )
+			VAR Late = CALCULATE ( [Collection Rate], fct_guarantor_accounts[contact_bucket] = "Over 60 days" )
+			RETURN "Contact within 14 days collects " & FORMAT ( Fast, "0%" ) & "; after 60 days, " & FORMAT ( Late, "0%" )
+		displayFolder: 4 Titles
+		lineageTag: e74a28bb-7585-0f42-0f86-cbd7978aaaf4
+
+	measure 'Title Collectors' =
+			VAR Agents = FILTER ( ADDCOLUMNS ( VALUES ( dim_user[user_name] ), "@cr", [Collection Rate], "@d", [Avg Days to Contact] ), NOT ISBLANK ( [@cr] ) )
+			VAR Best = TOPN ( 1, Agents, [@cr], DESC )
+			VAR Worst = TOPN ( 1, Agents, [@cr], ASC )
+			RETURN MAXX ( Best, dim_user[user_name] ) & " collects " & FORMAT ( MAXX ( Best, [@cr] ), "0%" ) & " and reaches patients in "
+			    & FORMAT ( MAXX ( Best, [@d] ), "0" ) & " days; " & MAXX ( Worst, dim_user[user_name] ) & " collects "
+			    & FORMAT ( MAXX ( Worst, [@cr] ), "0%" ) & " after " & FORMAT ( MAXX ( Worst, [@d] ), "0" ) & " days"
+		displayFolder: 4 Titles
+		lineageTag: bf641e29-967e-0ace-e99e-ae0471443723
+
+	measure 'Title Patient Aging' =
+			VAR Over90 = CALCULATE ( [Patient Balance Open], fct_guarantor_accounts[age_bucket] IN { "91-120", "Over 120" } )
+			RETURN FORMAT ( DIVIDE ( Over90, [Patient Balance Open] ), "0%" ) & " of patient balances have sat in collections over 90 days"
+		displayFolder: 4 Titles
+		lineageTag: f0689f5b-15a7-c207-61de-06894a3479e4
+
+	measure 'Title Activity Mix' =
+			VAR Agents = FILTER ( ADDCOLUMNS ( VALUES ( dim_user[user_name] ), "@apa", [Activities per Account] ), NOT ISBLANK ( [@apa] ) )
+			VAR Busiest = TOPN ( 1, Agents, [@apa], DESC )
+			VAR Who = MAXX ( Busiest, dim_user[user_name] )
+			VAR MainType = MAXX ( TOPN ( 1, VALUES ( fct_guarantor_activity[activity_type] ),
+			    CALCULATE ( [Guarantor Activities], dim_user[user_name] = Who ), DESC ), fct_guarantor_activity[activity_type] )
+			RETURN Who & " puts the most work into each account (" & FORMAT ( MAXX ( Busiest, [@apa] ), "0.0" ) & " activities), mostly " & LOWER ( MainType ) & "s"
+		displayFolder: 4 Titles
+		lineageTag: 646f4f25-9f30-a40e-96f6-f13e8630a10d
+
+	measure 'Color Bill Age' = SWITCH ( SELECTEDVALUE ( fct_claims[bill_age_bucket] ), "Over 60", "#C2413B", "46-60", "#E09F3E", "Not billed", "#A3ADBC", "#2F6FD0" )
+		displayFolder: 5 Colors
+		lineageTag: aa9c53cc-ea35-fb6a-d194-c2c9b7940838
+
+	measure 'Color Reason' = IF ( SELECTEDVALUE ( dim_furc[furc_group] ) IN TOPN ( 1, ALLSELECTED ( dim_furc[furc_group] ), [Open Balance], DESC ), "#2F6FD0", "#A3ADBC" )
+		displayFolder: 5 Colors
+		lineageTag: a9b051e5-469f-1a38-eb8e-3f36a4645466
+
+	measure 'Color Note Share' = IF ( [Note Share] > 0.8, "#A12F2A", "#1B2430" )
+		displayFolder: 5 Colors
+		lineageTag: 99e5d485-4ce0-0ef4-3fa4-1d163095f6b4
+
+	measure 'Back Note Share' = IF ( [Note Share] > 0.8, "#FBE7E5" )
+		displayFolder: 5 Colors
+		lineageTag: 5eab5033-4a7f-a2ac-aaad-af81949aec93
+
+	measure 'Color Cash per Day' =
+			VAR Lowest = MINX ( FILTER ( ALLSELECTED ( dim_user[user_name] ), [Actions] > 0 ), [Cash per Day] )
+			VAR IsLowest = HASONEVALUE ( dim_user[user_name] ) && [Cash per Day] = Lowest
+			RETURN IF ( IsLowest, "#A12F2A", "#1B2430" )
+		displayFolder: 5 Colors
+		lineageTag: ff958c1d-7346-89ac-bb69-ab9b6f83edc8
+
+	measure 'Back Cash per Day' =
+			VAR Lowest = MINX ( FILTER ( ALLSELECTED ( dim_user[user_name] ), [Actions] > 0 ), [Cash per Day] )
+			VAR IsLowest = HASONEVALUE ( dim_user[user_name] ) && [Cash per Day] = Lowest
+			RETURN IF ( IsLowest, "#FBE7E5" )
+		displayFolder: 5 Colors
+		lineageTag: 16b999cf-5154-8266-0d1e-02766befe416
+
+	measure 'Color Contact' = SWITCH ( SELECTEDVALUE ( fct_guarantor_accounts[contact_bucket] ), "Never reached", "#C2413B", "Over 60 days", "#E09F3E", "#2F6FD0" )
+		displayFolder: 5 Colors
+		lineageTag: a540f508-2bc3-4936-c68f-b7e2bab38850
+
+	measure 'Color Collection Rate' = IF ( [Collection Rate] < 0.25, "#A12F2A", "#1B2430" )
+		displayFolder: 5 Colors
+		lineageTag: e1e5269f-a7f2-3b85-8d07-e1da0f5ab362
+
+	measure 'Color Work Flag' = SWITCH ( SELECTEDVALUE ( fct_claims[work_flag] ), "Needs rebill or appeal", "#A12F2A", "Overdue follow-up", "#7A4F0E", "#1B2430" )
+		displayFolder: 5 Colors
+		lineageTag: 66bd56e4-2fab-be50-91a7-e4c0f228944f
+
+	measure 'Back Work Flag' = SWITCH ( SELECTEDVALUE ( fct_claims[work_flag] ), "Needs rebill or appeal", "#FBE7E5", "Overdue follow-up", "#FCF0DC" )
+		displayFolder: 5 Colors
+		lineageTag: 639d0c54-a444-cd49-22a0-f44861b0b743
+
+	measure 'Color Days Since Bill' = IF ( MAX ( fct_claims[days_since_bill] ) > 60, "#A12F2A", "#1B2430" )
+		displayFolder: 5 Colors
+		lineageTag: 6f53ef92-1288-0f4f-5d9a-75adc8fb955e
+
+	measure 'Color Patient Age' = SWITCH ( SELECTEDVALUE ( fct_guarantor_accounts[age_bucket] ), "Over 120", "#C2413B", "91-120", "#E09F3E", "#2F6FD0" )
+		displayFolder: 5 Colors
+		lineageTag: e9680c6e-2514-7924-6ee7-ee2d2a38ef57
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = Int64.Type], {})

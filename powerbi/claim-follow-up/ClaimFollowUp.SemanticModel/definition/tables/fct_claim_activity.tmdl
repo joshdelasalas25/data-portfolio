@@ -1,0 +1,138 @@
+table fct_claim_activity
+	lineageTag: 70d5df6b-41ba-67cd-f98c-4fd1dfc39f37
+
+	column activity_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a70e8df8-5860-35aa-e8a4-5ab61607fb69
+		summarizeBy: none
+		sourceColumn: activity_id
+
+	column claim_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a97a27-0367-db61-3ba2-1df182a95e16
+		summarizeBy: none
+		sourceColumn: claim_no
+
+	column user_key
+		dataType: string
+		isHidden
+		lineageTag: 297c8646-66a9-2041-0c30-e1c937d7586e
+		summarizeBy: none
+		sourceColumn: user_key
+
+	column act_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 4ed8c6a8-6cb6-c954-e842-fe12f2d60457
+		summarizeBy: none
+		sourceColumn: act_at
+
+	column act_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3bcd50f5-acbd-c3ec-66a9-6d8a55565cd4
+		summarizeBy: none
+		sourceColumn: act_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column activity_type
+		dataType: string
+		lineageTag: 0ba2f143-8412-3a1a-93b4-0fd40710cfb3
+		summarizeBy: none
+		sourceColumn: activity_type
+
+	column is_fix
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91c48c67-c0b0-1106-77dd-9ef83a1075de
+		summarizeBy: none
+		sourceColumn: is_fix
+
+	column furc_code
+		dataType: string
+		isHidden
+		lineageTag: 8b06533d-3359-7caa-5a93-40eb18fb8d3a
+		summarizeBy: none
+		sourceColumn: furc_code
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: 91a42e30-8f77-7537-9555-601b7aea1709
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: 81cbd65e-2070-fc58-4711-9c58d18dd72d
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column balance_at_work
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3cb19d09-e3d3-d2a5-d736-97dcdfa0db43
+		summarizeBy: none
+		sourceColumn: balance_at_work
+
+	column days_since_dos
+		dataType: int64
+		formatString: 0
+		lineageTag: 22baddce-8996-d2e9-2f5f-752b981aaeed
+		summarizeBy: none
+		sourceColumn: days_since_dos
+
+	column days_since_bill
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ab1fc03-7157-354b-32e2-b46fe7fc99cc
+		summarizeBy: none
+		sourceColumn: days_since_bill
+
+	column dos_age_bucket
+		dataType: string
+		lineageTag: cd53d016-99f4-e5e4-2d5e-b2757672d89b
+		summarizeBy: none
+		sourceColumn: dos_age_bucket
+		sortByColumn: dos_age_order
+
+	column credited_receipts
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2a677a55-98d7-1be4-5803-17841bda6baa
+		summarizeBy: none
+		sourceColumn: credited_receipts
+
+	column notes
+		dataType: string
+		lineageTag: 5224c378-3201-65fa-a6a2-215dfd522e5b
+		summarizeBy: none
+		sourceColumn: notes
+
+	column dos_age_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e20ec22-6eca-0921-c901-f7d79929c35c
+		summarizeBy: none
+		sourceColumn: dos_age_order
+
+	partition fct_claim_activity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_claim_activity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"activity_id", Int64.Type}, {"claim_no", Int64.Type}, {"user_key", type text}, {"act_at", type datetime}, {"act_date", type date}, {"activity_type", type text}, {"is_fix", Int64.Type}, {"furc_code", type text}, {"plan_code", type text}, {"svc_cntr_code", type text}, {"balance_at_work", Currency.Type}, {"days_since_dos", Int64.Type}, {"days_since_bill", Int64.Type}, {"dos_age_bucket", type text}, {"credited_receipts", Currency.Type}, {"notes", type text}}, "en-US"),
+				    Add_dos_age_order = Table.AddColumn(Data, "dos_age_order", each List.PositionOf({"0-30", "31-60", "61-90", "91-120", "Over 120"}, [dos_age_bucket]) + 1, Int64.Type),
+				    Result = Table.SelectColumns(Add_dos_age_order, {"activity_id", "claim_no", "user_key", "act_at", "act_date", "activity_type", "is_fix", "furc_code", "plan_code", "svc_cntr_code", "balance_at_work", "days_since_dos", "days_since_bill", "dos_age_bucket", "credited_receipts", "notes", "dos_age_order"})
+				in
+				    Result

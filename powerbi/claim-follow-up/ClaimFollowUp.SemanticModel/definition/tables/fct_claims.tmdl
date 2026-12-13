@@ -1,0 +1,323 @@
+table fct_claims
+	lineageTag: 0d4541c6-a5b5-183d-2fd0-42afdd620cbe
+
+	column claim_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 983ce3b7-d8cd-39e0-3b5a-255bb279e7d1
+		summarizeBy: none
+		sourceColumn: claim_no
+
+	column furc_code
+		dataType: string
+		isHidden
+		lineageTag: 8a7abc22-c663-60af-6c30-d95493fab0c6
+		summarizeBy: none
+		sourceColumn: furc_code
+
+	column furc_group
+		dataType: string
+		isHidden
+		lineageTag: 28a807f5-f01d-69b3-921b-8703426105a2
+		summarizeBy: none
+		sourceColumn: furc_group
+
+	column carrier_code
+		dataType: string
+		isHidden
+		lineageTag: 36aedf8e-ff9d-042b-263d-feb4642aef14
+		summarizeBy: none
+		sourceColumn: carrier_code
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: a9bde88d-32b0-5616-9289-1e47d722b6fa
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: 27a19de1-7682-9af5-670a-a8fb811cd4c0
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: d8c93cee-a68e-7aa8-cb51-ea831ccbcb83
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column pat_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ecb0a82-6887-2372-cd4a-b405be38187c
+		summarizeBy: none
+		sourceColumn: pat_no
+
+	column service_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4c88bb0b-521e-9ebd-324b-65f01abf741d
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bill_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bbf71572-2ba4-ebc1-0fa1-a5c29331921c
+		summarizeBy: none
+		sourceColumn: bill_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_added
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 51a89634-8ffe-a353-6eaa-1700598b8937
+		summarizeBy: none
+		sourceColumn: date_added
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column snooze_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3ee18b1e-8db2-aee7-aa9b-5bc13828cbae
+		summarizeBy: none
+		sourceColumn: snooze_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_denied
+		dataType: int64
+		formatString: 0
+		lineageTag: c0e377d5-b476-3b71-3677-f5722e09f7bf
+		summarizeBy: none
+		sourceColumn: is_denied
+
+	column is_rejection
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a516926-88f5-b7fb-e9e8-d82bc19476b0
+		summarizeBy: none
+		sourceColumn: is_rejection
+
+	column tracking_number
+		dataType: string
+		lineageTag: 257ed3c9-957c-4a6d-b62a-36aad274fcd8
+		summarizeBy: none
+		sourceColumn: tracking_number
+
+	column not_billed
+		dataType: int64
+		formatString: 0
+		lineageTag: d9fea776-0c08-facd-639a-bb0f5e007196
+		summarizeBy: none
+		sourceColumn: not_billed
+
+	column amount_billed
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d021dc2f-5eab-282f-ef27-557ff879607c
+		summarizeBy: none
+		sourceColumn: amount_billed
+
+	column receipts
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e8b83fd4-de80-1af7-e298-e32019165fea
+		summarizeBy: none
+		sourceColumn: receipts
+
+	column adjustments
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d143e8ab-1c7b-c675-ad8f-943baf3e71a6
+		summarizeBy: none
+		sourceColumn: adjustments
+
+	column denial_writeoff
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 02393183-33bb-9d5e-1e37-0f024fa0d013
+		summarizeBy: none
+		sourceColumn: denial_writeoff
+
+	column timely_filing_writeoff
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5af775ac-6d15-c397-f209-95edf43852a5
+		summarizeBy: none
+		sourceColumn: timely_filing_writeoff
+
+	column balance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4fa9b0f5-32f7-9979-4519-fad923a201f4
+		summarizeBy: none
+		sourceColumn: balance
+
+	column ledger_balance
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e06df1af-56cb-ed4b-949d-46dcd110be29
+		summarizeBy: none
+		sourceColumn: ledger_balance
+
+	column last_paid_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e9d09e7a-68bc-c595-62b4-3551795ca350
+		summarizeBy: none
+		sourceColumn: last_paid_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column claim_status
+		dataType: string
+		lineageTag: e3f52646-2ce7-2196-47ae-af70d6155ce3
+		summarizeBy: none
+		sourceColumn: claim_status
+
+	column days_since_dos
+		dataType: int64
+		formatString: 0
+		lineageTag: 20f1f0c2-3125-5f3e-ca37-1ac93c48ae67
+		summarizeBy: none
+		sourceColumn: days_since_dos
+
+	column days_since_bill
+		dataType: int64
+		formatString: 0
+		lineageTag: afe1fcd1-e096-27ac-f7fa-794795feb41b
+		summarizeBy: none
+		sourceColumn: days_since_bill
+
+	column dos_age_bucket
+		dataType: string
+		lineageTag: a1babb55-83ec-cc87-5ab0-b201e54191ef
+		summarizeBy: none
+		sourceColumn: dos_age_bucket
+		sortByColumn: dos_age_order
+
+	column bill_age_bucket
+		dataType: string
+		lineageTag: 0eda996f-49c4-ee04-e9bd-a440a883d560
+		summarizeBy: none
+		sourceColumn: bill_age_bucket
+		sortByColumn: bill_age_order
+
+	column touches
+		dataType: int64
+		formatString: 0
+		lineageTag: 26ba18f2-af92-eec2-eca3-ebccaf9897e8
+		summarizeBy: none
+		sourceColumn: touches
+
+	column note_touches
+		dataType: int64
+		formatString: 0
+		lineageTag: ea526f70-b8e7-284d-2015-d991a2f3fced
+		summarizeBy: none
+		sourceColumn: note_touches
+
+	column fix_touches
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a6e78fb-1f19-9e7c-b8df-7e6c4e9b1275
+		summarizeBy: none
+		sourceColumn: fix_touches
+
+	column first_touch_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ccb7ef80-a2a0-7a2f-b748-6da0186ae3ba
+		summarizeBy: none
+		sourceColumn: first_touch_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_touch_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: beca2332-ba0f-e264-06eb-c4f1c50756cd
+		summarizeBy: none
+		sourceColumn: last_touch_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_user_key
+		dataType: string
+		isHidden
+		lineageTag: e11805a3-4804-edc4-b103-af7c80a9af85
+		summarizeBy: none
+		sourceColumn: last_user_key
+
+	column days_to_first_touch
+		dataType: int64
+		formatString: 0
+		lineageTag: e0b56c01-dbb8-6e7b-2a1b-d3641b35ba10
+		summarizeBy: none
+		sourceColumn: days_to_first_touch
+
+	column snooze_overdue
+		dataType: int64
+		formatString: 0
+		lineageTag: 764a7dca-7117-0dab-6f85-bec5dfb8c5e2
+		summarizeBy: none
+		sourceColumn: snooze_overdue
+
+	column notes_only
+		dataType: int64
+		formatString: 0
+		lineageTag: 626ea18c-732c-9435-4f6b-74cd4488a76a
+		summarizeBy: none
+		sourceColumn: notes_only
+
+	column filing_days_left
+		dataType: int64
+		formatString: 0
+		lineageTag: fe1b7e29-461f-5e47-cd69-044f7f3855af
+		summarizeBy: none
+		sourceColumn: filing_days_left
+
+	column bill_age_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f878a53-e75b-eb8b-abb3-06337af74648
+		summarizeBy: none
+		sourceColumn: bill_age_order
+
+	column dos_age_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4af741cd-28b3-066e-a1c6-f29096c68d68
+		summarizeBy: none
+		sourceColumn: dos_age_order
+
+	column work_flag = SWITCH ( TRUE (), [notes_only] = 1, "Needs rebill or appeal", [snooze_overdue] = 1, "Overdue follow-up" )
+		dataType: string
+		lineageTag: 4cfa7ed3-b70b-5ecf-2eb6-9a91baa83d9a
+		summarizeBy: none
+
+	partition fct_claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_claims.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"claim_no", Int64.Type}, {"furc_code", type text}, {"furc_group", type text}, {"carrier_code", type text}, {"plan_code", type text}, {"svc_cntr_code", type text}, {"practice_code", type text}, {"pat_no", Int64.Type}, {"service_date", type date}, {"bill_date", type date}, {"date_added", type date}, {"snooze_date", type date}, {"is_denied", Int64.Type}, {"is_rejection", Int64.Type}, {"tracking_number", type text}, {"not_billed", Int64.Type}, {"amount_billed", Currency.Type}, {"receipts", Currency.Type}, {"adjustments", Currency.Type}, {"denial_writeoff", Currency.Type}, {"timely_filing_writeoff", Currency.Type}, {"balance", Currency.Type}, {"ledger_balance", Currency.Type}, {"last_paid_date", type date}, {"claim_status", type text}, {"days_since_dos", Int64.Type}, {"days_since_bill", Int64.Type}, {"dos_age_bucket", type text}, {"bill_age_bucket", type text}, {"touches", Int64.Type}, {"note_touches", Int64.Type}, {"fix_touches", Int64.Type}, {"first_touch_date", type date}, {"last_touch_date", type date}, {"last_user_key", type text}, {"days_to_first_touch", Int64.Type}, {"snooze_overdue", Int64.Type}, {"notes_only", Int64.Type}, {"filing_days_left", Int64.Type}}, "en-US"),
+				    Add_bill_age_order = Table.AddColumn(Data, "bill_age_order", each List.PositionOf({"Under 7", "7-15", "16-30", "31-45", "46-60", "Over 60", "Not billed"}, [bill_age_bucket]) + 1, Int64.Type),
+				    Add_dos_age_order = Table.AddColumn(Add_bill_age_order, "dos_age_order", each List.PositionOf({"Under 7", "7-15", "16-30", "31-45", "46-60", "Over 60"}, [dos_age_bucket]) + 1, Int64.Type),
+				    Result = Table.SelectColumns(Add_dos_age_order, {"claim_no", "furc_code", "furc_group", "carrier_code", "plan_code", "svc_cntr_code", "practice_code", "pat_no", "service_date", "bill_date", "date_added", "snooze_date", "is_denied", "is_rejection", "tracking_number", "not_billed", "amount_billed", "receipts", "adjustments", "denial_writeoff", "timely_filing_writeoff", "balance", "ledger_balance", "last_paid_date", "claim_status", "days_since_dos", "days_since_bill", "dos_age_bucket", "bill_age_bucket", "touches", "note_touches", "fix_touches", "first_touch_date", "last_touch_date", "last_user_key", "days_to_first_touch", "snooze_overdue", "notes_only", "filing_days_left", "bill_age_order", "dos_age_order"})
+				in
+				    Result

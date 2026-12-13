@@ -1,0 +1,9 @@
+carrier_code,carrier_name,plan_code,plan_name,financial_class,timely_filing_days
+HHI,Harbor Health Insurance,HHI01,Harbor Open Access,Commercial,90
+KMU,Keystone Mutual,KMU01,Keystone Choice PPO,Commercial,180
+MAD,Meridian Advantage,MAD01,Meridian Advantage HMO,Medicare Advantage,90
+MCD,State Medicaid,MCD01,Medicaid Fee for Service,Medicaid,180
+MCR,Medicare,MCR01,Medicare Part B,Medicare,365
+SHP,Summit Health Plan,SHP01,Summit PPO,Commercial,180
+SHP,Summit Health Plan,SHP02,Summit HMO,Commercial,180
+TRW,Trailway Workers Comp,TRW01,Trailway WC,Workers Comp,365
