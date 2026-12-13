@@ -1,5 +1,10 @@
--- One row per dial, with the lead's source, which attempt this was, and how long the lead
--- waited for its first call.
+-- One row per dial, with the lead's source, which attempt this was, how long the lead
+-- waited for its first call, and how far down the pipeline the call got:
+--   1. No pickup                     no answer, voicemail, busy
+--   2. Picked up, no conversation    a wrong number, or a no within conversation_seconds
+--   3. Denied                        a real conversation that ended in a no
+--   4. Open                          asked to be called back
+--   5. Meeting set                   qualified, meeting booked with the client's sales team
 SET NOCOUNT ON;
 
 DROP TABLE IF EXISTS build.fct_calls;
@@ -17,6 +22,17 @@ SELECT
     c.disposition,
     c.is_contact,
     c.is_qualified,
+    c.is_pickup,
+    CAST(CASE WHEN c.is_open = 1
+                OR (c.is_contact = 1 AND c.talk_seconds >= cfg.conversation_seconds) THEN 1 ELSE 0 END AS bit) AS is_conversation,
+    c.is_open,
+    CASE
+        WHEN c.is_qualified = 1                                              THEN '5. Meeting set'
+        WHEN c.is_open = 1                                                   THEN '4. Open'
+        WHEN c.is_contact = 1 AND c.talk_seconds >= cfg.conversation_seconds THEN '3. Denied'
+        WHEN c.is_pickup = 1                                                 THEN '2. Picked up, no conversation'
+        ELSE                                                                      '1. No pickup'
+    END                                                                      AS call_stage,
     c.ring_seconds,
     c.talk_seconds,
     c.wrap_seconds,
@@ -25,5 +41,6 @@ SELECT
 INTO build.fct_calls
 FROM staging.calls       AS c
 LEFT JOIN staging.leads  AS l ON l.lead_id = c.lead_id
-LEFT JOIN staging.agents AS a ON a.agent_id = c.agent_id;
+LEFT JOIN staging.agents AS a ON a.agent_id = c.agent_id
+CROSS JOIN ops.run_config AS cfg;
 GO

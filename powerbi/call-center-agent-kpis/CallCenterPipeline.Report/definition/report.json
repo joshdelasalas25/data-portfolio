@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "CallCenterPipeline.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "page": "1.3.97",
+        "visual": "1.8.97",
+        "report": "2.0.97"
+      }
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "items": [
+        {
+          "path": "CallCenterPipeline.json",
+          "name": "CallCenterPipeline.json",
+          "type": "CustomTheme"
+        }
+      ],
+      "type": "RegisteredResources"
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

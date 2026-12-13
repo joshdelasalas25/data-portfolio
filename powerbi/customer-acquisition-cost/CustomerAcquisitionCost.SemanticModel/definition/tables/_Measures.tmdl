@@ -1,0 +1,240 @@
+table _Measures
+	lineageTag: 6ad30f82-98d6-a8aa-3394-b3d05ca16002
+
+	/// Meta Ads spend, matched to ad sets and months.
+	measure 'Ad Spend' = SUM ( adset_monthly[spend] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: b24b5d7a-e3f3-7988-5c38-d5db1b8ac12c
+
+	measure 'Signups' = COUNTROWS ( fct_users )
+		formatString: #,0
+		displayFolder: 1 Acquisition
+		lineageTag: 3f05e233-181f-261a-61ca-041bb6446581
+
+	/// Signups who started a paid subscription.
+	measure 'Customers' = CALCULATE ( COUNTROWS ( fct_users ), fct_users[is_customer] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Acquisition
+		lineageTag: 8fcb706c-e63d-52d6-d8f1-1e193356e244
+
+	measure 'Signup to Paid' = DIVIDE ( [Customers], [Signups] )
+		formatString: 0.0%
+		displayFolder: 1 Acquisition
+		lineageTag: 3d9425d3-2b56-43e3-ff1f-f64ace6885ae
+
+	measure 'Paid Months' = SUM ( fct_users[paid_months] )
+		formatString: #,0
+		displayFolder: 1 Acquisition
+		lineageTag: cd4739a7-682e-667c-04f6-069b810ca9af
+
+	/// Succeeded charges after card fees.
+	measure 'Net Revenue' = SUM ( fct_users[net_revenue] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: 61542675-4755-19fb-38bb-ed6f4b3b4d74
+
+	measure 'Customer AI Cost' = CALCULATE ( SUM ( fct_users[ai_cost] ), fct_users[is_customer] = TRUE () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: 0cd0a9c5-25b3-0c23-5c26-ef8825e0327d
+
+	/// Generation cost of signups who never paid: part of what it costs to win a customer.
+	measure 'Free User AI Cost' = CALCULATE ( SUM ( fct_users[ai_cost] ), fct_users[is_customer] = FALSE () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: 60fabefd-4b5b-6a47-12e6-72b3df0e4d5b
+
+	measure 'Cancellations' = CALCULATE ( COUNTROWS ( fct_users ), fct_users[is_customer] = TRUE (), NOT ISBLANK ( fct_users[canceled_at] ) )
+		formatString: #,0
+		displayFolder: 1 Acquisition
+		lineageTag: 150cf92d-4f44-e593-551b-5580eb207f42
+
+	/// Cost to acquire one customer: ad spend plus free users' AI cost, over customers.
+	measure 'CAC' = DIVIDE ( [Ad Spend] + [Free User AI Cost], [Customers] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: d1e6efa5-084a-545b-d474-4336e842a2e2
+
+	/// What a paying customer earns per paid month after card fees and AI cost.
+	measure 'Margin per Month' = DIVIDE ( [Net Revenue] - [Customer AI Cost], [Paid Months] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Acquisition
+		lineageTag: ed11ab59-87e6-7e98-0847-e547fb6f7edd
+
+	measure 'AI Cost per Paid Month' = DIVIDE ( [Customer AI Cost], [Paid Months] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Acquisition
+		lineageTag: a09803a1-1c68-55bc-2846-54ea174e3c67
+
+	measure 'Monthly Churn' = DIVIDE ( [Cancellations], [Paid Months] )
+		formatString: 0.0%
+		displayFolder: 1 Acquisition
+		lineageTag: 6fadccab-a828-813c-b02f-62bab2c782a6
+
+	/// Lifetime value: margin per month over monthly churn.
+	measure 'LTV' = DIVIDE ( [Margin per Month], [Monthly Churn] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Acquisition
+		lineageTag: c1623468-bdb5-5c44-850a-72b356f0fad1
+
+	measure 'LTV to CAC' = DIVIDE ( [LTV], [CAC] )
+		formatString: 0.00x
+		displayFolder: 1 Acquisition
+		lineageTag: 404add91-4783-65c2-e285-fbea7df11946
+
+	measure 'Payback Months' = DIVIDE ( [CAC], [Margin per Month] )
+		formatString: #,0.0
+		displayFolder: 1 Acquisition
+		lineageTag: 5866d2e9-a180-307c-3ee4-e119f8c98458
+
+	/// Succeeded charges, before card fees.
+	measure 'Revenue' = SUM ( kpi_monthly[revenue] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Growth
+		lineageTag: c54d99a0-9243-0ef7-1752-4942bd612925
+
+	/// Subscriptions started, by start month.
+	measure 'New Customers' = SUM ( kpi_monthly[new_customers] )
+		formatString: #,0
+		displayFolder: 2 Growth
+		lineageTag: df42ffb0-ec14-2f8c-81a8-bdf85f95df7e
+
+	measure 'AI Cost' = SUM ( kpi_monthly[ai_cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Growth
+		lineageTag: 6cb6b17e-af4b-d012-f6e7-32702a2cab7b
+
+	/// Subscribers still active on the last day of the latest month in view.
+	measure 'Paying Subscribers' =
+			VAR LastMonth = MAX ( kpi_monthly[month] )
+			RETURN CALCULATE ( SUM ( kpi_monthly[active_subscribers] ), kpi_monthly[month] = LastMonth )
+		formatString: #,0
+		displayFolder: 2 Growth
+		lineageTag: bd96d77e-0e33-1097-989d-a59d16addfe2
+
+	/// Share of a start-month cohort still subscribed N months later, counting only cohorts old enough to reach N.
+	measure 'Retention' = DIVIDE ( SUM ( cohort_retention[still_subscribed] ), SUM ( cohort_retention[eligible] ) )
+		formatString: 0%
+		displayFolder: 2 Growth
+		lineageTag: d6680a05-aef4-1d9e-32ba-aa56a1cf8c0d
+
+	measure 'Provider Cost' = SUM ( provider_comparison[cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Growth
+		lineageTag: fe68e60d-1b63-f968-ed46-df1ea0169603
+
+	/// Per second of video, or per image.
+	measure 'Cost per Unit' = IF ( HASONEVALUE ( provider_comparison[model] ), DIVIDE ( SUM ( provider_comparison[cost] ), SUM ( provider_comparison[output_units] ) ) )
+		formatString: \$0.0000
+		displayFolder: 2 Growth
+		lineageTag: 07b9fe25-67ad-fdf1-3d07-ea4743d5b562
+
+	/// What the year would have cost less if every unit of the model had run on its cheaper provider.
+	measure 'Savings If Moved' = SUM ( provider_comparison[savings_if_moved] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Growth
+		lineageTag: 9db15979-08e7-6fb2-6a9e-e80d09377ba8
+
+	measure 'Header Acquisition' = "Meta Ads signups, " & FORMAT ( MIN ( dim_month[month] ), "mmm" ) & " to " & FORMAT ( MAX ( dim_month[month] ), "mmm yyyy" ) & "   |   Data as of " & FORMAT ( EOMONTH ( CALCULATE ( MAX ( dim_month[month] ), REMOVEFILTERS ( dim_month ) ), 0 ), "d mmm yyyy" )
+		displayFolder: 3 Titles
+		lineageTag: d5bfa4b8-119a-b300-209c-21df3bd0b654
+
+	measure 'Header Growth' = "All channels, " & FORMAT ( MIN ( dim_month[month] ), "mmm" ) & " to " & FORMAT ( MAX ( dim_month[month] ), "mmm yyyy" ) & "   |   Data as of " & FORMAT ( EOMONTH ( CALCULATE ( MAX ( dim_month[month] ), REMOVEFILTERS ( dim_month ) ), 0 ), "d mmm yyyy" )
+		displayFolder: 3 Titles
+		lineageTag: d72e8fdc-effb-b1d1-0947-6facb216e874
+
+	measure 'Title Losing Spend' =
+			VAR Sets = ADDCOLUMNS ( VALUES ( dim_segment[segment] ), "@r", [LTV to CAC], "@s", [Ad Spend] )
+			VAR Losers = FILTER ( Sets, NOT ISBLANK ( [@r] ) && [@r] < 1 )
+			VAR N = COUNTROWS ( Losers )
+			VAR Lost = SUMX ( Losers, [@s] )
+			VAR Who = SWITCH ( N, 1, "One ad set", 2, "Two ad sets", 3, "Three ad sets", N & " ad sets" )
+			RETURN IF ( N = 0, "Every ad set earns back more than it costs",
+			    Who & " took $" & FORMAT ( Lost / 1000, "#,0" ) & "K (" & FORMAT ( DIVIDE ( Lost, [Ad Spend] ), "0%" ) & " of spend) and earn back less than they cost" )
+		displayFolder: 3 Titles
+		lineageTag: 9ef9c28b-f306-39aa-5c5c-7afd2e86ce58
+
+	measure 'Title Return' =
+			VAR Sets = FILTER ( ADDCOLUMNS ( VALUES ( dim_segment[segment] ), "@r", [LTV to CAC] ), NOT ISBLANK ( [@r] ) )
+			VAR Best = TOPN ( 1, Sets, [@r], DESC )
+			VAR Worst = TOPN ( 1, Sets, [@r], ASC )
+			RETURN MAXX ( Best, dim_segment[segment] ) & " returns " & FORMAT ( MAXX ( Best, [@r] ), "0.00" ) & "x its cost; "
+			    & MAXX ( Worst, dim_segment[segment] ) & " only " & FORMAT ( MAXX ( Worst, [@r] ), "0.00" ) & "x"
+		displayFolder: 3 Titles
+		lineageTag: b12148c6-e059-ae1a-4e2c-78a7847d392c
+
+	measure 'Title Payback' =
+			VAR Sets = FILTER ( ADDCOLUMNS ( VALUES ( dim_segment[segment] ), "@p", [Payback Months] ), NOT ISBLANK ( [@p] ) )
+			VAR Fast = TOPN ( 1, Sets, [@p], ASC )
+			VAR Slow = TOPN ( 1, Sets, [@p], DESC )
+			RETURN MAXX ( Fast, dim_segment[segment] ) & " pays back its ad cost in " & FORMAT ( MAXX ( Fast, [@p] ), "0" ) & " months; "
+			    & MAXX ( Slow, dim_segment[segment] ) & " takes " & FORMAT ( MAXX ( Slow, [@p] ), "0" )
+		displayFolder: 3 Titles
+		lineageTag: 3f10ca36-af3b-1963-ce6e-9f057ee21c26
+
+	measure 'Title Revenue' =
+			VAR Months = ADDCOLUMNS ( VALUES ( dim_month[month] ), "@r", [Revenue], "@s", [Ad Spend] )
+			VAR Crossed = MINX ( FILTER ( Months, [@r] > [@s] ), dim_month[month] )
+			VAR LastMonth = MAXX ( Months, dim_month[month] )
+			VAR LastRow = FILTER ( Months, dim_month[month] = LastMonth )
+			VAR Ratio = DIVIDE ( MAXX ( LastRow, [@r] ), MAXX ( LastRow, [@s] ) )
+			RETURN IF ( ISBLANK ( Crossed ), "Revenue has not yet passed ad spend",
+			    "Revenue passed ad spend in " & FORMAT ( Crossed, "mmmm" ) & " and was " & FORMAT ( Ratio, "0.0" ) & "x spend by " & FORMAT ( LastMonth, "mmmm" ) )
+		displayFolder: 3 Titles
+		lineageTag: ee0c90d0-dc96-0f1f-965b-1fd274203c5e
+
+	measure 'Title Subscribers' =
+			VAR FirstMonth = MIN ( kpi_monthly[month] )
+			VAR LastMonth = MAX ( kpi_monthly[month] )
+			VAR AtStart = CALCULATE ( SUM ( kpi_monthly[active_subscribers] ), kpi_monthly[month] = FirstMonth )
+			VAR AtEnd = CALCULATE ( SUM ( kpi_monthly[active_subscribers] ), kpi_monthly[month] = LastMonth )
+			RETURN "Paying subscribers grew from " & FORMAT ( AtStart, "#,0" ) & " in " & FORMAT ( FirstMonth, "mmmm" ) & " to "
+			    & FORMAT ( AtEnd, "#,0" ) & " in " & FORMAT ( LastMonth, "mmmm" )
+		displayFolder: 3 Titles
+		lineageTag: 48691b23-ce00-77a0-ff8b-8b20f4944aeb
+
+	measure 'Title Retention' =
+			VAR Cohorts = FILTER ( ADDCOLUMNS ( VALUES ( cohort_retention[cohort_month] ),
+			    "@r", CALCULATE ( [Retention], cohort_retention[months_since_start] = 6 ) ), NOT ISBLANK ( [@r] ) )
+			RETURN FORMAT ( MINX ( Cohorts, [@r] ), "0%" ) & " to " & FORMAT ( MAXX ( Cohorts, [@r] ), "0%" )
+			    & " of each month's new customers are still paying six months later"
+		displayFolder: 3 Titles
+		lineageTag: 2cd3e1e8-020e-5ae6-73f3-ea5cba9b2f3b
+
+	measure 'Title Providers' =
+			VAR ByModel = ADDCOLUMNS ( VALUES ( provider_comparison[model] ), "@s", [Savings If Moved] )
+			VAR Best = TOPN ( 1, ByModel, [@s], DESC )
+			VAR TopModel = MAXX ( Best, provider_comparison[model] )
+			VAR Cheaper = CALCULATE ( MAX ( provider_comparison[cheapest_provider] ), provider_comparison[model] = TopModel )
+			RETURN "Running all " & TopModel & " on " & Cheaper & " would have saved $" & FORMAT ( MAXX ( Best, [@s] ), "#,0" ) & " this year"
+		displayFolder: 3 Titles
+		lineageTag: 9a6216c7-377a-390b-c67b-abcd7a9c6490
+
+	measure 'Color Return' = IF ( [LTV to CAC] < 1, "#E41E3F", "#0866FF" )
+		displayFolder: 4 Colors
+		lineageTag: e5e42020-d1a3-057b-6c18-1fa9a3b0cbf7
+
+	measure 'Color Blue' = "#0866FF"
+		displayFolder: 4 Colors
+		lineageTag: d654a6d2-8d26-6284-1d26-f249f23fce13
+
+	measure 'Color LTV to CAC' = SWITCH ( TRUE (), [LTV to CAC] < 1, "#B0122C", [LTV to CAC] >= 3, "#1D6B32", "#1C2B33" )
+		displayFolder: 4 Colors
+		lineageTag: 57ae82dc-b351-5ff4-0464-d2e06e42c02a
+
+	measure 'Back LTV to CAC' = SWITCH ( TRUE (), [LTV to CAC] < 1, "#FDE8EB", [LTV to CAC] >= 3, "#E6F4EA" )
+		displayFolder: 4 Colors
+		lineageTag: 45587712-df1f-139b-88a4-dc5cfe418a51
+
+	measure 'Color Payback' = IF ( [Payback Months] > 12, "#B0122C", "#1C2B33" )
+		displayFolder: 4 Colors
+		lineageTag: 12e70a8c-2dc4-d6f2-4779-7638e8e13080
+
+	measure 'Back Retention' = SWITCH ( TRUE (), ISBLANK ( [Retention] ), BLANK (), [Retention] >= 0.9, "#94BFFF", [Retention] >= 0.8, "#B5D3FF", [Retention] >= 0.7, "#D1E3FF", [Retention] >= 0.6, "#E6F0FF", "#F5F9FF" )
+		displayFolder: 4 Colors
+		lineageTag: ddc04875-5260-8a2e-da03-5710677bd6ba
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = Int64.Type], {})

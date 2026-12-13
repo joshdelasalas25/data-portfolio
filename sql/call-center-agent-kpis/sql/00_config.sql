@@ -13,9 +13,12 @@ CREATE TABLE ops.run_config (
     shift_end       time(0)       NOT NULL,   -- missing logout = end of shift
     max_reject_rate decimal(5, 4) NOT NULL,   -- a dialer export rejecting over this share of rows fails the run
     new_hire_days   int           NOT NULL,   -- agents with less tenure than this are flagged as ramping
-    flag_ratio      decimal(5, 2) NOT NULL    -- how far from the floor median before an agent is flagged
+    flag_ratio      decimal(5, 2) NOT NULL,   -- how far from the floor median before an agent is flagged
+    conversation_seconds int      NOT NULL    -- talk time before a pickup counts as a real conversation
 );
-INSERT INTO ops.run_config VALUES ('17:30', 0.01, 90, 1.30);
+GO
+-- separate batch: compiled together, the insert would be checked against the old table's columns
+INSERT INTO ops.run_config VALUES ('17:30', 0.01, 90, 1.30, 60);
 
 IF OBJECT_ID('ops.run_log') IS NULL
     CREATE TABLE ops.run_log (

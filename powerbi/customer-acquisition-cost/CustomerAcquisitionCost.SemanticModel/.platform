@@ -1,0 +1,11 @@
+{
+  "config": {
+    "version": "2.0",
+    "logicalId": "6641a41b-e360-fce9-8ceb-e1d347ef233e"
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "displayName": "CustomerAcquisitionCost",
+    "type": "SemanticModel"
+  }
+}

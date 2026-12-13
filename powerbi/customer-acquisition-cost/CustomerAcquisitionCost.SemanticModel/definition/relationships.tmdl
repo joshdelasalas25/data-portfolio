@@ -1,0 +1,20 @@
+relationship fct_users__segment
+	fromColumn: fct_users.segment
+	toColumn: dim_segment.segment
+
+relationship adset_monthly__segment
+	fromColumn: adset_monthly.segment
+	toColumn: dim_segment.segment
+
+relationship fct_users__signup_month
+	fromColumn: fct_users.signup_month
+	toColumn: dim_month.month
+
+relationship adset_monthly__month
+	fromColumn: adset_monthly.month
+	toColumn: dim_month.month
+
+relationship kpi_monthly__month
+	fromColumn: kpi_monthly.month
+	toColumn: dim_month.month
+

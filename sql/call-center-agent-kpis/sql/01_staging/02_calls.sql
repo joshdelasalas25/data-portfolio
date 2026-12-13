@@ -19,6 +19,8 @@ SELECT
     m.disposition,
     TRY_CAST(m.is_contact AS bit)                AS is_contact,      -- 'True' / 'False'
     TRY_CAST(m.is_qualified AS bit)              AS is_qualified,
+    TRY_CAST(m.is_pickup AS bit)                 AS is_pickup,       -- someone answered, even a wrong number
+    TRY_CAST(m.is_open AS bit)                   AS is_open,         -- asked for a callback or booked a meeting
     TRY_CAST(d.ring_seconds AS int)              AS ring_seconds,
     TRY_CAST(d.talk_seconds AS int)              AS talk_seconds,
     TRY_CAST(d.wrap_seconds AS int)              AS wrap_seconds,
@@ -35,7 +37,7 @@ LEFT JOIN raw.disposition_map AS m ON m.raw_label = UPPER(TRIM(d.disposition));
 
 DROP TABLE IF EXISTS staging.calls;
 SELECT call_id, call_ts, agent_id, lead_id, raw_disposition, disposition, is_contact, is_qualified,
-       ring_seconds, talk_seconds, wrap_seconds
+       is_pickup, is_open, ring_seconds, talk_seconds, wrap_seconds
 INTO staging.calls
 FROM #calls_typed
 WHERE reject_reason IS NULL;

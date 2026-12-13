@@ -1,0 +1,29 @@
+source,stage_order,stage,leads,share_of_previous,share_of_dialed
+All sources,1,Dialed,33306,,1
+All sources,2,Picked up,24616,0.739,0.7391
+All sources,3,Conversation,18405,0.748,0.5526
+All sources,4,Open,6823,0.371,0.2049
+All sources,5,Meeting set,4490,0.658,0.1348
+All sources,6,Meeting held,3532,0.787,0.106
+All sources,7,Won,1249,0.354,0.0375
+Purchased list,1,Dialed,13314,,1
+Purchased list,2,Picked up,7345,0.552,0.5517
+Purchased list,3,Conversation,4630,0.63,0.3478
+Purchased list,4,Open,1425,0.308,0.107
+Purchased list,5,Meeting set,712,0.5,0.0535
+Purchased list,6,Meeting held,557,0.782,0.0418
+Purchased list,7,Won,191,0.343,0.0143
+Referral,1,Dialed,2912,,1
+Referral,2,Picked up,2678,0.92,0.9196
+Referral,3,Conversation,2166,0.809,0.7438
+Referral,4,Open,913,0.422,0.3135
+Referral,5,Meeting set,671,0.735,0.2304
+Referral,6,Meeting held,515,0.768,0.1769
+Referral,7,Won,180,0.35,0.0618
+Web form,1,Dialed,17080,,1
+Web form,2,Picked up,14593,0.854,0.8544
+Web form,3,Conversation,11609,0.796,0.6797
+Web form,4,Open,4485,0.386,0.2626
+Web form,5,Meeting set,3107,0.693,0.1819
+Web form,6,Meeting held,2460,0.792,0.144
+Web form,7,Won,878,0.357,0.0514

@@ -1,6 +1,6 @@
 # Data portfolio
 
-Nine case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and two in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
+Eleven case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and four in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
 
 ## SQL (T-SQL on Microsoft SQL Server)
 
@@ -18,7 +18,7 @@ Nine case studies that rebuild analytics work I did in production, on synthetic 
 
 More SQL:
 
-- **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour.
+- **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard and a cold call pipeline (dial, pickup, conversation, open, meeting, won) from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour, and the agent who books the most meetings sees 35% of them no-show.
 
 ## Python (pandas, scikit-learn)
 
@@ -43,6 +43,14 @@ More SQL:
 2. **[Claim follow-up and collections dashboard](powerbi/claim-follow-up)**
    - **Problem:** a billing manager needed a weekly view of which claims to work now, which billers turn work into cash, and which collectors get patient balances paid.
    - **Found:** the busiest biller (34 actions a day) ranks last of 6 on cash recovered. 186 open claims ($127K) that need a rebill or appeal have only had notes, listed with whoever touched each one last. Collectors who reach guarantors within 14 days collect 74%.
+
+3. **[Customer acquisition cost dashboard](powerbi/customer-acquisition-cost)**
+   - **Problem:** the founders of an AI video app needed to see which Meta ad sets bring in customers worth more than they cost, how long each takes to pay back, and whether revenue is outgrowing ad spend.
+   - **Found:** the ad set with the most spend (Broad 25-54, $37,818) returns 0.97x, and two ad sets took a third of the budget while earning back less than they cost. Retargeting pricing-page visitors returns 5.03x and pays back in 4 months. Every ad set matches the SQL unit economics to the cent.
+
+4. **[Cold call pipeline dashboard](powerbi/call-center-agent-kpis)**
+   - **Problem:** the manager of an outbound calling floor needed to see where cold call leads drop out between the first dial and a won deal, which lead sources pay off, and which agent is weak at which step.
+   - **Found:** the biggest drop is the pitch: only 37% of leads who talk are open to more. Referral leads end in a deal 6.2% of the time, purchased list leads 1.4%. The agent who books the most meetings wins 11% of them against 38% for the floor. Every total and rate matches the SQL pipeline.
 
 ## How the SQL and Python projects are built
 

@@ -1,0 +1,112 @@
+{
+  "name": "Call Center Pipeline",
+  "dataColors": [
+    "#D9A93E",
+    "#5E7CA8",
+    "#EF6F5E",
+    "#9FB3D1",
+    "#8A6C2E",
+    "#8E9BB4",
+    "#3E5A86",
+    "#E9EEF6"
+  ],
+  "foreground": "#E9EEF6",
+  "foregroundNeutralSecondary": "#8E9BB4",
+  "foregroundNeutralTertiary": "#5D6A82",
+  "background": "#111E36",
+  "backgroundLight": "#0A1428",
+  "backgroundNeutral": "#22324F",
+  "tableAccent": "#D9A93E",
+  "good": "#D9A93E",
+  "neutral": "#8E9BB4",
+  "bad": "#EF6F5E",
+  "maximum": "#D9A93E",
+  "center": "#22324F",
+  "minimum": "#111E36",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9EEF6"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9EEF6"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E9EEF6"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#8E9BB4"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "alignment": "left",
+            "titleWrap": true
+          }
+        ],
+        "border": [
+          {
+            "radius": 8,
+            "color": {
+              "solid": {
+                "color": "#22324F"
+              }
+            },
+            "show": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#111E36"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#0A1428"
+              }
+            }
+          }
+        ],
+        "outspace": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#0A1428"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

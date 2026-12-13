@@ -14,6 +14,8 @@ FROM raw.agents;
 
 -- One row per lead. status is the client's final word: Won, Lost, Rejected by Client (the
 -- client's sales team says the lead never met the criteria), or a calling outcome.
+-- A qualified lead has a meeting booked with the client's sales team: Held, No Show, or
+-- Scheduled (still in the future when the export was taken).
 SELECT
     dbo.clean_id(lead_id)                      AS lead_id,
     dbo.clean_text(source)                     AS source,
@@ -22,7 +24,9 @@ SELECT
     dbo.clean_text(status)                     AS status,
     dbo.parse_ts(qualified_at)                 AS qualified_ts,
     TRY_CAST(dbo.clean_text(closed_at) AS date) AS closed_date,
-    TRY_CAST(deal_value AS decimal(10, 2))     AS deal_value
+    TRY_CAST(deal_value AS decimal(10, 2))     AS deal_value,
+    dbo.parse_ts(meeting_at)                   AS meeting_ts,
+    dbo.clean_text(meeting_status)             AS meeting_status
 INTO staging.leads
 FROM raw.crm_leads;
 

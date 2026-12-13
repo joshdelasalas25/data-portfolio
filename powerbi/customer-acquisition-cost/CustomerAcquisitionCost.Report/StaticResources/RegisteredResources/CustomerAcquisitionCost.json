@@ -1,0 +1,102 @@
+{
+  "name": "Customer Acquisition Cost",
+  "dataColors": [
+    "#0866FF",
+    "#BCC0C4",
+    "#1C2B33",
+    "#65676B",
+    "#94BFFF",
+    "#E4E6EB",
+    "#E41E3F",
+    "#31A24C"
+  ],
+  "foreground": "#1C2B33",
+  "foregroundNeutralSecondary": "#65676B",
+  "foregroundNeutralTertiary": "#BCC0C4",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F0F2F5",
+  "backgroundNeutral": "#DADDE1",
+  "tableAccent": "#0866FF",
+  "good": "#0866FF",
+  "neutral": "#65676B",
+  "bad": "#E41E3F",
+  "maximum": "#0866FF",
+  "center": "#DADDE1",
+  "minimum": "#FFFFFF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2B33"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2B33"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2B33"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#65676B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "alignment": "left",
+            "titleWrap": true
+          }
+        ],
+        "border": [
+          {
+            "radius": 8,
+            "color": {
+              "solid": {
+                "color": "#DADDE1"
+              }
+            },
+            "show": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#F0F2F5"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

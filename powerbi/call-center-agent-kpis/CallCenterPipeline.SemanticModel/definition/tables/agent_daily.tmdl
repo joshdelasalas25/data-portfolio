@@ -1,0 +1,95 @@
+table agent_daily
+	lineageTag: c67e0837-ecad-e900-cd40-8181c4839dd0
+
+	column agent_id
+		dataType: string
+		isHidden
+		lineageTag: 7e72cc81-4676-4148-606f-8fb04aceeb81
+		summarizeBy: none
+		sourceColumn: agent_id
+
+	column work_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 92675fcd-2102-afec-4965-cfc319ecb1b6
+		summarizeBy: none
+		sourceColumn: work_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column logged_seconds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 87cd82a1-602e-1e7b-a2b9-69a9314e728d
+		summarizeBy: none
+		sourceColumn: logged_seconds
+
+	column dials
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1e31d15c-42bf-f961-4e6c-332c1a8e7132
+		summarizeBy: none
+		sourceColumn: dials
+
+	column contacts
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4793cb1d-462a-143c-7aa4-0bf25325a1ca
+		summarizeBy: none
+		sourceColumn: contacts
+
+	column pickups
+		dataType: int64
+		formatString: #,0
+		lineageTag: ec224810-a0af-8028-e600-094aad5bae4f
+		summarizeBy: none
+		sourceColumn: pickups
+
+	column conversations
+		dataType: int64
+		formatString: #,0
+		lineageTag: e04539ad-979f-b67c-69da-e50830e944cb
+		summarizeBy: none
+		sourceColumn: conversations
+
+	column open_to_talk
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42125136-846b-785d-a991-ff74988c7bca
+		summarizeBy: none
+		sourceColumn: open_to_talk
+
+	column qualified
+		dataType: int64
+		formatString: #,0
+		lineageTag: 122ceeb2-77df-f158-adb7-0e71bdf95dd5
+		summarizeBy: none
+		sourceColumn: qualified
+
+	column contact_talk_seconds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36741ed7-c34b-13c9-82c6-5741b514d584
+		summarizeBy: none
+		sourceColumn: contact_talk_seconds
+
+	column handle_seconds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 83f3016d-dbd2-1a87-4f24-284c225f7867
+		summarizeBy: none
+		sourceColumn: handle_seconds
+
+	partition agent_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\agent_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"agent_id", "work_date", "logged_seconds", "dials", "contacts", "pickups", "conversations", "open_to_talk", "qualified", "contact_talk_seconds", "handle_seconds"}),
+				    Blanks = Table.TransformColumns(Selected, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"agent_id", type text}, {"work_date", type date}, {"logged_seconds", Int64.Type}, {"dials", Int64.Type}, {"contacts", Int64.Type}, {"pickups", Int64.Type}, {"conversations", Int64.Type}, {"open_to_talk", Int64.Type}, {"qualified", Int64.Type}, {"contact_talk_seconds", Int64.Type}, {"handle_seconds", Int64.Type}}, "en-US"),
+				    Result = Table.SelectColumns(Data, {"agent_id", "work_date", "logged_seconds", "dials", "contacts", "pickups", "conversations", "open_to_talk", "qualified", "contact_talk_seconds", "handle_seconds"})
+				in
+				    Result

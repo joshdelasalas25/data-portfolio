@@ -47,6 +47,30 @@ SELECT 'dials_tie_out', 'error', 'daily rollup has every call, no more, no less'
     (SELECT SUM(dials) FROM build.agent_daily) - (SELECT COUNT(*) FROM build.fct_calls))
 
 UNION ALL
+-- each pipeline stage sits inside the one before it: no conversation without a pickup, and so on
+SELECT 'stages_nested', 'error', 'each pipeline stage sits inside the one before it', COUNT(*)
+FROM build.fct_calls
+WHERE (is_conversation = 1 AND is_pickup = 0)
+   OR (is_open = 1 AND is_conversation = 0)
+   OR (is_qualified = 1 AND is_open = 0)
+
+UNION ALL
+SELECT 'meetings_recorded', 'error', 'every qualified lead has a meeting date and a known status', COUNT(*)
+FROM staging.leads
+WHERE qualified_ts IS NOT NULL
+  AND (meeting_ts IS NULL OR meeting_ts < qualified_ts OR COALESCE(meeting_status, '') NOT IN ('Held', 'No Show', 'Scheduled'))
+
+UNION ALL
+SELECT 'outcomes_need_meeting', 'error', 'every Won or Rejected lead had its meeting held', COUNT(*)
+FROM staging.leads
+WHERE status IN ('Won', 'Rejected by Client') AND COALESCE(meeting_status, '') <> 'Held'
+
+UNION ALL
+SELECT 'pipeline_tie_out', 'error', 'pipeline floor total matches the call table and the CRM', ABS(
+    (SELECT dials FROM build.agent_pipeline WHERE row_type = 'floor total') - (SELECT COUNT(*) FROM build.fct_calls)) + ABS(
+    (SELECT meetings_set FROM build.agent_pipeline WHERE row_type = 'floor total') - (SELECT COUNT(*) FROM staging.leads WHERE qualified_ts IS NOT NULL))
+
+UNION ALL
 SELECT 'qa_in_range', 'error', 'every QA score parsed and between 0 and 100', COUNT(*)
 FROM staging.qa_scores WHERE score IS NULL OR score NOT BETWEEN 0 AND 100
 

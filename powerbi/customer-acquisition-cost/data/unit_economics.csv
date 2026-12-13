@@ -1,0 +1,10 @@
+channel,segment,is_subtotal,spend,signups,customers,signup_to_paid,cac,ai_cost_per_paid_month,margin_per_month,monthly_churn,ltv,ltv_to_cac,payback_months
+Meta Ads,Broad 25-54,false,37818.46,1856,154,0.083,250.02,5.78,20.74,0.0859,241.51,0.97,12.1
+Meta Ads,Interest: Content Creators,false,31546.94,2036,177,0.0869,182.27,5.72,20.79,0.0811,256.31,1.41,8.8
+Meta Ads,Lookalike 1% Purchasers,false,34028.85,1811,230,0.127,150.5,6.04,21.39,0.0608,352.01,2.34,7
+Meta Ads,Interest: Small Business,false,23614.38,880,89,0.1011,268.79,6.55,23.66,0.0566,418.38,1.56,11.4
+Meta Ads,Lookalike 3% Signups,false,19625.94,953,57,0.0598,350.37,5.75,20.63,0.0939,219.8,0.63,17
+Meta Ads,"Signed Up, No Purchase 30d",false,13649.87,450,96,0.2133,143.34,5.92,21.44,0.0659,325.25,2.27,6.7
+Meta Ads,Visited Pricing 14d,false,9836.89,655,107,0.1634,93.69,6.57,23.53,0.0499,471.63,5.03,4
+Meta Ads,All Meta Ads,true,170121.33,8641,910,0.1053,190.17,6.02,21.61,0.0697,309.83,1.63,8.8
+Organic,Organic,false,0.00,6183,641,0.1037,3.26,5.71,20.07,0.0413,486.45,149.36,0.2

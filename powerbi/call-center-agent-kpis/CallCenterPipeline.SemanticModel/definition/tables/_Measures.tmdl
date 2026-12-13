@@ -1,0 +1,407 @@
+table _Measures
+	lineageTag: 1eb89b70-e25d-3b39-c80c-20bf69f83d1d
+
+	measure 'Leads Dialed' = DISTINCTCOUNT ( fct_calls[lead_id] )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 9c3e3fef-6647-90c3-1bb6-4fffa8f631ab
+
+	/// Leads where someone answered at least once, even a wrong number.
+	measure 'Leads Picked Up' = CALCULATE ( [Leads Dialed], fct_calls[is_pickup] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 050f0fd3-487e-f52d-c3f1-a333635f18fe
+
+	/// Leads who stayed on the line past the first minute at least once.
+	measure 'Leads in Conversation' = CALCULATE ( [Leads Dialed], fct_calls[is_conversation] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 6dfd556f-3ef4-be87-88b9-72317731e785
+
+	/// Leads who asked for a callback or booked a meeting.
+	measure 'Leads Open' = CALCULATE ( [Leads Dialed], fct_calls[is_open] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 81a3719a-9517-3e46-e9f5-e157959b51ea
+
+	measure 'Leads Meeting Set' = CALCULATE ( [Leads Dialed], fct_calls[is_qualified] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: c05714c5-57e0-eb28-0923-f9dd2eb139c1
+
+	measure 'Leads Meeting Held' = CALCULATE ( COUNTROWS ( fct_meetings ), fct_meetings[meeting_status] = "Held" )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: c2639963-31a9-800e-5cd1-4693b5a99c83
+
+	measure 'Leads Won' = CALCULATE ( COUNTROWS ( fct_meetings ), fct_meetings[lead_status] = "Won" )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 62c5b5f6-cb2a-eb3d-2728-9a3ff730ab4a
+
+	measure 'Lead Pickup Rate' = DIVIDE ( [Leads Picked Up], [Leads Dialed] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: 8f6c1cd5-99d8-3c0d-404e-182eecf13b47
+
+	measure 'Lead Conversation Rate' = DIVIDE ( [Leads in Conversation], [Leads Picked Up] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: 0d7ec1cb-5915-857c-7284-b96822bfdd04
+
+	measure 'Lead Open Rate' = DIVIDE ( [Leads Open], [Leads in Conversation] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: bccf1a4e-cafa-8970-8e17-a5d8f753ee04
+
+	measure 'Lead Meeting Rate' = DIVIDE ( [Leads Meeting Set], [Leads Open] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: c6e4ee89-4a6f-65fe-ff7d-5105da84b184
+
+	measure 'Lead Held Rate' = DIVIDE ( [Leads Meeting Held], [Leads Meeting Set] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: e611a2b2-616d-b82b-e2c8-2794b623f6fb
+
+	measure 'Lead Won Rate' = DIVIDE ( [Leads Won], [Leads Meeting Held] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: d6cd8416-f293-8dfc-1709-9db3bccacfed
+
+	measure 'Won Share of Dialed' = DIVIDE ( [Leads Won], [Leads Dialed] )
+		formatString: 0.0%
+		displayFolder: 1 Leads
+		lineageTag: b7b20a80-4446-1a76-be1e-6263bdbdfa84
+
+	measure 'Leads at Stage' =
+			SWITCH ( SELECTEDVALUE ( pipeline_stage[stage_order] ),
+			    1, [Leads Dialed], 2, [Leads Picked Up], 3, [Leads in Conversation], 4, [Leads Open],
+			    5, [Leads Meeting Set], 6, [Leads Meeting Held], 7, [Leads Won] )
+		formatString: #,0
+		displayFolder: 1 Leads
+		lineageTag: 1e87e1ce-b824-fdb8-8337-346fe008ef97
+
+	measure 'Share of Previous Stage' =
+			VAR Previous = SWITCH ( SELECTEDVALUE ( pipeline_stage[stage_order] ),
+			    2, [Leads Dialed], 3, [Leads Picked Up], 4, [Leads in Conversation], 5, [Leads Open],
+			    6, [Leads Meeting Set], 7, [Leads Meeting Held] )
+			RETURN DIVIDE ( [Leads at Stage], Previous )
+		formatString: 0%
+		displayFolder: 1 Leads
+		lineageTag: fe17d386-0464-f7c7-6cc9-3ee2a0c4e139
+
+	/// Share of dialed leads that reached the stage.
+	measure 'Stage Share of Dialed' = DIVIDE ( [Leads at Stage], [Leads Dialed] )
+		formatString: 0%
+		displayFolder: 1 Leads
+		lineageTag: 7cc92a6a-9d4a-996a-e874-b1bd55a5862a
+
+	measure 'Dials' = COUNTROWS ( fct_calls )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: a20f7e79-c793-fbab-65a1-bb882a9e21f3
+
+	measure 'Pickups' = CALCULATE ( [Dials], fct_calls[is_pickup] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 3fc87489-8da4-972e-dd1e-5b5d2d05fe55
+
+	measure 'Conversations' = CALCULATE ( [Dials], fct_calls[is_conversation] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 735e3246-0424-cce2-5197-546d2fa0fc86
+
+	measure 'Denied' = CALCULATE ( [Dials], fct_calls[call_stage] = "3. Denied" )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 81143013-c41c-05f9-c336-3ea710cdca1c
+
+	measure 'Open to Talk' = CALCULATE ( [Dials], fct_calls[is_open] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: cc00ae7b-ad18-d3eb-5b69-14b8bcb530f0
+
+	measure 'Meetings Set' = CALCULATE ( [Dials], fct_calls[is_qualified] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 7a6956da-a612-160c-5b75-f974f8714be4
+
+	measure 'Meetings Held' = [Leads Meeting Held]
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: cb90d52a-f538-6784-9964-9de4dfedb7c8
+
+	measure 'No Shows' = CALCULATE ( COUNTROWS ( fct_meetings ), fct_meetings[meeting_status] = "No Show" )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 80abe033-de44-406a-2776-e77078c0d7b7
+
+	/// Held meetings the client has ruled on.
+	measure 'Meetings Decided' = CALCULATE ( COUNTROWS ( fct_meetings ), fct_meetings[meeting_status] = "Held", fct_meetings[lead_status] <> "Qualified" )
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 701a479f-8dc1-adb2-8932-19dd50c0285d
+
+	measure 'Won Deals' = [Leads Won]
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: da6af980-8084-d8e6-128d-f43340540c6a
+
+	measure 'Won Revenue' = SUM ( fct_meetings[won_revenue] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Agents
+		lineageTag: edcd8dc8-b2dd-1eef-34cd-9acbd7922779
+
+	measure 'Logged Hours' = DIVIDE ( SUM ( agent_daily[logged_seconds] ), 3600 )
+		formatString: #,0.0
+		displayFolder: 2 Agents
+		lineageTag: 95585546-03fe-84b1-0480-e4ba915d9436
+
+	/// Blank when a source is picked: logged time is not split by source.
+	measure 'Dials per Hour' = IF ( NOT ISFILTERED ( dim_source ), DIVIDE ( [Dials], [Logged Hours] ) )
+		formatString: #,0.0
+		displayFolder: 2 Agents
+		lineageTag: 2d00d7f3-16fc-59d3-1556-485bbd67df0a
+
+	measure 'Pickup Rate' = DIVIDE ( [Pickups], [Dials] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 407b24dd-fc46-de5e-0c9c-c9c715899d9a
+
+	measure 'Conversation Rate' = DIVIDE ( [Conversations], [Pickups] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: a7c5b785-13e4-93c1-642f-3950a62c8fc3
+
+	measure 'Open Rate' = DIVIDE ( [Open to Talk], [Conversations] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 5b78d01f-8131-6615-c617-1a4c767e0dd9
+
+	measure 'Meeting Rate' = DIVIDE ( [Meetings Set], [Open to Talk] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 42817f77-5f00-ae55-bd4e-538e6e87f1c9
+
+	measure 'Show Rate' = DIVIDE ( [Meetings Held], [Meetings Held] + [No Shows] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 6b7662ed-3b25-d306-7f6e-87f00eae3dcc
+
+	measure 'No Show Rate' = DIVIDE ( [No Shows], [Meetings Held] + [No Shows] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 926f2354-af27-cc74-fa3b-2376dabc16cd
+
+	/// Booked meetings whose date has passed: held or no-show.
+	measure 'Meetings Due' = [Meetings Held] + [No Shows]
+		formatString: #,0
+		displayFolder: 2 Agents
+		lineageTag: 2be991b4-fe5e-eb11-88de-f408a86a6102
+
+	measure 'Win Rate' = DIVIDE ( [Won Deals], [Meetings Decided] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 8c18e714-8ba3-4fe9-4c92-af9124881e25
+
+	measure 'Meetings per 100 Dials' = DIVIDE ( [Meetings Set], [Dials] ) * 100
+		formatString: #,0.0
+		displayFolder: 2 Agents
+		lineageTag: 2ff474d5-19c9-f4f4-2eac-a1191260f290
+
+	measure 'Won per 100 Dials' = DIVIDE ( [Won Deals], [Dials] ) * 100
+		formatString: #,0.0
+		displayFolder: 2 Agents
+		lineageTag: 43f74732-2c98-b41e-0764-d97d96cbfd1c
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Pickup Rate' = MEDIANX ( ALL ( dim_agents ), [Pickup Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 6cb4cde8-6e01-8f73-44a2-ab58fe384e9b
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Conversation Rate' = MEDIANX ( ALL ( dim_agents ), [Conversation Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 5ff68f2b-8f61-a6ae-692f-b70eafde95aa
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Open Rate' = MEDIANX ( ALL ( dim_agents ), [Open Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 50cba706-7027-9cc2-8b6f-726376236b2b
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Meeting Rate' = MEDIANX ( ALL ( dim_agents ), [Meeting Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: c00ae9bc-a57a-e8ea-a619-fa0ba1fb8d74
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Show Rate' = MEDIANX ( ALL ( dim_agents ), [Show Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 3f0cbcfc-0b58-9094-102d-710730dde10b
+
+	/// The floor median across agents, whatever team is picked.
+	measure 'Median Win Rate' = MEDIANX ( ALL ( dim_agents ), [Win Rate] )
+		formatString: 0.0%
+		displayFolder: 2 Agents
+		lineageTag: 13edb9a1-5d44-59c6-889d-01683f555bca
+
+	/// The step where the agent is furthest below the floor median, named when under median / 1.3 (as in marts.agent_pipeline).
+	measure 'Weak Step' =
+			VAR Steps = UNION (
+			    ROW ( "Step", "Pickup", "R", DIVIDE ( [Pickup Rate], [Median Pickup Rate] ) ),
+			    ROW ( "Step", "Conversation", "R", DIVIDE ( [Conversation Rate], [Median Conversation Rate] ) ),
+			    ROW ( "Step", "Open", "R", DIVIDE ( [Open Rate], [Median Open Rate] ) ),
+			    ROW ( "Step", "Meeting set", "R", DIVIDE ( [Meeting Rate], [Median Meeting Rate] ) ),
+			    ROW ( "Step", "Show", "R", DIVIDE ( [Show Rate], [Median Show Rate] ) ),
+			    ROW ( "Step", "Win", "R", DIVIDE ( [Win Rate], [Median Win Rate] ) ) )
+			VAR Weakest = TOPN ( 1, FILTER ( Steps, [R] < 1 / 1.3 ), [R], ASC )
+			RETURN IF ( HASONEVALUE ( dim_agents[agent_id] ), MAXX ( Weakest, [Step] ) )
+		displayFolder: 2 Agents
+		lineageTag: a57b86b3-4071-4bce-9488-fba69b94f08b
+
+	measure 'Header Pipeline' = "Outbound leads, " & FORMAT ( MIN ( dim_date[work_date] ), "d mmm" ) & " to " & FORMAT ( MAX ( dim_date[work_date] ), "d mmm yyyy" ) & "   |   Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[work_date] ), REMOVEFILTERS ( dim_date ) ), "d mmm yyyy" )
+		displayFolder: 3 Titles
+		lineageTag: 64cc6da7-9638-581b-17fb-df628bc2c612
+
+	measure 'Header Agents' = FORMAT ( COUNTROWS ( VALUES ( dim_agents[agent_id] ) ), "0" ) & " agents, " & FORMAT ( MIN ( dim_date[work_date] ), "d mmm" ) & " to " & FORMAT ( MAX ( dim_date[work_date] ), "d mmm yyyy" ) & "   |   Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[work_date] ), REMOVEFILTERS ( dim_date ) ), "d mmm yyyy" )
+		displayFolder: 3 Titles
+		lineageTag: e3ff80fc-a2a4-0ae7-9b8e-8b760c62335f
+
+	measure 'Title Funnel' =
+			VAR Calling = FILTER ( ALL ( pipeline_stage ), pipeline_stage[stage_order] >= 2 && pipeline_stage[stage_order] <= 5 )
+			VAR Worst = TOPN ( 1, ADDCOLUMNS ( Calling, "@s", [Share of Previous Stage] ), [@s], ASC )
+			VAR WorstOrder = MAXX ( Worst, pipeline_stage[stage_order] )
+			VAR FromStage = LOOKUPVALUE ( pipeline_stage[stage], pipeline_stage[stage_order], WorstOrder - 1 )
+			RETURN "The biggest drop is " & LOWER ( FromStage ) & " to " & LOWER ( MAXX ( Worst, pipeline_stage[stage] ) ) & ": only "
+			    & FORMAT ( MAXX ( Worst, [@s] ), "0%" ) & " go further"
+		displayFolder: 3 Titles
+		lineageTag: 37c770e1-560b-00d0-9649-968dae3c2644
+
+	measure 'Title No Shows' =
+			"1 in " & FORMAT ( ROUND ( DIVIDE ( [Meetings Due], [No Shows] ), 0 ), "0" ) & " booked meetings ends in a no-show: "
+			    & FORMAT ( [No Shows], "#,0" ) & " of " & FORMAT ( [Meetings Due], "#,0" ) & " that came due"
+		displayFolder: 3 Titles
+		lineageTag: 28fc7d45-5af8-40ab-d9a2-c0416fb24acc
+
+	measure 'Title Sources' =
+			VAR Sources = FILTER ( ADDCOLUMNS ( VALUES ( dim_source[source] ), "@w", [Won Share of Dialed] ), NOT ISBLANK ( [@w] ) )
+			VAR Best = TOPN ( 1, Sources, [@w], DESC )
+			VAR Worst = TOPN ( 1, Sources, [@w], ASC )
+			RETURN MAXX ( Best, dim_source[source] ) & " leads end in a won deal " & FORMAT ( MAXX ( Best, [@w] ), "0.0%" ) & " of the time; "
+			    & LOWER ( MAXX ( Worst, dim_source[source] ) ) & " leads " & FORMAT ( MAXX ( Worst, [@w] ), "0.0%" )
+		displayFolder: 3 Titles
+		lineageTag: ad1b8fd0-6b54-bb0b-077f-394caab44c24
+
+	measure 'Title Agent Table' =
+			VAR Flagged = FILTER ( ADDCOLUMNS ( VALUES ( dim_agents[agent_name] ), "@w", [Weak Step] ), NOT ISBLANK ( [@w] ) )
+			VAR N = COUNTROWS ( Flagged )
+			RETURN IF ( N = 0, "Every agent is close to the floor median at every step",
+			    SWITCH ( N, 1, "One agent falls", 2, "Two agents fall", 3, "Three agents fall", N & " agents fall" ) & " well behind the floor at one step: "
+			    & CONCATENATEX ( Flagged, dim_agents[agent_name] & " at " & LOWER ( [@w] ), ", ", dim_agents[agent_name], ASC ) )
+		displayFolder: 3 Titles
+		lineageTag: 0511325b-7096-27d8-746a-494d0c037a7d
+
+	measure 'Title Meetings' =
+			VAR Agents = ADDCOLUMNS ( VALUES ( dim_agents[agent_name] ), "@m", [Meetings per 100 Dials], "@w", [Win Rate] )
+			VAR Leader = TOPN ( 1, Agents, [@m], DESC )
+			RETURN MAXX ( Leader, dim_agents[agent_name] ) & " books the most meetings and wins " & FORMAT ( MAXX ( Leader, [@w] ), "0%" )
+			    & " of them; the floor wins " & FORMAT ( CALCULATE ( [Win Rate], ALL ( dim_agents ) ), "0%" )
+		displayFolder: 3 Titles
+		lineageTag: 45bef850-af28-20ee-be87-9a83c17e3d8b
+
+	measure 'Title Conversation' =
+			VAR Agents = FILTER ( ADDCOLUMNS ( VALUES ( dim_agents[agent_name] ), "@c", [Conversation Rate] ), NOT ISBLANK ( [@c] ) )
+			VAR Low = TOPN ( 1, Agents, [@c], ASC )
+			RETURN MAXX ( Low, dim_agents[agent_name] ) & " turns " & FORMAT ( MAXX ( Low, [@c] ), "0%" )
+			    & " of pickups into a conversation; median " & FORMAT ( [Median Conversation Rate], "0%" )
+		displayFolder: 3 Titles
+		lineageTag: b80ee8dd-f9e6-83fa-8c3a-cb65faa7d4c4
+
+	measure 'Color Blue' = "#D9A93E"
+		displayFolder: 4 Colors
+		lineageTag: f74beeaa-513d-bbf2-6c3e-64070092dd55
+
+	measure 'Color Stage' =
+			VAR Calling = FILTER ( ALL ( pipeline_stage ), pipeline_stage[stage_order] >= 2 && pipeline_stage[stage_order] <= 5 )
+			VAR WorstOrder = MAXX ( TOPN ( 1, ADDCOLUMNS ( Calling, "@s", [Share of Previous Stage] ), [@s], ASC ), pipeline_stage[stage_order] )
+			RETURN IF ( SELECTEDVALUE ( pipeline_stage[stage_order] ) = WorstOrder, "#EF6F5E", "#D9A93E" )
+		displayFolder: 4 Colors
+		lineageTag: 2fd4986c-9fc9-1ee6-db05-b4075bfcb455
+
+	measure 'Color Conversation Bar' = IF ( DIVIDE ( [Conversation Rate], [Median Conversation Rate] ) < 1 / 1.3, "#EF6F5E", "#D9A93E" )
+		displayFolder: 4 Colors
+		lineageTag: eed98bcf-f0b8-2f3b-7983-5f99279ec181
+
+	measure 'Color Pickup' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Pickup Rate], [Median Pickup Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: edc671f9-dc88-a681-164a-90fae45fc374
+
+	measure 'Back Pickup' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Pickup Rate], [Median Pickup Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: b05aa684-1283-7d7e-5f42-a45f5b5e2dfa
+
+	measure 'Color Conversation' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Conversation Rate], [Median Conversation Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: 1845764e-ccbe-c48e-c0cc-16a1015c9def
+
+	measure 'Back Conversation' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Conversation Rate], [Median Conversation Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: 5828f0a7-6949-2c37-46cd-f383b7d64e4d
+
+	measure 'Color Open' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Open Rate], [Median Open Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: 1623afda-d280-805d-c9e5-23c25a03aaf8
+
+	measure 'Back Open' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Open Rate], [Median Open Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: 3bd540eb-94f5-cd08-c6ce-2507788a6c89
+
+	measure 'Color Meeting' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Meeting Rate], [Median Meeting Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: df240cb8-da58-8a84-9767-5f25efbbbd7f
+
+	measure 'Back Meeting' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Meeting Rate], [Median Meeting Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: f19140e7-5240-bb18-bdd6-7e31a3eb2ea1
+
+	measure 'Color Show' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Show Rate], [Median Show Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: 84798b3e-cb77-f9ec-9c21-632da3a91364
+
+	measure 'Back Show' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Show Rate], [Median Show Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: 3c6d0360-b6a8-c934-3a0e-72c08b672ac9
+
+	measure 'Color Win' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Win Rate], [Median Win Rate] ) < 1 / 1.3, "#FF8A7A", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: d34191ab-4c2d-2d5e-3bbc-704e18bb4222
+
+	measure 'Back Win' = IF ( HASONEVALUE ( dim_agents[agent_id] ) && DIVIDE ( [Win Rate], [Median Win Rate] ) < 1 / 1.3, "#3A1E26" )
+		displayFolder: 4 Colors
+		lineageTag: de2596f5-6232-c729-62a3-fa1e47b372bf
+
+	measure 'Color Weak Step' = "#FF8A7A"
+		displayFolder: 4 Colors
+		lineageTag: 7291b8e6-bc60-7846-b2d1-f6dc33596ace
+
+	measure 'Color Agent' = IF ( ISBLANK ( [Weak Step] ), "#D9A93E", "#EF6F5E" )
+		displayFolder: 4 Colors
+		lineageTag: 1fa6d7bb-0823-cc0f-c810-535fc7e1c449
+
+	measure 'Back Heat' = VAR S = [Stage Share of Dialed] RETURN SWITCH ( TRUE (), ISBLANK ( S ), BLANK (), S >= 0.8, "#D9A93E", S >= 0.6, "#B38A35", S >= 0.4, "#8A6C2E", S >= 0.2, "#5F4C25", S >= 0.1, "#40361F", "#2A2619" )
+		displayFolder: 4 Colors
+		lineageTag: be88c31e-c9b5-bdc1-d95d-dc19eac44af9
+
+	measure 'Color Heat' = IF ( [Stage Share of Dialed] >= 0.6, "#060D1C", "#E9EEF6" )
+		displayFolder: 4 Colors
+		lineageTag: 9e5fa8ba-7ed5-ed8a-1488-61341a212126
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = Int64.Type], {})

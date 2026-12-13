@@ -1,0 +1,5 @@
+model,provider,output_units,cost,cost_per_unit,cheapest_provider,savings_if_moved
+flux-image,WaveSpeed,26781,589.1800,0.022,WaveSpeed,0
+flux-image,fal.ai,21469,644.0700,0.03,WaveSpeed,171.75
+wan-video,fal.ai,183650,7345.9800,0.04,WaveSpeed,1836.5
+wan-video,WaveSpeed,331283,9938.4800,0.03,WaveSpeed,0

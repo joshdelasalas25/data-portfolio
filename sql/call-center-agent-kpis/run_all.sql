@@ -30,6 +30,7 @@ GO
 :r sql/02_marts/03_agent_weekly.sql
 :r sql/02_marts/04_agent_scorecard.sql
 :r sql/02_marts/05_lead_funnel.sql
+:r sql/02_marts/06_pipeline.sql
 
 PRINT '4/5 data checks';
 GO

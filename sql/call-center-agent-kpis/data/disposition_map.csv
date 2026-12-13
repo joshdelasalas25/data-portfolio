@@ -1,15 +1,15 @@
-raw_label,disposition,is_contact,is_qualified
-NO ANSWER,No Answer,False,False
-VOICEMAIL,Voicemail,False,False
-VM LEFT,Voicemail,False,False
-BUSY,Busy,False,False
-WRONG NUMBER,Wrong Number,False,False
-WRONG #,Wrong Number,False,False
-NOT INTERESTED,Not Interested,True,False
-NOT INTRESTED,Not Interested,True,False
-CALLBACK REQUESTED,Callback Requested,True,False
-CALL BACK,Callback Requested,True,False
-DNC,Do Not Call,True,False
-DO NOT CALL,Do Not Call,True,False
-QUALIFIED,Qualified,True,True
-QUALIFIED - APPT REQUESTED,Qualified,True,True
+raw_label,disposition,is_contact,is_qualified,is_pickup,is_open
+NO ANSWER,No Answer,False,False,False,False
+VM LEFT,Voicemail,False,False,False,False
+VOICEMAIL,Voicemail,False,False,False,False
+BUSY,Busy,False,False,False,False
+WRONG #,Wrong Number,False,False,True,False
+WRONG NUMBER,Wrong Number,False,False,True,False
+NOT INTERESTED,Not Interested,True,False,True,False
+NOT INTRESTED,Not Interested,True,False,True,False
+CALL BACK,Callback Requested,True,False,True,True
+CALLBACK REQUESTED,Callback Requested,True,False,True,True
+DNC,Do Not Call,True,False,True,False
+DO NOT CALL,Do Not Call,True,False,True,False
+QUALIFIED,Qualified,True,True,True,True
+QUALIFIED - APPT REQUESTED,Qualified,True,True,True,True

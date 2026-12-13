@@ -1,0 +1,38 @@
+table dim_date
+	lineageTag: 63200a5f-6e09-65fd-e7fc-be47477d4b7f
+
+	column work_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d1819d8d-6104-f4b8-f11d-7ae5d0e45036
+		summarizeBy: none
+		sourceColumn: work_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column week_start = [work_date] - WEEKDAY ( [work_date], 3 )
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 35afc7fa-dcd7-eb9d-9eec-ab3f74dda579
+		summarizeBy: none
+
+	column week_label = FORMAT ( [week_start], "d mmm" )
+		dataType: string
+		lineageTag: 79d7a205-8549-cc16-8328-62ccd34d024b
+		summarizeBy: none
+		sortByColumn: week_start
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\agent_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"work_date"}),
+				    Blanks = Table.TransformColumns(Selected, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"work_date", type date}}, "en-US"),
+				    Result = Table.Distinct(Table.SelectColumns(Data, {"work_date"}))
+				in
+				    Result

@@ -1,0 +1,66 @@
+table kpi_monthly
+	lineageTag: 2b2859e6-8583-8956-c8f9-fe852cec8f52
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: aa775e93-689e-b74e-6014-7737b441aefc
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ad_spend
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 626576e0-aa9f-568d-ec0b-6bd35c41a96c
+		summarizeBy: none
+		sourceColumn: ad_spend
+
+	column signups
+		dataType: int64
+		formatString: #,0
+		lineageTag: b854afc2-a38f-4804-cf70-b7e1bb9f81a3
+		summarizeBy: none
+		sourceColumn: signups
+
+	column new_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: b3ec0d56-cf0b-8c2e-f99c-d6d64b5975c6
+		summarizeBy: none
+		sourceColumn: new_customers
+
+	column active_subscribers
+		dataType: int64
+		formatString: #,0
+		lineageTag: e6bbfb56-74d7-ae92-2447-8973870f7883
+		summarizeBy: none
+		sourceColumn: active_subscribers
+
+	column revenue
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cc098ba8-74a1-e20f-f9c8-7bc797414a29
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column ai_cost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22896200-6b2d-c549-4e17-ef57b3d4132c
+		summarizeBy: none
+		sourceColumn: ai_cost
+
+	partition kpi_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\kpi_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"month", type date}, {"ad_spend", Currency.Type}, {"signups", Int64.Type}, {"new_customers", Int64.Type}, {"active_subscribers", Int64.Type}, {"revenue", Currency.Type}, {"ai_cost", Currency.Type}}, "en-US"),
+				    Result = Table.SelectColumns(Data, {"month", "ad_spend", "signups", "new_customers", "active_subscribers", "revenue", "ai_cost"})
+				in
+				    Result

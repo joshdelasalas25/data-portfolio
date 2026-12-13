@@ -1,0 +1,120 @@
+table adset_monthly
+	lineageTag: 3f7b3c8c-a203-21a5-0759-97e420b76987
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 9e75596a-5fc2-b407-ba11-34dedec8366a
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_name
+		dataType: string
+		isHidden
+		lineageTag: f8a19667-65b9-d812-4e7f-95085c96a9f6
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+	column adset_name
+		dataType: string
+		isHidden
+		lineageTag: 6bfb24ed-2669-9acb-98ed-4ee3aa85333f
+		summarizeBy: none
+		sourceColumn: adset_name
+
+	column spend
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: abeb04a7-3ca0-e42f-2dc4-dbef87173442
+		summarizeBy: none
+		sourceColumn: spend
+
+	column impressions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 608b4c22-afaf-760e-6a11-42bee02c5430
+		summarizeBy: none
+		sourceColumn: impressions
+
+	column clicks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 33f995a8-5e35-c6b6-feb3-7946976f2295
+		summarizeBy: none
+		sourceColumn: clicks
+
+	column signups
+		dataType: int64
+		formatString: #,0
+		lineageTag: 094ae88f-406a-e1d4-a0af-5bdbdbc29cca
+		summarizeBy: none
+		sourceColumn: signups
+
+	column activated
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8970b396-4823-9cef-40a5-14656b53f90c
+		summarizeBy: none
+		sourceColumn: activated
+
+	column customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: ef38c383-85c5-f4a6-53f9-fb3b999cf02d
+		summarizeBy: none
+		sourceColumn: customers
+
+	column cpm
+		dataType: double
+		isHidden
+		formatString: #,0.0000
+		lineageTag: a727803d-fd0f-daff-3762-0608bc5e5162
+		summarizeBy: none
+		sourceColumn: cpm
+
+	column ctr
+		dataType: double
+		isHidden
+		formatString: #,0.0000
+		lineageTag: 49446225-80b3-169b-4e1e-24ec79c27bdb
+		summarizeBy: none
+		sourceColumn: ctr
+
+	column cost_per_signup
+		dataType: double
+		isHidden
+		formatString: #,0.0000
+		lineageTag: 1fa546a5-2870-4cdb-370d-c953d41b3038
+		summarizeBy: none
+		sourceColumn: cost_per_signup
+
+	column cac
+		dataType: double
+		isHidden
+		formatString: #,0.0000
+		lineageTag: 0a2dd3c1-9e25-171e-36c4-e9cdf83908c5
+		summarizeBy: none
+		sourceColumn: cac
+
+	column segment
+		dataType: string
+		isHidden
+		lineageTag: e43be2a5-3253-e9a2-41b3-de85927aa16c
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition adset_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\adset_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"month", type date}, {"campaign_name", type text}, {"adset_name", type text}, {"spend", Currency.Type}, {"impressions", Int64.Type}, {"clicks", Int64.Type}, {"signups", Int64.Type}, {"activated", Int64.Type}, {"customers", Int64.Type}, {"cpm", type number}, {"ctr", type number}, {"cost_per_signup", type number}, {"cac", type number}}, "en-US"),
+				    Add_segment = Table.AddColumn(Data, "segment", each [adset_name], type text),
+				    Result = Table.SelectColumns(Add_segment, {"month", "campaign_name", "adset_name", "spend", "impressions", "clicks", "signups", "activated", "customers", "cpm", "ctr", "cost_per_signup", "cac", "segment"})
+				in
+				    Result

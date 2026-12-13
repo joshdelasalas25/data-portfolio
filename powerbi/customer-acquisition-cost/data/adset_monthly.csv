@@ -1,0 +1,85 @@
+month,campaign_name,adset_name,spend,impressions,clicks,signups,activated,customers,cpm,ctr,cost_per_signup,cac
+2025-01-01,Prospecting | Creators,Broad 25-54,2413.88,174381,1769,109,68,9,13.84,0.0101,22.15,268.21
+2025-01-01,Prospecting | Creators,Interest: Content Creators,2056.29,121806,1639,124,71,9,16.88,0.0135,16.58,228.48
+2025-01-01,Prospecting | Creators,Lookalike 1% Purchasers,2285.00,109297,1321,123,80,20,20.91,0.0121,18.58,114.25
+2025-01-01,Prospecting | Small Business,Interest: Small Business,1509.64,79370,753,60,30,7,19.02,0.0095,25.16,215.66
+2025-01-01,Prospecting | Small Business,Lookalike 3% Signups,1298.95,87199,948,62,32,5,14.9,0.0109,20.95,259.79
+2025-01-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",854.35,26438,538,28,13,4,32.32,0.0203,30.51,213.59
+2025-01-01,Retargeting | Site Visitors,Visited Pricing 14d,630.84,22566,402,44,25,5,27.96,0.0178,14.34,126.17
+2025-02-01,Prospecting | Creators,Broad 25-54,2315.93,165866,1749,115,58,14,13.96,0.0105,20.14,165.42
+2025-02-01,Prospecting | Creators,Interest: Content Creators,1964.45,115719,1484,127,73,7,16.98,0.0128,15.47,280.64
+2025-02-01,Prospecting | Creators,Lookalike 1% Purchasers,2074.01,98834,1154,113,64,14,20.98,0.0117,18.35,148.14
+2025-02-01,Prospecting | Small Business,Interest: Small Business,1438.81,74720,687,59,34,7,19.26,0.0092,24.39,205.54
+2025-02-01,Prospecting | Small Business,Lookalike 3% Signups,1238.42,82648,951,56,33,2,14.98,0.0115,22.11,619.21
+2025-02-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",858.55,27044,542,17,9,3,31.75,0.02,50.5,286.18
+2025-02-01,Retargeting | Site Visitors,Visited Pricing 14d,601.27,21298,357,42,19,7,28.23,0.0168,14.32,85.9
+2025-03-01,Prospecting | Creators,Broad 25-54,2727.00,192610,2017,139,78,13,14.16,0.0105,19.62,209.77
+2025-03-01,Prospecting | Creators,Interest: Content Creators,2244.86,132068,1782,151,94,15,17,0.0135,14.87,149.66
+2025-03-01,Prospecting | Creators,Lookalike 1% Purchasers,2284.41,110335,1365,111,67,20,20.7,0.0124,20.58,114.22
+2025-03-01,Prospecting | Small Business,Interest: Small Business,1692.47,89697,850,55,32,6,18.87,0.0095,30.77,282.08
+2025-03-01,Prospecting | Small Business,Lookalike 3% Signups,1369.25,92211,1024,72,34,6,14.85,0.0111,19.02,228.21
+2025-03-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",961.40,30142,606,29,14,7,31.9,0.0201,33.15,137.34
+2025-03-01,Retargeting | Site Visitors,Visited Pricing 14d,683.09,24936,476,54,32,6,27.39,0.0191,12.65,113.85
+2025-04-01,Prospecting | Creators,Broad 25-54,2795.62,197669,2020,149,89,14,14.14,0.0102,18.76,199.69
+2025-04-01,Prospecting | Creators,Interest: Content Creators,2389.78,142291,1883,164,84,16,16.8,0.0132,14.57,149.36
+2025-04-01,Prospecting | Creators,Lookalike 1% Purchasers,2459.46,118537,1538,122,69,11,20.75,0.013,20.16,223.59
+2025-04-01,Prospecting | Small Business,Interest: Small Business,1663.88,85881,801,67,44,6,19.37,0.0093,24.83,277.31
+2025-04-01,Prospecting | Small Business,Lookalike 3% Signups,1459.81,97758,1160,67,46,6,14.93,0.0119,21.79,243.3
+2025-04-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",981.24,30770,615,28,15,4,31.89,0.02,35.04,245.31
+2025-04-01,Retargeting | Site Visitors,Visited Pricing 14d,695.65,25310,449,51,29,9,27.49,0.0177,13.64,77.29
+2025-05-01,Prospecting | Creators,Broad 25-54,2901.78,208193,2154,152,107,12,13.94,0.0103,19.09,241.82
+2025-05-01,Prospecting | Creators,Interest: Content Creators,2366.23,140689,1885,143,77,11,16.82,0.0134,16.55,215.11
+2025-05-01,Prospecting | Creators,Lookalike 1% Purchasers,2660.33,127592,1469,124,65,13,20.85,0.0115,21.45,204.64
+2025-05-01,Prospecting | Small Business,Interest: Small Business,1911.85,101943,1004,66,37,6,18.75,0.0098,28.97,318.64
+2025-05-01,Prospecting | Small Business,Lookalike 3% Signups,1555.38,106133,1161,68,40,5,14.66,0.0109,22.87,311.08
+2025-05-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1081.14,33654,711,33,20,9,32.13,0.0211,32.76,120.13
+2025-05-01,Retargeting | Site Visitors,Visited Pricing 14d,776.09,28199,500,39,17,7,27.52,0.0177,19.9,110.87
+2025-06-01,Prospecting | Creators,Broad 25-54,3088.46,220300,2338,158,93,16,14.02,0.0106,19.55,193.03
+2025-06-01,Prospecting | Creators,Interest: Content Creators,2512.55,147097,1926,160,88,15,17.08,0.0131,15.7,167.5
+2025-06-01,Prospecting | Creators,Lookalike 1% Purchasers,2675.91,129770,1682,145,87,15,20.62,0.013,18.45,178.39
+2025-06-01,Prospecting | Small Business,Interest: Small Business,1917.25,103117,987,69,40,6,18.59,0.0096,27.79,319.54
+2025-06-01,Prospecting | Small Business,Lookalike 3% Signups,1546.43,103193,1278,77,47,5,14.99,0.0124,20.08,309.29
+2025-06-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1081.03,33651,732,32,20,9,32.12,0.0218,33.78,120.11
+2025-06-01,Retargeting | Site Visitors,Visited Pricing 14d,765.11,27414,500,44,26,6,27.91,0.0182,17.39,127.52
+2025-07-01,Prospecting | Creators,Broad 25-54,3217.94,235539,2412,148,91,14,13.66,0.0102,21.74,229.85
+2025-07-01,Prospecting | Creators,Interest: Content Creators,2824.26,168974,2222,196,116,20,16.71,0.0131,14.41,141.21
+2025-07-01,Prospecting | Creators,Lookalike 1% Purchasers,3030.96,146550,1742,167,100,21,20.68,0.0119,18.15,144.33
+2025-07-01,Prospecting | Small Business,Interest: Small Business,2055.69,108619,1033,88,53,9,18.93,0.0095,23.36,228.41
+2025-07-01,Prospecting | Small Business,Lookalike 3% Signups,1681.88,111894,1271,99,56,0,15.03,0.0114,16.99,
+2025-07-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1175.22,36505,796,39,24,12,32.19,0.0218,30.13,97.94
+2025-07-01,Retargeting | Site Visitors,Visited Pricing 14d,872.13,31418,583,60,41,10,27.76,0.0186,14.54,87.21
+2025-08-01,Prospecting | Creators,Broad 25-54,3300.06,233687,2481,165,88,12,14.12,0.0106,20,275
+2025-08-01,Prospecting | Creators,Interest: Content Creators,2703.48,161453,2104,156,83,16,16.74,0.013,17.33,168.97
+2025-08-01,Prospecting | Creators,Lookalike 1% Purchasers,3115.20,149678,1866,196,114,22,20.81,0.0125,15.89,141.6
+2025-08-01,Prospecting | Small Business,Interest: Small Business,2116.52,111535,1050,73,43,13,18.98,0.0094,28.99,162.81
+2025-08-01,Prospecting | Small Business,Lookalike 3% Signups,1734.61,114822,1273,92,53,5,15.11,0.0111,18.85,346.92
+2025-08-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1193.38,37171,798,36,22,9,32.11,0.0215,33.15,132.6
+2025-08-01,Retargeting | Site Visitors,Visited Pricing 14d,880.24,31170,582,58,33,9,28.24,0.0187,15.18,97.8
+2025-09-01,Prospecting | Creators,Broad 25-54,3552.94,256678,2801,164,92,15,13.84,0.0109,21.66,236.86
+2025-09-01,Prospecting | Creators,Interest: Content Creators,2996.77,178205,2315,181,108,16,16.82,0.013,16.56,187.3
+2025-09-01,Prospecting | Creators,Lookalike 1% Purchasers,3155.63,151946,1799,163,101,24,20.77,0.0118,19.36,131.48
+2025-09-01,Prospecting | Small Business,Interest: Small Business,2127.09,112639,1074,93,59,7,18.88,0.0095,22.87,303.87
+2025-09-01,Prospecting | Small Business,Lookalike 3% Signups,1802.36,119724,1390,88,58,7,15.05,0.0116,20.48,257.48
+2025-09-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1273.02,40135,907,58,30,12,31.72,0.0226,21.95,106.08
+2025-09-01,Retargeting | Site Visitors,Visited Pricing 14d,931.86,33291,608,51,32,9,27.99,0.0183,18.27,103.54
+2025-10-01,Prospecting | Creators,Broad 25-54,3762.99,266774,2754,182,94,14,14.11,0.0103,20.68,268.78
+2025-10-01,Prospecting | Creators,Interest: Content Creators,3057.25,179306,2423,203,125,21,17.05,0.0135,15.06,145.58
+2025-10-01,Prospecting | Creators,Lookalike 1% Purchasers,3351.52,161689,2015,180,107,29,20.73,0.0125,18.62,115.57
+2025-10-01,Prospecting | Small Business,Interest: Small Business,2359.52,123625,1164,87,49,4,19.09,0.0094,27.12,589.88
+2025-10-01,Prospecting | Small Business,Lookalike 3% Signups,1945.70,129666,1439,86,45,8,15.01,0.0111,22.62,243.21
+2025-10-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1348.63,42447,885,46,26,9,31.77,0.0208,29.32,149.85
+2025-10-01,Retargeting | Site Visitors,Visited Pricing 14d,1002.54,36058,652,60,35,13,27.8,0.0181,16.71,77.12
+2025-11-01,Prospecting | Creators,Broad 25-54,3659.00,261953,2662,181,105,9,13.97,0.0102,20.22,406.56
+2025-11-01,Prospecting | Creators,Interest: Content Creators,2988.87,176925,2332,205,119,18,16.89,0.0132,14.58,166.05
+2025-11-01,Prospecting | Creators,Lookalike 1% Purchasers,3291.07,158187,1875,164,99,22,20.8,0.0119,20.07,149.59
+2025-11-01,Prospecting | Small Business,Interest: Small Business,2299.32,121189,1170,70,44,11,18.97,0.0097,32.85,209.03
+2025-11-01,Prospecting | Small Business,Lookalike 3% Signups,1937.58,128086,1475,90,49,2,15.13,0.0115,21.53,968.79
+2025-11-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1327.29,40839,875,47,27,12,32.5,0.0214,28.24,110.61
+2025-11-01,Retargeting | Site Visitors,Visited Pricing 14d,934.46,33307,568,75,46,14,28.06,0.0171,12.46,66.75
+2025-12-01,Prospecting | Creators,Broad 25-54,4082.86,290795,3046,194,111,12,14.04,0.0105,21.05,340.24
+2025-12-01,Prospecting | Creators,Interest: Content Creators,3442.15,206318,2719,226,125,13,16.68,0.0132,15.23,264.78
+2025-12-01,Prospecting | Creators,Lookalike 1% Purchasers,3645.35,169967,2170,203,107,19,21.45,0.0128,17.96,191.86
+2025-12-01,Prospecting | Small Business,Interest: Small Business,2522.34,134339,1267,93,49,7,18.78,0.0094,27.12,360.33
+2025-12-01,Prospecting | Small Business,Lookalike 3% Signups,2055.57,137851,1612,96,55,6,14.91,0.0117,21.41,342.6
+2025-12-01,Retargeting | Signed Up,"Signed Up, No Purchase 30d",1514.62,47833,995,57,29,6,31.66,0.0208,26.57,252.44
+2025-12-01,Retargeting | Site Visitors,Visited Pricing 14d,1063.61,38467,714,77,47,12,27.65,0.0186,13.81,88.63
