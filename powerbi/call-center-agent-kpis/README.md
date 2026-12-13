@@ -2,7 +2,7 @@
 
 A three-page Power BI report that shows the manager of an outbound calling floor how far cold call leads get, from the first dial to a won deal, where they drop out, and which agents lose people at which step.
 
-![Pipeline page](images/01_pipeline.png)
+![Clicking through the three pages, then picking the North team](images/00_demo.gif)
 
 | | |
 |---|---|
@@ -37,6 +37,8 @@ The manager needs answers to three questions each week:
 **Check every number against SQL.** A DAX query returns the same floor totals as `marts.agent_pipeline` (112,323 dials, 27,620 pickups, 20,928 conversations, 4,490 meetings set, 3,532 held, 860 no-shows, 1,249 won) and the same rates at every step. The lead funnel matches `marts.lead_pipeline` stage by stage, and the three flagged agents and their steps match the SQL `weak_step` column.
 
 ## Problem 1: Where do leads drop out, and which sources are worth calling?
+
+![Pipeline page](images/01_pipeline.png)
 
 **What the dashboard shows.** Of 33,306 leads dialed, 24,616 picked up and 18,405 had a conversation. Only 6,823 were open to hearing more: 37% of those who talked, the biggest drop on the floor (coral in the funnel). 4,490 booked a meeting, 3,532 meetings took place, and 1,249 became won deals, 3.8% of every lead dialed. Referral leads end in a won deal 6.2% of the time and web form leads 5.1%; purchased list leads 1.4%, because only 55% of them ever pick up. One in five booked meetings ended in a no-show: 860 of 4,392 that came due.
 

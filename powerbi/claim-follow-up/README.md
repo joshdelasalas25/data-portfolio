@@ -2,7 +2,7 @@
 
 A two-page Power BI report that shows a billing team's manager which claims in the follow-up queue need work now, which billers turn their work into cash, and which collectors get patient balances paid.
 
-![Claim follow-up page](images/01_claim_follow_up.jpg)
+![Clicking through both pages, then picking one practice](images/00_demo.gif)
 
 | | |
 |---|---|

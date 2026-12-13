@@ -2,7 +2,7 @@
 
 A one-page Power BI report that tells the owners of three physician practices, in under a minute, whether billing is turning into cash, whether unpaid balances are getting older, and which practice needs attention first.
 
-![Revenue Cycle Performance dashboard](images/01_executive_overview.jpg)
+![Picking one practice, then another, in the practice filter](images/00_demo.gif)
 
 | | |
 |---|---|

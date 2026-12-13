@@ -2,7 +2,7 @@
 
 A two-page Power BI report that shows the founders of a subscription AI video app which Meta ad sets bring in customers worth more than they cost to win, how long each takes to pay back, and whether the business is growing on revenue or on ad spend.
 
-![Ad set returns page](images/01_ad_set_returns.jpg)
+![Clicking through both pages, then picking one campaign](images/00_demo.gif)
 
 | | |
 |---|---|
