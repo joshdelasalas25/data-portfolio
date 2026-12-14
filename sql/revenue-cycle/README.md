@@ -2,17 +2,9 @@
 
 Turns a medical billing system's raw transaction export into the reporting tables behind a revenue cycle dashboard: charges, cash, A/R aging, denials and contract underpayments for three physician practices. Every number ties back to the billing system's own month-end report before anything is published.
 
+Based on revenue cycle reporting I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data with the same export layout.
+
 ![Revenue cycle scorecard](images/01_practice_scorecard.png)
-
-| | |
-|---|---|
-| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
-| **Data** | 110,963 ledger rows, 2,866 denial lines and a month-end A/R report, synthetic, two years (2024 to 2025) |
-| **Output** | 11 star-schema tables, ready for Power BI |
-| **Runs in** | about a minute, one command |
-| **Based on** | revenue cycle reporting I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data with the same export layout |
-
-**Terms used here.** *Charge*: a billed service line, at the practice's list price. *A/R* (accounts receivable): money billed and not yet collected, owed by insurers or patients. *Days in A/R*: open A/R divided by average daily charges; lower means faster cash. *Contractual adjustment*: the part of a charge a payer's contract says it won't pay. *Net collection rate*: cash collected divided by what was collectible (charges minus contractual adjustments). *Denial*: a payer refuses a claim and gives a reason code (CARC, such as CO-197 for missing authorization). *Filing limit*: the days after service a payer accepts a claim; after it, the charge is lost. *Waterfall*: the billing system's ledger export, one row per charge, payment or adjustment.
 
 ## The problem
 
@@ -26,7 +18,9 @@ The exports have the usual problems. Dates come in two formats. Adjustments arri
 
 Practice managers need the same answers every month: how fast charges get entered, how much cash came in, how old the A/R is, why claims get denied, and whether payers pay what the contract says.
 
-## What I built
+**Terms used here.** *Charge*: a billed service line, at the practice's list price. *A/R* (accounts receivable): money billed and not yet collected, owed by insurers or patients. *Days in A/R*: open A/R divided by average daily charges; lower means faster cash. *Contractual adjustment*: the part of a charge a payer's contract says it won't pay. *Net collection rate*: cash collected divided by what was collectible (charges minus contractual adjustments). *Denial*: a payer refuses a claim and gives a reason code (CARC, such as CO-197 for missing authorization). *Filing limit*: the days after service a payer accepts a claim; after it, the charge is lost. *Waterfall*: the billing system's ledger export, one row per charge, payment or adjustment.
+
+## The pipeline
 
 A SQL pipeline that loads the exports, cleans them, models them into a star schema and checks its own work before publishing.
 
@@ -42,17 +36,15 @@ A SQL pipeline that loads the exports, cleans them, models them into a star sche
 4. **Check.** Eleven data checks run on every build. If a blocking check fails, `THROW` stops the run and Power BI keeps reading the last good tables.
 5. **Publish.** Tables build in a `build` schema and move into `marts` in one transaction.
 
-## What the analysis found
+## Findings
+
+The [revenue cycle executive dashboard](../../powerbi/revenue-cycle) reports the monthly picture from these tables: collection rates, A/R aging and which practice needs help first. The findings here come from the data work behind it and from detail a monthly dashboard leaves out.
+
+**The rebuilt A/R ties to the billing system within $1.** For every practice, responsible party and age bucket, the A/R rebuilt from the ledger matches the system's own month-end report. Getting there meant removing 1,640 duplicate rows, holding back 220 unusable ones, and fixing a parser that had turned 304 voided charges into new charges. The tie-out check caught that bug on the first run.
 
 **Two locations enter charges three times slower than the rest.** Riverbend North Clinic averages 17.5 days from service to charge entry and Cedar Valley Infusion Suite 14.1 days. Every other location averages under 7. Half of Riverbend North's charges take more than 10 days. Every late day pushes the cash out a day and eats into the payer's filing window.
 
 ![Charge lag by location](images/02_charge_lag.png)
-
-**Collections are well short of where a healthy practice runs.** Net collection rate for 2025 is 81.9% at Cedar Valley, 77.4% at Riverbend and 68.8% at Lakeside, against the 95% or more that practices commonly target. The gap shows up as old A/R: 35% to 43% of open A/R is more than 90 days old, where under 20% is a common target. Unresolved denials are a large part of it: $737K of denied charges are still open, about 27% of the $2.69M in A/R.
-
-**Two practices break the billing team's own aging target.** The team reports against a limit of 6% of insurance A/R in the 61 to 90 day bucket. Cedar Valley Rheumatology is at 12.0% and Riverbend Internal Medicine at 8.1%.
-
-![A/R aging](images/03_ar_aging.png)
 
 **$2.76M was denied over two years, and $741K of it was written off.** Eligibility and authorization denials are the two largest groups at $1.64M together. Timely filing denials are small in count but 94% of those dollars were lost, because once the filing limit passes there is nothing to appeal. Another 470 open denials worth $515K are already past their payer's filing limit, and 52 more worth $73K will be within 30 days.
 
@@ -64,13 +56,41 @@ A SQL pipeline that loads the exports, cleans them, models them into a star sche
 
 **Harbor Health Insurance is the slowest payer**, at 54 days on average from charge entry to first payment against 18 for Medicare.
 
-## What fixing it is worth
+### What fixing it is worth
 
 - **Charge lag:** bringing Riverbend North and the infusion suite to the 4.7-day average of the other locations would bill about $200K of charges 9 to 12 days sooner, roughly $74K of cash pulled forward once, and fewer timely filing write-offs after that.
 - **Denials:** $737K of denied charges are still open. At the 37 cents of cash the practices collect per dollar of charges, working them is worth about $270K, most of it in eligibility and authorization denials that a corrected claim fixes.
 - **Underpayments:** the $62,031 Keystone Mutual short-paid on drug lines is recoverable line by line with the contract rate attached.
 
-## How the cleaning works
+## Checking the numbers
+
+![Data checks](images/06_data_checks.png)
+
+The most important check is the tie-out: the A/R rebuilt from the ledger has to match the billing system's month-end report for every practice, responsible party and age bucket, within $1. If it doesn't, the dashboard would disagree with the system the billing team trusts, so the run stops:
+
+```sql
+DECLARE @failed nvarchar(2000) =
+    (SELECT STRING_AGG(check_name, ', ') FROM ops.check_results WHERE severity = 'error' AND failing_rows > 0);
+
+IF @failed IS NOT NULL
+BEGIN
+    DECLARE @msg nvarchar(2048) = CONCAT('Blocking data checks failed: ', @failed);
+    THROW 50001, @msg, 1;
+END;
+```
+
+The two warnings are work lists: credit balances to refund, and open denials close to the filing limit.
+
+## Limitations
+
+- A/R is aged from the date of service, as the billing team reported it. Aging from the bill date would show younger balances.
+- Net collection rate is period-matched: cash collected in a month against that month's charges. Over a single month it swings with payment timing, so the scorecard uses the full year.
+- The month-end A/R report the pipeline ties to comes from the same synthetic generator as the ledger. On real data, the tie-out is the check that matters most.
+- The fee schedule is effective-dated, but here each plan has one rate per code for the whole two years. Real contracts change every year and carry carve-outs.
+
+## The SQL
+
+### Cleaning the exports
 
 Before, as exported:
 
@@ -99,7 +119,7 @@ BEGIN
 END;
 ```
 
-## How the A/R history works
+### Rebuilding A/R history
 
 The billing system only keeps today's A/R. To show aging trends, the pipeline rebuilds the open balance of every charge at every month-end from the ledger: each month-end joins to every transaction posted on or before it.
 
@@ -129,33 +149,14 @@ a.ending_ar / NULLIF(SUM(f.charges) OVER (PARTITION BY m.practice_code ORDER BY 
 
 Full logic: [`sql/02_marts/04_fct_ar_snapshot.sql`](sql/02_marts/04_fct_ar_snapshot.sql), [`sql/02_marts/06_kpi_monthly.sql`](sql/02_marts/06_kpi_monthly.sql)
 
-## Data checks
+## Tools
 
-![Data checks](images/06_data_checks.png)
-
-The most important check is the tie-out: the A/R rebuilt from the ledger has to match the billing system's month-end report for every practice, responsible party and age bucket, within $1. If it doesn't, the dashboard would disagree with the system the billing team trusts, so the run stops:
-
-```sql
-DECLARE @failed nvarchar(2000) =
-    (SELECT STRING_AGG(check_name, ', ') FROM ops.check_results WHERE severity = 'error' AND failing_rows > 0);
-
-IF @failed IS NOT NULL
-BEGIN
-    DECLARE @msg nvarchar(2048) = CONCAT('Blocking data checks failed: ', @failed);
-    THROW 50001, @msg, 1;
-END;
-```
-
-The two warnings are work lists: credit balances to refund, and open denials close to the filing limit.
-
-## Limitations
-
-- A/R is aged from the date of service, as the billing team reported it. Aging from the bill date would show younger balances.
-- Net collection rate is period-matched: cash collected in a month against that month's charges. Over a single month it swings with payment timing, so the scorecard uses the full year.
-- The month-end A/R report the pipeline ties to comes from the same synthetic generator as the ledger. On real data, the tie-out is the check that matters most.
-- The fee schedule is effective-dated, but here each plan has one rate per code for the whole two years. Real contracts change every year and carry carve-outs.
-
-## SQL skills shown
+| | |
+|---|---|
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
+| **Data** | 110,963 ledger rows, 2,866 denial lines and a month-end A/R report, synthetic, two years (2024 to 2025) |
+| **Output** | 11 star-schema tables, ready for Power BI |
+| **Runs in** | about a minute, one command |
 
 - Star schema design: 5 fact tables and 6 dimensions at stated grains
 - CTEs and multi-step transformations
@@ -187,7 +188,7 @@ SELECT * FROM marts.kpi_monthly WHERE month_end = '2025-12-31';
 
 Run settings (reporting date, tolerances, the 6% A/R target, the filing-risk window) live in [`sql/00_config.sql`](sql/00_config.sql). To run on a real export, replace the files in `data/` with files that have the same columns.
 
-## Structure
+## Files
 
 ```
 revenue-cycle/
@@ -204,3 +205,7 @@ revenue-cycle/
 ## About the data
 
 The data is synthetic, generated to match the structure of a real billing system export: the column names, the ledger grain (one row per charge activity), the A/R report layout and the CARC denial codes are the ones used in production revenue cycle reporting. Practices, providers, payers, patients and every amount are invented. The patterns in the findings were planted so the pipeline has something real to find.
+
+## Same data in Power BI and Python
+
+The [revenue cycle executive dashboard](../../powerbi/revenue-cycle) is built on CSV exports of these tables, and every measure matches them for all 72 practice months. The [cash forecast and denial risk project](../../python/revenue-cycle-forecast) loads the same ledger in Python to forecast cash and rank claims by denial risk.

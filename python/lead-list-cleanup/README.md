@@ -2,14 +2,9 @@
 
 A pandas pipeline that turns four overlapping B2B lead lists into one clean contact list, removes everyone who must not be emailed, and then measures which script, titles, company sizes and lists produced replies.
 
-![Rows to people](images/01_rows_to_people.png)
+Based on lead list cleanup and outreach analysis I did for a B2B client, rebuilt here on synthetic data.
 
-| | |
-|---|---|
-| **Built with** | Python, pandas, matplotlib, pytest |
-| **Data** | 7,709 lead rows from 4 sources, a suppression list, 4,357 outreach results, synthetic |
-| **Output** | master contact list, send list, outreach results and response rates (Parquet and CSV), plus a merge audit and a reject file |
-| **Tests** | 10, including end-to-end runs against a planted answer key |
+![Rows to people](images/01_rows_to_people.png)
 
 ## The problem
 
@@ -21,7 +16,7 @@ A B2B services company built its outreach list from four places: its CRM, badge 
 
 Before the campaign, the list needed to be one row per real person, with nobody on it who shouldn't be emailed. After the campaign, the team wanted to know which opening script worked and which lists were worth paying for.
 
-## What I built
+## The pipeline
 
 **A cleanup pipeline** (`src/lead_cleanup/`), run with one command:
 
@@ -36,7 +31,7 @@ Before the campaign, the list needed to be one row per real person, with nobody 
 
 **An analysis notebook** ([`notebooks/analysis.ipynb`](notebooks/analysis.ipynb)) that answers four questions about the lists and the campaign.
 
-## What the analysis found
+## Findings
 
 - **7,709 list rows are 5,200 people.** 1,938 people (37%) sit on two to four lists. Emailing every row would have reached them 2,371 extra times.
 - **489 people must not be emailed:** 251 existing customers, 148 unsubscribes and 90 past bounces. With 354 people who have no usable email, the send list is 4,357.
@@ -50,7 +45,15 @@ Before the campaign, the list needed to be one row per real person, with nobody 
 
 ![Response by list](images/04_list_response.png)
 
-## How the merge works
+## Checking the numbers
+
+![Validation checks](images/08_validation_checks.png)
+
+`emails_unique` and `no_over_merge` check the merge from both sides: one email must never sit on two people (under-merge), and one person must never carry two emails (over-merge). `suppression_respected` and `outreach_not_suppressed` make sure nobody on the do-not-contact list reaches the send list or the campaign. The `warn` check flags a run where more than 10% of people have no usable email, which points to a bad export.
+
+One test adds a contacted person to the unsubscribe list and checks that the run fails on `outreach_not_suppressed` and publishes nothing.
+
+## The Python
 
 One person, four lists, four spellings:
 
@@ -81,15 +84,14 @@ What cleanup did to each list, and what it rejected:
 
 ![Rejects](images/07_rejects.png)
 
-## Validation
+## Tools
 
-![Validation checks](images/08_validation_checks.png)
-
-`emails_unique` and `no_over_merge` check the merge from both sides: one email must never sit on two people (under-merge), and one person must never carry two emails (over-merge). `suppression_respected` and `outreach_not_suppressed` make sure nobody on the do-not-contact list reaches the send list or the campaign. The `warn` check flags a run where more than 10% of people have no usable email, which points to a bad export.
-
-One test adds a contacted person to the unsubscribe list and checks that the run fails on `outreach_not_suppressed` and publishes nothing.
-
-## Python skills shown
+| | |
+|---|---|
+| **Built with** | Python, pandas, matplotlib, pytest |
+| **Data** | 7,709 lead rows from 4 sources, a suppression list, 4,357 outreach results, synthetic |
+| **Output** | master contact list, send list, outreach results and response rates (Parquet and CSV), plus a merge audit and a reject file |
+| **Tests** | 10, including end-to-end runs against a planted answer key |
 
 - pandas: per-source column mapping, string normalization with regex, groupby survivorship, validated merges
 - Entity resolution: union-find clustering with transitive matches, plus an audit file a reviewer can check
@@ -115,7 +117,7 @@ Open `notebooks/analysis.ipynb` to rerun the analysis. To make a fresh synthetic
 
 To run on real exports, copy `config/settings.yaml` to `config/settings.prod.yaml`, point the paths and column maps at the real files and run with `PIPELINE_CONFIG=config/settings.prod.yaml uv run lead-cleanup`.
 
-## Project structure
+## Files
 
 ```
 data/raw/                   four lead lists, suppression list, outreach log (synthetic, committed)

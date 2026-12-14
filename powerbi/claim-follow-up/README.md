@@ -2,17 +2,9 @@
 
 A two-page Power BI report that shows a billing team's manager which claims in the follow-up queue need work now, which billers turn their work into cash, and which collectors get patient balances paid.
 
+Based on the claim control and staff productivity dashboards I built in Tableau for an insurance billing company that serves healthcare providers, rebuilt here in Power BI on synthetic data.
+
 ![Clicking through both pages, then picking one practice](images/00_demo.gif)
-
-| | |
-|---|---|
-| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
-| **Data** | 5,845 queued claims, 14,719 biller actions, 2,377 patient accounts and 10,562 collector activities for three practices, May to December 2025, synthetic |
-| **Model** | Star schema: 4 fact tables, 6 dimensions, 53 measures (31 KPIs, 10 dynamic titles and headers, 12 color rules) |
-| **Audience** | The billing manager and team leads, once a week |
-| **Based on** | the claim control and staff productivity dashboards I built in Tableau for an insurance billing company that serves healthcare providers, rebuilt here in Power BI on synthetic data |
-
-**Terms used here.** *Claim queue*: claims a payer hasn't paid, has denied, or the clearinghouse rejected. *Follow-up reason*: why a claim is in the queue, such as denied for authorization or no record at the payer. *Rebill*: correcting and resending a claim. *Appeal*: asking the payer to reverse a denial or underpayment. *Note*: a logged status check; it records work and changes nothing at the payer. *Snooze date*: the day a claim should come back onto a biller's list; a claim more than a week past it is *overdue for follow-up*. *Guarantor*: the person responsible for a patient's balance, called the patient on the dashboard. *Cash recovered*: insurance payments credited to the last rebill or appeal on that claim in the 60 days before the payment.
 
 ## The problem
 
@@ -24,7 +16,9 @@ The manager needs answers to three questions each week:
 2. **What in the queue needs work now, and who should do it?**
 3. **Which collectors get patient balances paid, and why?**
 
-## How I approached it
+**Terms used here.** *Claim queue*: claims a payer hasn't paid, has denied, or the clearinghouse rejected. *Follow-up reason*: why a claim is in the queue, such as denied for authorization or no record at the payer. *Rebill*: correcting and resending a claim. *Appeal*: asking the payer to reverse a denial or underpayment. *Note*: a logged status check; it records work and changes nothing at the payer. *Snooze date*: the day a claim should come back onto a biller's list; a claim more than a week past it is *overdue for follow-up*. *Guarantor*: the person responsible for a patient's balance, called the patient on the dashboard. *Cash recovered*: insurance payments credited to the last rebill or appeal on that claim in the 60 days before the payment.
+
+## The dashboard
 
 **Put volume and cash side by side.** Each biller row shows actions a day next to cash a day. A leaderboard of either one alone misleads; together they show who is busy and who is effective.
 
@@ -34,9 +28,9 @@ The manager needs answers to three questions each week:
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway in plain words for the current filters, for example "Brianna Holt is the busiest biller (34 actions a day) but ranks last of 6 on cash recovered." Pick a practice or payer and the sentence is rewritten for it.
 
-**Check every number against SQL.** The report reads the tables the [SQL project](../../sql/claim-follow-up) publishes, including its biller and collector scorecards. Every value in the two scorecard tables and the six queue cards matches the SQL output.
+## Findings
 
-## Problem 1: Which billers turn their work into cash?
+### Which billers turn their work into cash?
 
 ![Biller scorecard](images/02_billers.jpg)
 
@@ -44,7 +38,7 @@ The manager needs answers to three questions each week:
 
 **How I read it.** Ranked by actions, as the old dashboard did, Brianna is the top biller. Ranked by cash, she is last and Marcus is first by a factor of three. The gap comes from what kind of work each person logs: notes keep a claim on the books, rebills and appeals get it paid.
 
-## Problem 2: What in the queue needs work now?
+### What in the queue needs work now?
 
 ![Claims to work now](images/03_work_queue.jpg)
 
@@ -52,7 +46,7 @@ The manager needs answers to three questions each week:
 
 **How I read it.** The work list is the first thing to act on: it is sorted by balance and names who last worked each claim. Click a biller in the scorecard and the list narrows to the claims that person last touched: Brianna Holt was the last to work 67 of the 186 notes-only claims. That turns the weekly review into specific assignments.
 
-## Problem 3: Which collectors get patient balances paid?
+### Which collectors get patient balances paid?
 
 ![Patient collections page](images/04_patient_collections.jpg)
 
@@ -62,7 +56,30 @@ The manager needs answers to three questions each week:
 
 **How I read it.** Speed of first live contact decides most of the outcome, and statements don't substitute for a call. 62% of what patients still owe has been in the queue more than 90 days, so the fastest gain is moving Dev's accounts toward early calls before more of them age past 90.
 
-## Data model
+## Checking the numbers
+
+The report reads the tables the [SQL project](../../sql/claim-follow-up) publishes, including its biller and collector scorecards. Every value in the two scorecard tables and the six queue cards matches the SQL output.
+
+## Design choices
+
+- **Written for the person reading it.** Titles and labels use the words a billing director would use in a meeting ("cash recovered", "overdue for follow-up", "needs rebill or appeal") instead of system field names, and each title leads with the number that matters.
+- **Two pages, one per team.** Billers and collectors work different queues and answer to different numbers, so each gets its own cards, scorecard and work view.
+- **Color has a meaning.** On a dark canvas, teal is the default. In the aging charts, amber marks the bucket about to cross a follow-up line and coral marks balances past it. In the tables, a coral tag marks the lowest cash a day and a notes share over 80%, and coral text marks a collection rate under 25% and claims billed more than 60 days ago. On the work list, the action needed is tagged coral for a rebill or appeal and amber for an overdue follow-up.
+- **Tables built to be scanned.** Data bars sit behind the columns the story turns on: slate for volume (actions a day, days to first contact) and teal for results (cash recovered, collection rate, balance). So the busiest biller's long slate bar sits next to a short teal one. Numbers are right-aligned under right-aligned headers, rows are split by hairlines without striping, and the total row sits under a darker rule.
+- **Bucket order is set in Power Query.** Aging and contact buckets sort by an order column added at load, so charts read left to right from youngest to oldest.
+- **No scrolling on the scorecards.** Both scorecard tables show every person and the team total at 1280 by 720.
+
+## Limitations
+
+- Crediting a payment to the last rebill or appeal within 60 days is a rule chosen to be simple and explainable. A payment that follows two people's work goes entirely to the last one.
+- Cash a day favors billers assigned to high-dollar payers or services. A fair comparison would also split by queue assignment.
+- Status notes on claims pending at the payer are sometimes necessary; the data can't tell those calls apart from routine checks.
+- The patient cards and collector table cover accounts at least 92 days in the queue, so each had time to pay. The patient aging chart covers every account.
+- The color thresholds (80% notes, 25% collection rate) are fixed in the model. A real deployment would keep them in a table the manager can edit.
+
+## The DAX and data model
+
+### Data model
 
 ```mermaid
 erDiagram
@@ -111,7 +128,7 @@ RETURN MAXX ( Busiest, Staff[Name] ) & " is the busiest biller ("
     & " of " & N & " on cash recovered"
 ```
 
-## Technique: titles that write the finding
+### Titles that write the finding
 
 Each report in this portfolio shows one technique in depth. This one shows chart titles written by DAX. Each of the ten title and header measures does the comparison a reader would otherwise make by eye, writes the answer as a sentence, and rewrites it for whatever practice, payer or reason is filtered. A manager who reads only the titles still gets the week's story.
 
@@ -143,24 +160,14 @@ SWITCH ( TRUE (),
     [Snooze Overdue] = 1, "Overdue follow-up" )
 ```
 
-## Design choices
+## Tools
 
-- **Written for the person reading it.** Titles and labels use the words a billing director would use in a meeting ("cash recovered", "overdue for follow-up", "needs rebill or appeal") instead of system field names, and each title leads with the number that matters.
-- **Two pages, one per team.** Billers and collectors work different queues and answer to different numbers, so each gets its own cards, scorecard and work view.
-- **Color has a meaning.** On a dark canvas, teal is the default. In the aging charts, amber marks the bucket about to cross a follow-up line and coral marks balances past it. In the tables, a coral tag marks the lowest cash a day and a notes share over 80%, and coral text marks a collection rate under 25% and claims billed more than 60 days ago. On the work list, the action needed is tagged coral for a rebill or appeal and amber for an overdue follow-up.
-- **Tables built to be scanned.** Data bars sit behind the columns the story turns on: slate for volume (actions a day, days to first contact) and teal for results (cash recovered, collection rate, balance). So the busiest biller's long slate bar sits next to a short teal one. Numbers are right-aligned under right-aligned headers, rows are split by hairlines without striping, and the total row sits under a darker rule.
-- **Bucket order is set in Power Query.** Aging and contact buckets sort by an order column added at load, so charts read left to right from youngest to oldest.
-- **No scrolling on the scorecards.** Both scorecard tables show every person and the team total at 1280 by 720.
-
-## Limitations
-
-- Crediting a payment to the last rebill or appeal within 60 days is a rule chosen to be simple and explainable. A payment that follows two people's work goes entirely to the last one.
-- Cash a day favors billers assigned to high-dollar payers or services. A fair comparison would also split by queue assignment.
-- Status notes on claims pending at the payer are sometimes necessary; the data can't tell those calls apart from routine checks.
-- The patient cards and collector table cover accounts at least 92 days in the queue, so each had time to pay. The patient aging chart covers every account.
-- The color thresholds (80% notes, 25% collection rate) are fixed in the model. A real deployment would keep them in a table the manager can edit.
-
-## Skills shown
+| | |
+|---|---|
+| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
+| **Data** | 5,845 queued claims, 14,719 biller actions, 2,377 patient accounts and 10,562 collector activities for three practices, May to December 2025, synthetic |
+| **Model** | Star schema: 4 fact tables, 6 dimensions, 53 measures (31 KPIs, 10 dynamic titles and headers, 12 color rules) |
+| **Audience** | The billing manager and team leads, once a week |
 
 - Translating a manager's weekly questions into KPIs, and replacing activity counts with measures tied to cash
 - Star schema modeling with four fact tables at stated grains, one shared staff dimension and a snapshot fact kept apart from the date filter
@@ -182,7 +189,7 @@ Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/claim-follow-up/data` on your machine.
 3. Click **Refresh**.
 
-## Structure
+## Files
 
 ```
 claim-follow-up/
@@ -197,3 +204,7 @@ claim-follow-up/
 ## About the data
 
 The data is synthetic. It follows the fields of the real exports: the Claim Control Worksheet, Claim User Productivity, Guarantor Collections and Guarantor Productivity column names, aging buckets and follow-up reason structure are the ones used in production. The payments files are my addition. Practices, payers, staff, guarantors and every amount are invented, and the patterns described above were planted so the analysis has something real to find.
+
+## Same data in SQL
+
+The report reads the tables published by the [claim follow-up SQL project](../../sql/claim-follow-up), which cleans the work-queue exports and credits each payment to the rebill or appeal behind it.

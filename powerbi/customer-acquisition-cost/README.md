@@ -2,17 +2,9 @@
 
 A two-page Power BI report that shows the founders of a subscription AI video app which Meta ad sets bring in customers worth more than they cost to win, how long each takes to pay back, and whether the business is growing on revenue or on ad spend.
 
+Based on the acquisition and unit economics reporting I built for an AI video startup that bought its users on Meta Ads, rebuilt here in Power BI on synthetic data.
+
 ![Clicking through both pages, then picking one campaign](images/00_demo.gif)
-
-| | |
-|---|---|
-| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
-| **Data** | 14,824 signups (8,641 from Meta Ads), 84 ad set months of spend, 12 months of company totals, cohort retention and AI provider cost for 2025, synthetic |
-| **Model** | 2 dimensions built in Power Query, 5 fact tables, 39 measures (24 KPIs, 9 dynamic titles and headers, 6 color rules) |
-| **Audience** | The founders and whoever sets the Meta Ads budget, once a month |
-| **Based on** | the acquisition and unit economics reporting I built for an AI video startup that bought its users on Meta Ads, rebuilt here in Power BI on synthetic data |
-
-**Terms used here.** *Ad set*: a group of Meta ads with one audience and budget, such as people who visited the pricing page in the last 14 days. *Customer*: a signup who started a paid subscription. *Cost to win a customer* (CAC): ad spend plus the AI cost of free users who never paid, divided by customers won. *Margin a month*: what a paying customer brings in each month after card fees and AI generation cost. *Lifetime value* (LTV): margin a month divided by the monthly cancel rate. *Value / cost*: lifetime value over the cost to win a customer; below 1x, an ad set loses money. *Payback*: months of margin it takes to earn back the cost to win a customer.
 
 ## The problem
 
@@ -24,7 +16,9 @@ The founders need answers to three questions each month:
 2. **How long does each ad set take to pay back?**
 3. **Is the business growing, and where can it save?**
 
-## How I approached it
+**Terms used here.** *Ad set*: a group of Meta ads with one audience and budget, such as people who visited the pricing page in the last 14 days. *Customer*: a signup who started a paid subscription. *Cost to win a customer* (CAC): ad spend plus the AI cost of free users who never paid, divided by customers won. *Margin a month*: what a paying customer brings in each month after card fees and AI generation cost. *Lifetime value* (LTV): margin a month divided by the monthly cancel rate. *Value / cost*: lifetime value over the cost to win a customer; below 1x, an ad set loses money. *Payback*: months of margin it takes to earn back the cost to win a customer.
+
+## The dashboard
 
 **Count the full cost of a customer.** Free users generate videos too, and the app pays for every one. The cost to win a customer adds that AI cost to ad spend before dividing by customers, so ad sets that bring in many free users who never pay carry their real cost: $2,936 across Meta Ads this year.
 
@@ -34,9 +28,9 @@ The founders need answers to three questions each month:
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway for the current filters, for example "Two ad sets took $57K (34% of spend) and earn back less than they cost." Pick a campaign and the sentence is rewritten for it.
 
-**Check every number against SQL.** A DAX query over all eight segments returns the same spend, customers, cost to win, margin, cancel rate, lifetime value, value / cost and payback as `marts.unit_economics`, to the cent. The Meta Ads total row matches the SQL subtotal, and the page 2 cards match the SQL `kpi_monthly` table.
+## Findings
 
-## Problem 1: Which ad sets earn back more than they cost?
+### Which ad sets earn back more than they cost?
 
 ![Spend and return by ad set](images/02_spend_and_return.jpg)
 
@@ -44,7 +38,7 @@ The founders need answers to three questions each month:
 
 **How I read it.** Budget follows reach, and return runs the other way. The ad set with the most spend has the second-lowest return, and the best ad set gets the least money. Moving part of the two losing ad sets' budget into retargeting and Lookalike 1% Purchasers (2.34x) is the first change to test. Retargeting audiences are small, so its return will likely fall as spend on it grows.
 
-## Problem 2: How long does each ad set take to pay back?
+### How long does each ad set take to pay back?
 
 ![Unit economics table](images/03_unit_economics.jpg)
 
@@ -52,7 +46,7 @@ The founders need answers to three questions each month:
 
 **How I read it.** Margin a month is nearly flat across ad sets ($20.63 to $23.66). The differences in payback come from the cost to win a customer and from how fast customers cancel, so the lever is targeting. Ad sets that take more than a year to pay back are marked red, because most of their customers will have cancelled before they earn their cost back.
 
-## Problem 3: Is the business growing, and where can it save?
+### Is the business growing, and where can it save?
 
 ![Growth and retention page](images/04_growth_and_retention.jpg)
 
@@ -62,7 +56,30 @@ The founders need answers to three questions each month:
 
 **How I read it.** Growth comes from customers who stay: retention holds between 60% and 70% at six months for every cohort, so each month's ad spend adds to a growing base of revenue. The provider saving is small next to ad spend, but the same model runs on both providers, so moving it is a configuration change.
 
-## Data model
+## Checking the numbers
+
+A DAX query over all eight segments returns the same spend, customers, cost to win, margin, cancel rate, lifetime value, value / cost and payback as `marts.unit_economics`, to the cent. The Meta Ads total row matches the SQL subtotal, and the page 2 cards match the SQL `kpi_monthly` table.
+
+## Design choices
+
+- **A palette marketers already know.** The report is styled after Meta Ads Manager: Meta blue for the main series, cool greys, a blue header band that holds the page buttons and the headline numbers on white cards, and white chart panels on a light grey canvas. It carries no Meta logo or branding.
+- **Written for the person reading it.** Labels use plain words ("cost to win a customer", "months to pay back") with the standard terms defined above, and each title leads with the number that matters.
+- **Color has a meaning.** Blue is the default. Red marks an ad set that earns back less than it costs, on the spend chart and in the table. In the table, a green tag marks 3x or better, a red tag marks below 1x, and red text marks payback longer than a year. The retention grid darkens as more of a cohort is still paying.
+- **The decision page is filtered to Meta Ads.** Organic signups cost almost nothing to win, so their 149x return would flatten every chart. With a page filter, the table total is exactly the "All Meta Ads" figure finance reports.
+- **Columns where bars would scroll.** Seven pairs of horizontal bars don't fit at this height without a scrollbar, so lifetime value against cost uses columns.
+- **No scrolling anywhere.** Every table and the retention grid show all their rows at 1280 by 720.
+
+## Limitations
+
+- Lifetime value assumes this year's cancel rate holds. Cohorts from late 2025 have had little time to cancel, so their rates are less certain.
+- Customers are credited to the ad set in their signup link. A customer who saw a prospecting ad and later converted on a retargeting ad counts only for retargeting, which flatters retargeting.
+- Ad spend is matched to signups by month. Signups in December have had less time to convert than those in January.
+- The thresholds (1x, 3x, 12 months) are fixed in the model. A real deployment would keep them in a table the team can edit.
+- Provider prices are illustrative and are not quotes from WaveSpeed or fal.ai.
+
+## The DAX and data model
+
+### Data model
 
 ```mermaid
 erDiagram
@@ -101,7 +118,7 @@ RETURN IF ( N = 0, "Every ad set earns back more than it costs",
     & " of spend) and " & IF ( N = 1, "earns back less than it costs", "earn back less than they cost" ) )
 ```
 
-## Technique: unit economics, on dimensions built in Power Query
+### Unit economics, on dimensions built in Power Query
 
 Each report in this portfolio shows one technique in depth. This one shows unit economics in DAX, on a model whose shared dimensions are built in Power Query.
 
@@ -126,24 +143,14 @@ Result = Table.Distinct(Table.SelectColumns(Add_segment, {"channel", "campaign_n
 
 The spend table computes the same `segment` key, so both fact tables join to one dimension, and one campaign slicer filters spend and signups together.
 
-## Design choices
+## Tools
 
-- **A palette marketers already know.** The report is styled after Meta Ads Manager: Meta blue for the main series, cool greys, a blue header band that holds the page buttons and the headline numbers on white cards, and white chart panels on a light grey canvas. It carries no Meta logo or branding.
-- **Written for the person reading it.** Labels use plain words ("cost to win a customer", "months to pay back") with the standard terms defined above, and each title leads with the number that matters.
-- **Color has a meaning.** Blue is the default. Red marks an ad set that earns back less than it costs, on the spend chart and in the table. In the table, a green tag marks 3x or better, a red tag marks below 1x, and red text marks payback longer than a year. The retention grid darkens as more of a cohort is still paying.
-- **The decision page is filtered to Meta Ads.** Organic signups cost almost nothing to win, so their 149x return would flatten every chart. With a page filter, the table total is exactly the "All Meta Ads" figure finance reports.
-- **Columns where bars would scroll.** Seven pairs of horizontal bars don't fit at this height without a scrollbar, so lifetime value against cost uses columns.
-- **No scrolling anywhere.** Every table and the retention grid show all their rows at 1280 by 720.
-
-## Limitations
-
-- Lifetime value assumes this year's cancel rate holds. Cohorts from late 2025 have had little time to cancel, so their rates are less certain.
-- Customers are credited to the ad set in their signup link. A customer who saw a prospecting ad and later converted on a retargeting ad counts only for retargeting, which flatters retargeting.
-- Ad spend is matched to signups by month. Signups in December have had less time to convert than those in January.
-- The thresholds (1x, 3x, 12 months) are fixed in the model. A real deployment would keep them in a table the team can edit.
-- Provider prices are illustrative and are not quotes from WaveSpeed or fal.ai.
-
-## Skills shown
+| | |
+|---|---|
+| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
+| **Data** | 14,824 signups (8,641 from Meta Ads), 84 ad set months of spend, 12 months of company totals, cohort retention and AI provider cost for 2025, synthetic |
+| **Model** | 2 dimensions built in Power Query, 5 fact tables, 39 measures (24 KPIs, 9 dynamic titles and headers, 6 color rules) |
+| **Audience** | The founders and whoever sets the Meta Ads budget, once a month |
 
 - Translating a budget question into unit economics: cost to win, margin, cancel rate, lifetime value, payback
 - Modeling: two dimensions derived in Power Query, facts at stated grains, standalone tables kept out of filters that don't apply to them
@@ -165,7 +172,7 @@ Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/customer-acquisition-cost/data` on your machine.
 3. Click **Refresh**.
 
-## Structure
+## Files
 
 ```
 customer-acquisition-cost/
@@ -180,3 +187,7 @@ customer-acquisition-cost/
 ## About the data
 
 The data is synthetic. It follows the structure of the real sources: Meta Ads daily exports by campaign, ad set and placement, product analytics events, subscription billing and AI provider usage logs. Campaign names, users and amounts are invented, and the patterns described above were planted so the analysis has something real to find.
+
+## Same data in SQL and Python
+
+The report reads the tables published by the [customer acquisition cost SQL project](../../sql/customer-acquisition-cost), which joins ad spend, signups, billing and AI cost at the user level. The [checkout tracking audit](../../python/checkout-tracking-audit) uses the same data in Python to find why Ads Manager, product analytics and billing count sales differently.

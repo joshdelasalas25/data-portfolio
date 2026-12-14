@@ -2,14 +2,9 @@
 
 Joins Meta Ads spend, product signups, subscriptions, payments and AI generation cost into one model that answers the question leadership asks first: which ad sets bring in customers who are worth more than they cost?
 
-![LTV vs CAC per Meta ad set](images/01_ltv_vs_cac.png)
+Based on the acquisition and unit economics reporting I built for an AI video startup, rebuilt here on synthetic data.
 
-| | |
-|---|---|
-| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
-| **Data** | 1 year: 10,220 Meta Ads rows, 14,824 signups, 24,992 product events, 7,959 charges, 138,280 AI usage rows (synthetic) |
-| **Output** | 7 reporting tables, ready for Power BI |
-| **Runs in** | a few seconds, one command |
+![LTV vs CAC per Meta ad set](images/01_ltv_vs_cac.png)
 
 ## The problem
 
@@ -22,7 +17,7 @@ A subscription AI video app buys its users through Meta Ads and pays per generat
 
 Each tool reports its own version of success. Nobody can see what a customer costs to win, what they earn back after AI costs, or how long the payback takes.
 
-## What I built
+## The pipeline
 
 A SQL pipeline that joins all four sources at the user level and rolls them up by ad set.
 
@@ -31,7 +26,9 @@ A SQL pipeline that joins all four sources at the user level and rolls them up b
 3. **Unit economics.** CAC, margin per month, churn, LTV, LTV:CAC and payback per ad set, with subtotals from `GROUPING SETS`.
 4. **Check.** Nine data checks, including one that proves product analytics and billing agree on who bought. A failed blocking check stops the run, and checked tables move into the `marts` schema Power BI reads in one transaction.
 
-## What it found
+## Findings
+
+The [customer acquisition cost dashboard](../../powerbi/customer-acquisition-cost) breaks these numbers down by ad set and shows where the budget should move. This pipeline produces the numbers it starts from, by joining four systems that each count something different at the user level.
 
 | | Meta Ads overall |
 |---|---:|
@@ -43,26 +40,21 @@ A SQL pipeline that joins all four sources at the user level and rolls them up b
 | LTV:CAC | 1.63x |
 | Months to pay back CAC | 8.8 |
 
-- **Two ad sets lose money.** Lookalike 3% Signups (0.63x) and Broad 25-54 (0.97x) took $57,444, about a third of all spend, and returned less than they cost.
-- **Retargeting pricing-page visitors returns 5x.** It wins customers for $94 each and pays back in 4 months.
-- **AI cost is about $6 per paying customer per month**, roughly a fifth of what they pay.
-- **Revenue passed ad spend in May** and was nearly double it by December.
+**Product analytics and billing agree buyer for buyer.** Once double-fired checkout events are removed (the [checkout tracking audit](../../python/checkout-tracking-audit) shows where they came from), checkouts match billing's 1,551 subscriptions exactly, and a check enforces it on every run.
+
+**AI cost is about $6 per paying customer per month**, roughly a fifth of what they pay. The cost to win a customer includes the AI cost of free users who never paid, because generating their trial videos is part of what it costs to win one.
 
 ![Unit economics table](images/02_unit_economics.png)
 
-![Monthly KPIs](images/04_monthly_kpis.png)
+## Checking the numbers
 
-Between 60% and 70% of each cohort is still paying six months after starting:
+![Data checks](images/06_data_checks.png)
 
-![Cohort retention](images/03_cohort_retention.png)
+The checks caught a real bug while I built this: AI cost rounded to the cent per user drifted by more than $1 across 14,824 users, and the tie-out check stopped the run until it was fixed.
 
-The same models run on both providers. Running all `wan-video` traffic on the cheaper one would have saved $1,837 this year:
+## The SQL
 
-![Provider comparison](images/05_provider_comparison.png)
-
-## How it works
-
-**Double-fired events.** The checkout event is tagged on both the browser and the server, so some purchases land twice a few seconds apart. `LAG()` finds repeats inside a 60-second window and keeps the first:
+**Double-fired events.** `LAG()` finds repeat checkout events from the same user inside a 60-second window and keeps the first. The [checkout tracking audit](../../python/checkout-tracking-audit) covers how they were found.
 
 ```sql
 WITH with_prev AS (
@@ -77,29 +69,24 @@ WHERE w.prev_ts IS NULL
    OR DATEDIFF(second, w.prev_ts, w.event_ts) > cfg.dedupe_seconds;
 ```
 
-![Dedupe example](images/07_dedupe_example.png)
-
-After that step, deduplicated checkouts match billing's subscription count exactly (1,551), and a check enforces it on every run.
-
 **Unit economics with subtotals.** `GROUPING SETS` produces one row per ad set and a subtotal per channel in a single pass:
 
 ```sql
 GROUP BY GROUPING SETS ((channel, campaign_name, adset_name), (channel))
 ```
 
-CAC includes the AI cost of free users who never paid, because generating their trial videos is part of what it costs to win a customer.
-
 **Cohort retention.** A cohort only counts toward month N once every member could have reached month N, so recent cohorts don't make the curve look worse than it is.
 
 Full logic: [`sql/02_marts/`](sql/02_marts/)
 
-## Data checks
+## Tools
 
-![Data checks](images/06_data_checks.png)
-
-The checks caught a real bug while I built this: AI cost rounded to the cent per user drifted by more than $1 across 14,824 users, and the tie-out check stopped the run until it was fixed.
-
-## SQL skills shown
+| | |
+|---|---|
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
+| **Data** | 1 year: 10,220 Meta Ads rows, 14,824 signups, 24,992 product events, 7,959 charges, 138,280 AI usage rows (synthetic) |
+| **Output** | 7 reporting tables, ready for Power BI |
+| **Runs in** | a few seconds, one command |
 
 - Multi-source joins at the user level, then roll-ups by ad set, month and cohort
 - Window functions: `LAG()` for event deduplication, `ROW_NUMBER()` to pick the cheapest provider per model
@@ -130,7 +117,7 @@ SELECT * FROM marts.unit_economics ORDER BY ltv_to_cac DESC;
 
 Run settings (reporting date, dedupe window, card fee) live in [`sql/00_config.sql`](sql/00_config.sql).
 
-## Project structure
+## Files
 
 ```
 data/                     Meta Ads, users, events, subscriptions, payments, AI usage (synthetic)
@@ -144,10 +131,12 @@ run_all.sql               runs everything in order
 images/                   results from a real run of this repo
 ```
 
-## Power BI
-
-Connect Power BI to SQL Server (`localhost,1433`, database `customer_acquisition_cost`) and import the `marts` tables. `fct_users` is the main fact table; slice it by channel, campaign, ad set, signup month and plan. `kpi_monthly` feeds the overview page and `unit_economics` the budget page.
-
 ## About the data
 
 This project rebuilds the acquisition and unit economics reporting I built for an AI video startup, which gave leadership one view of acquisition cost, conversion and AI cost per user. That data can't be shared, so this version runs on synthetic data with the same structure. Campaign names, users and amounts are invented. Provider prices are illustrative and are not quotes from WaveSpeed or fal.ai.
+
+## Same data in Power BI and Python
+
+The [customer acquisition cost dashboard](../../powerbi/customer-acquisition-cost) is built on CSV exports of these tables and matches the unit economics to the cent. The [checkout tracking audit](../../python/checkout-tracking-audit) uses the same data in Python to find why Ads Manager, product analytics and billing count sales differently.
+
+Connect Power BI to SQL Server (`localhost,1433`, database `customer_acquisition_cost`) and import the `marts` tables. `fct_users` is the main fact table; slice it by channel, campaign, ad set, signup month and plan. `kpi_monthly` feeds the overview page and `unit_economics` the budget page.

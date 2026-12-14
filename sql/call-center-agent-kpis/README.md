@@ -2,14 +2,9 @@
 
 Joins the dialer's call log, the phone system's login sessions, the CRM and QA reviews into one agent scorecard and a cold call pipeline, from dial to pickup, conversation, interest, meeting and won deal. It measures what each agent's calls are worth, alongside how many calls they make, and where each agent's pipeline leaks.
 
-![Dials vs revenue per agent](images/01_dials_vs_revenue.png)
+Based on the agent KPI reporting I built and used to manage outbound lead qualification teams of 20+ agents, rebuilt here on synthetic data.
 
-| | |
-|---|---|
-| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
-| **Data** | One quarter: 113,711 dialer rows, 2,770 login sessions, 33,308 CRM leads with 4,490 booked meetings, 965 QA reviews, 22 agents (synthetic) |
-| **Output** | Call-level fact table with pipeline stages, a meetings table, daily and weekly agent KPIs, a quarter scorecard, agent and lead pipelines, 3 lead funnel tables, ready for Power BI |
-| **Runs in** | under a minute, one command |
+![Dials vs revenue per agent](images/01_dials_vs_revenue.png)
 
 ## The problem
 
@@ -22,7 +17,7 @@ An outbound team cold calls web form leads, referrals and purchased lists, quali
 
 A report built from the dialer alone counts dials and qualified leads. On that report, an agent who dials fast or marks weak leads as qualified looks like a top performer, and nobody sees what the client did with those leads. It also can't show where the pipeline leaks: whether people hang up, say no once they're talking, or agree to a meeting and never show up.
 
-## What I built
+## The pipeline
 
 A SQL pipeline that cleans the four exports and joins them at the call, day, week and quarter level.
 
@@ -31,7 +26,9 @@ A SQL pipeline that cleans the four exports and joins them at the call, day, wee
 3. **Score.** Dials per hour, contact rate, talk time, occupancy, qualification rate, the client's reject and close rate on each agent's leads, closed revenue per logged-in hour and QA score. Agents far from the floor median get a coaching flag. The pipeline scores each step as a share of the one before it (pickup, conversation, open, meeting set, showed up, won) and names the step where an agent falls furthest below the floor.
 4. **Check.** Fifteen data checks, including two that prove the dialer and the CRM agree on every qualified lead in both directions, and one that proves every pipeline stage sits inside the one before it. A failed blocking check stops the run, and checked tables move into the `marts` schema Power BI reads in one transaction.
 
-## What it found
+## Findings
+
+The [cold call pipeline dashboard](../../powerbi/call-center-agent-kpis) follows leads from dial to won deal and shows which agent is weak at which step. The findings here come from the agent scorecard, which ranks agents on closed revenue per logged-in hour, and from the dialing patterns behind it.
 
 | | Floor, Q3 |
 |---|---:|
@@ -49,18 +46,6 @@ A SQL pipeline that cleans the four exports and joins them at the call, day, wee
 - **The floor dials most when contact is lowest.** 8:00 gets the most dials (17,935); 16:00 has the best contact rate (26%, against 19% at 11:00 and 12:00).
 - **A new hire's 4-week qualification rate went from 3.4% to 9.5%** over the first eight weeks, still about half the floor median.
 
-**The pipeline, dial to won deal:**
-
-- **Of 33,306 leads dialed, 1,249 (3.8%) became a won deal.** 74% picked up, 55% had a real conversation, 20% were open to a callback or meeting, 13% booked a meeting and 11% held it.
-- **The biggest loss on the floor is between conversation and interest.** Of 18,405 leads who talked with an agent past the first minute, 6,823 (37%) were open to going further. Every other calling step keeps two thirds or more; the 35% from held meeting to won deal is up to the client's sales team.
-- **Kevin Walsh's pickups rarely become conversations.** 48% of his pickups last past a minute, against 76% for the floor. That fits his 72 seconds of talk per contact, and he books 1.7 meetings per 100 dials (floor 4.0).
-- **Tyler Grant books the most meetings, and they fall apart afterwards.** He sets 7.8 meetings per 100 dials, first on the floor, but 35% of his meetings are no-shows (floor 20%) and 11% of the ones held end in a won deal (floor 38%).
-- **Purchased lists are the weakest source at every step.** 55% of list leads pick up, against 85% of web form leads, and 1.4% end in a won deal, against 5.1% of web form leads and 6.2% of referrals.
-
-![Lead pipeline](images/09_lead_pipeline.png)
-
-![Agent pipeline](images/10_agent_pipeline.png)
-
 ![Agent scorecard](images/02_agent_scorecard.png)
 
 ![Contact by attempt](images/03_contact_by_attempt.png)
@@ -69,7 +54,13 @@ A SQL pipeline that cleans the four exports and joins them at the call, day, wee
 
 ![Contact heatmap](images/05_contact_heatmap.png)
 
-## How it works
+## Checking the numbers
+
+![Data checks](images/08_data_checks.png)
+
+The two `warn` rows are real findings from the data: 4 calls were placed just after the agent's session ended, and 29 sessions had no logout and were capped at shift end. Both are reported on every run without blocking it.
+
+## The SQL
 
 **Cleaning the dialer export.** Every file lands as text. Staging types it, maps labels through a reference table and quarantines rows that can't be trusted:
 
@@ -139,13 +130,14 @@ WHEN r.dials_per_hour > f.med_dph * cfg.flag_ratio
 
 Full logic: [`sql/02_marts/`](sql/02_marts/)
 
-## Data checks
+## Tools
 
-![Data checks](images/08_data_checks.png)
-
-The two `warn` rows are real findings from the data: 4 calls were placed just after the agent's session ended, and 29 sessions had no logout and were capped at shift end. Both are reported on every run without blocking it.
-
-## SQL skills shown
+| | |
+|---|---|
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
+| **Data** | One quarter: 113,711 dialer rows, 2,770 login sessions, 33,308 CRM leads with 4,490 booked meetings, 965 QA reviews, 22 agents (synthetic) |
+| **Output** | Call-level fact table with pipeline stages, a meetings table, daily and weekly agent KPIs, a quarter scorecard, agent and lead pipelines, 3 lead funnel tables, ready for Power BI |
+| **Runs in** | under a minute, one command |
 
 - Joining four systems at the call level, then rolling up by day, week and quarter
 - Window functions: `ROW_NUMBER()`, `LAG()`, `RANK()`, `NTILE()`, rolling frames with `ROWS BETWEEN`, running totals, `MIN() OVER` for per-lead values, `PERCENTILE_CONT` for medians
@@ -176,7 +168,7 @@ SELECT * FROM marts.agent_scorecard ORDER BY team, row_type, revenue_per_hour DE
 
 Run settings (shift end, reject limit, new-hire window, flag threshold, seconds before a pickup counts as a conversation) live in [`sql/00_config.sql`](sql/00_config.sql).
 
-## Project structure
+## Files
 
 ```
 data/                     dialer calls, sessions, agents, CRM leads, QA scores, disposition map (synthetic)
@@ -190,12 +182,12 @@ run_all.sql               runs everything in order
 images/                   results from a real run of this repo
 ```
 
-## Power BI
-
-Connect Power BI to SQL Server (`localhost,1433`, database `call_center_agent_kpis`) and import the `marts` tables. `fct_calls` is the main fact table, joined to `dim_agents`. `agent_weekly` feeds the coaching page, `agent_scorecard` the manager page, and the three funnel tables the dialing strategy page. `fct_meetings` (one row per booked meeting), `agent_pipeline` and `lead_pipeline` feed a pipeline page from dial to won deal.
-
-The [cold call pipeline dashboard](../../powerbi/call-center-agent-kpis) is that report, built on CSV exports of these tables and checked against them.
-
 ## About the data
 
 This project rebuilds the agent KPI reporting I built and used to manage outbound lead qualification teams of 20+ agents. That data can't be shared, so this version runs on synthetic data with the same structure and the same problems. Agent names, leads and amounts are invented.
+
+## Same data in Power BI
+
+The [cold call pipeline dashboard](../../powerbi/call-center-agent-kpis) is that report, built on CSV exports of these tables and checked against them.
+
+Connect Power BI to SQL Server (`localhost,1433`, database `call_center_agent_kpis`) and import the `marts` tables. `fct_calls` is the main fact table, joined to `dim_agents`. `agent_weekly` feeds the coaching page, `agent_scorecard` the manager page, and the three funnel tables the dialing strategy page. `fct_meetings` (one row per booked meeting), `agent_pipeline` and `lead_pipeline` feed a pipeline page from dial to won deal.

@@ -2,14 +2,9 @@
 
 A pandas pipeline that reconciles three systems that count sales differently (Meta Ads Manager, product analytics and billing), finds why each one is off, and publishes tables a dashboard can trust.
 
-![Three counts](images/01_three_counts.png)
+Based on a tracking audit I did at an AI video startup, where Meta Ads and product analytics reported very different checkout counts, rebuilt here on synthetic data.
 
-| | |
-|---|---|
-| **Built with** | Python, pandas, matplotlib, pytest |
-| **Data** | 10,220 ad rows, 14,824 users, 24,992 events, 1,551 subscriptions, synthetic |
-| **Output** | 4 reconciliation tables (Parquet and CSV), a duplicate-event file, a run report |
-| **Tests** | 8, including end-to-end runs against a planted answer key |
+![Three counts](images/01_three_counts.png)
 
 ## The problem
 
@@ -21,7 +16,7 @@ Three things were going on:
 - The app's success page sometimes fired `checkout_completed` twice.
 - Ad URLs were tagged by hand: Meta traffic arrived with seven different `utm_source` spellings, and some campaigns in upper case.
 
-## What I built
+## The pipeline
 
 **An audit pipeline** (`src/checkout_audit/`), run with one command:
 
@@ -34,7 +29,7 @@ Three things were going on:
 
 **An analysis notebook** ([`notebooks/analysis.ipynb`](notebooks/analysis.ipynb)) that answers six questions about where the counts split.
 
-## What the analysis found
+## Findings
 
 - **Ads Manager reported 2,465 purchases. Billing confirms 910 sales from Meta ads: 2.7x fewer.** Its purchase value ($71,645) is 2.8x the first-month revenue billing recorded from those buyers ($25,810).
 - **Product analytics logged 1,621 checkouts against 1,551 subscriptions.** All 70 extra events are a second `checkout_completed` from the same user 1 to 4 seconds after the first. Once removed, analytics and billing match buyer for buyer.
@@ -51,7 +46,15 @@ Three things were going on:
 
 ![Monthly counts](images/05_monthly_counts.png)
 
-## How the audit works
+## Checking the numbers
+
+![Validation checks](images/08_validation_checks.png)
+
+The 8 `error` checks guard the data: every deduped checkout has a subscription and every subscription has a checkout, every signup from an ad maps to an ad set, and the totals tie out. The `warn` check is the finding itself: it flags any ad set where Ads Manager reports more than 2x what billing confirms, so the over-reporting shows up in every scheduled run's log.
+
+One test deletes a single subscription from the billing export and checks that the run fails on `no_analytics_orphans` and publishes nothing.
+
+## The Python
 
 The double fires are easy to see once events are sorted by user and time:
 
@@ -82,15 +85,14 @@ The main output, one row per ad set, ready for Power BI:
 
 ![Ad set reconciliation](images/09_adset_reconciliation.png)
 
-## Validation
+## Tools
 
-![Validation checks](images/08_validation_checks.png)
-
-The 8 `error` checks guard the data: every deduped checkout has a subscription and every subscription has a checkout, every signup from an ad maps to an ad set, and the totals tie out. The `warn` check is the finding itself: it flags any ad set where Ads Manager reports more than 2x what billing confirms, so the over-reporting shows up in every scheduled run's log.
-
-One test deletes a single subscription from the billing export and checks that the run fails on `no_analytics_orphans` and publishes nothing.
-
-## Python skills shown
+| | |
+|---|---|
+| **Built with** | Python, pandas, matplotlib, pytest |
+| **Data** | 10,220 ad rows, 14,824 users, 24,992 events, 1,551 subscriptions, synthetic |
+| **Output** | 4 reconciliation tables (Parquet and CSV), a duplicate-event file, a run report |
+| **Tests** | 8, including end-to-end runs against a planted answer key |
 
 - pandas: typed parsing, outer joins with indicators, grouped time differences, groupby aggregation, monthly periods
 - Reconciling three sources into one ledger, with every removed or unmatched row kept for audit
@@ -116,7 +118,7 @@ Open `notebooks/analysis.ipynb` to rerun the analysis. To make a fresh synthetic
 
 To run on real exports, copy `config/settings.yaml` to `config/settings.prod.yaml`, point the paths at the real files and run with `PIPELINE_CONFIG=config/settings.prod.yaml uv run checkout-audit`.
 
-## Project structure
+## Files
 
 ```
 data/raw/                   Ads Manager, analytics and billing exports (synthetic, committed)
@@ -137,4 +139,6 @@ images/                     charts and tables from a real run
 
 This project rebuilds an audit I did at an AI video startup, where Meta Ads and product analytics reported very different checkout counts. I traced the mismatch and worked with engineering to fix the tracking. That data can't be shared, so this version runs on synthetic data with the same structure and the same problems. Campaign and ad set names are made up.
 
-A companion project uses the same dataset in SQL to calculate acquisition cost, payback and LTV: [customer-acquisition-cost](../../sql/customer-acquisition-cost).
+## Same data in SQL and Power BI
+
+The [customer acquisition cost SQL project](../../sql/customer-acquisition-cost) uses the same dataset to calculate acquisition cost, payback and lifetime value, and the [customer acquisition cost dashboard](../../powerbi/customer-acquisition-cost) shows it in Power BI.

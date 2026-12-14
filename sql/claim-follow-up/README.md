@@ -2,17 +2,9 @@
 
 Turns a billing team's work-queue and activity exports into one model that shows what is stuck in the queue, which billers and collectors work it, and which of that work turns into cash. The old dashboards counted notes per person. This one ties each rebill, appeal and call to the payment that followed.
 
+Based on the claim control, biller productivity and patient collections dashboards I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data with the same export fields.
+
 ![Claim follow-up scorecard](images/01_follow_up_scorecard.png)
-
-| | |
-|---|---|
-| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
-| **Data** | 5,845 queued claims, 14,719 biller actions, 5,271 claim payments, 2,377 patient accounts and 10,562 collector activities, synthetic, May to December 2025 |
-| **Output** | 13 tables for Power BI: 4 facts, 5 dimensions, 4 summaries and scorecards |
-| **Runs in** | under 10 seconds, one command |
-| **Based on** | the claim control, biller productivity and patient collections dashboards I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data with the same export fields |
-
-**Terms used here.** *Claim Control*: the follow-up work queue. A claim lands in it when a payer hasn't paid, has denied it, or the clearinghouse rejected it. *FURC*: the follow-up reason code on each queued claim, such as no record of claim or denied for authorization. *Rebill*: correcting and resending a claim. *Appeal*: asking the payer to reverse a denial or an underpayment. *Note*: a logged status check; it records work but changes nothing at the payer. *Snooze date*: the day a claim should come back onto a biller's list. *Guarantor*: the person responsible for a patient's balance. *Filing limit*: the days a payer accepts a claim; after it, the money is lost.
 
 ## The problem
 
@@ -27,7 +19,9 @@ The team was ranked by activity counts: notes per biller, calls per collector. A
 
 The exports also had the usual mess: rows exported twice, the same biller under three spellings (`Brianna Holt`, `BRIANNA HOLT`, ` brianna holt `), two timestamp formats, `Denied?` written as Y, Yes or TRUE, reason codes in lowercase with stray spaces, and money as text like `$1,234.50`.
 
-## What I built
+**Terms used here.** *Claim Control*: the follow-up work queue. A claim lands in it when a payer hasn't paid, has denied it, or the clearinghouse rejected it. *FURC*: the follow-up reason code on each queued claim, such as no record of claim or denied for authorization. *Rebill*: correcting and resending a claim. *Appeal*: asking the payer to reverse a denial or an underpayment. *Note*: a logged status check; it records work but changes nothing at the payer. *Snooze date*: the day a claim should come back onto a biller's list. *Guarantor*: the person responsible for a patient's balance. *Filing limit*: the days a payer accepts a claim; after it, the money is lost.
+
+## The pipeline
 
 A SQL pipeline that loads the exports, cleans them, links work to cash and checks its own totals before publishing. I added one source the dashboards didn't use: the payments posted to each claim and each patient account, so work can be tied to what came in.
 
@@ -41,6 +35,37 @@ A SQL pipeline that loads the exports, cleans them, links work to cash and check
    - `fct_guarantor_accounts`, `fct_guarantor_activity` and `collector_scorecard`: how soon each guarantor was reached and what was collected.
    - Dimensions for staff, payer, follow-up reason, service center and date.
 5. **Check and publish.** Twelve data checks. If a blocking check fails, `THROW` stops the run and Power BI keeps reading the last good tables.
+
+## Findings
+
+The [collections dashboard](../../powerbi/claim-follow-up) ranks billers and collectors and lists the claims to work this week. Those rankings depend on what this pipeline adds: the exports log work and payments separately, and nothing in them says which work brought in the cash.
+
+**Linking work to cash reverses the leaderboard.** I added the payments posted to each claim and credited each insurance payment to the last rebill or appeal on that claim in the 60 days before it. From July to December that credits $740,707 of payments to specific fixes. Ranked by actions, Brianna Holt is the top biller with 4,492. Ranked by the cash after her fixes, she is last of six.
+
+**Most of the busiest biller's work could not change the outcome.** 97% of Brianna Holt's actions were status notes, and 62% were on claims already in process at the payer.
+
+**Notes hide claims from the team.** Each note pushed a claim's snooze date out a week, which keeps it off the shared follow-up list. That is how 186 open claims ($127,394) that need a rebill or appeal have only ever had notes. Another 68 claims ($47,778) are more than a week past their snooze date and on nobody's list.
+
+![Actions vs cash](images/02_actions_vs_cash.png)
+
+![Notes only](images/04_notes_only.png)
+
+## Checking the numbers
+
+![Data checks](images/07_data_checks.png)
+
+The control totals: every claim's exported balance must equal billed minus the payments and adjustments in the payments file, and every patient balance must equal the original balance minus patient payments. A second check proves no payment is credited twice. The three warnings are the team's review lists: snoozed claims nobody picked up, claims that only got notes, and claims never billed.
+
+## Limitations
+
+- Crediting the last rebill or appeal within 60 days is a rule, chosen to be simple and explainable. A payment can follow two people's work, and this gives it all to the last one.
+- Cash per working day favors billers assigned to high-dollar payers or services. A fair comparison would also split by queue assignment.
+- Status notes on claims pending at the payer are not wasted by definition; some payers need a call before they release a claim. The data here can't tell those calls apart from routine checks.
+- The collection rates compare accounts that entered the queue at least 92 days before the export, so recent accounts are left out.
+
+## The SQL
+
+### Crediting each payment to one fix
 
 The credit rule, from [`sql/02_marts/02_fct_claim_activity.sql`](sql/02_marts/02_fct_claim_activity.sql):
 
@@ -56,33 +81,7 @@ OUTER APPLY (
 ) AS fix
 ```
 
-## What the analysis found
-
-Open queue at 31 December 2025, and the team's work from July to December:
-
-- **$662,105 sits in the queue across 1,032 claims.** $222,281 of it (442 claims) was billed more than 60 days ago.
-- **The busiest biller brings in the least cash.** Brianna Holt logged 4,492 actions, 34 a working day against 12 to 16 for everyone else. 97% were status notes, and 62% of her actions were on claims already in process at the payer. Cash after her rebills and appeals was $198 a working day, last of six.
-- **Marcus Webb ranks third on volume and first on cash.** 72% of his actions are rebills or appeals, mostly on older and larger claims. Payments after his fixes came to $412,691, 56% of the team's $740,707.
-- **186 open claims ($127,394) need a rebill or appeal and have only ever had notes.** Brianna Holt touched 67 of them last ($51,031). Each note pushed the claim's snooze date out a week, which keeps it off the shared list.
-- **68 open claims ($47,778) have a snooze date more than a week in the past.** They are on nobody's list.
-- **Denials are the largest open group:** 368 claims, $300,715.
-
-![Actions vs cash](images/02_actions_vs_cash.png)
-
-![Open queue](images/03_open_queue.png)
-
-![Notes only](images/04_notes_only.png)
-
-Patient balances, for accounts in the collections queue at least 92 days:
-
-- **Speed of first contact decides most of the outcome.** Balances where a collector reached the guarantor within 14 days were 74% collected. After 60 days, 13%. The 138 accounts never reached collected nothing.
-- **Rosa Jimenez reaches guarantors in 12 days on average and collects 64% of what she is assigned.** Dev Patel logs twice as many activities per account (6.8 against 3.4), mostly statements, reaches guarantors after 76 days and collects 13.5%.
-
-![Patient contact speed](images/05_patient_contact_speed.png)
-
-![Collector scorecard](images/06_collector_scorecard.png)
-
-## How the cleaning works
+### Cleaning the exports
 
 ![What staging did](images/08_clean_stats.png)
 
@@ -91,20 +90,14 @@ Patient balances, for accounts in the collections queue at least 92 days:
 - 40 activity rows were held back: 22 with a timestamp that isn't a date (`13/45/2025`) and 18 logged against claim numbers that aren't in the queue.
 - 14 claims in the queue have no bill date. They are kept, aged as "Not billed" and listed in a warning, because a claim that was never billed can't be followed up with the payer.
 
-## Data checks
+## Tools
 
-![Data checks](images/07_data_checks.png)
-
-The control totals: every claim's exported balance must equal billed minus the payments and adjustments in the payments file, and every patient balance must equal the original balance minus patient payments. A second check proves no payment is credited twice. The three warnings are the team's review lists: snoozed claims nobody picked up, claims that only got notes, and claims never billed.
-
-## Limitations
-
-- Crediting the last rebill or appeal within 60 days is a rule, chosen to be simple and explainable. A payment can follow two people's work, and this gives it all to the last one.
-- Cash per working day favors billers assigned to high-dollar payers or services. A fair comparison would also split by queue assignment.
-- Status notes on claims pending at the payer are not wasted by definition; some payers need a call before they release a claim. The data here can't tell those calls apart from routine checks.
-- The collection rates compare accounts that entered the queue at least 92 days before the export, so recent accounts are left out.
-
-## SQL skills shown
+| | |
+|---|---|
+| **Built with** | SQL (T-SQL on Microsoft SQL Server 2022) |
+| **Data** | 5,845 queued claims, 14,719 biller actions, 5,271 claim payments, 2,377 patient accounts and 10,562 collector activities, synthetic, May to December 2025 |
+| **Output** | 13 tables for Power BI: 4 facts, 5 dimensions, 4 summaries and scorecards |
+| **Runs in** | under 10 seconds, one command |
 
 - Star schema design with facts at stated grains: claim, action, account, activity
 - `OUTER APPLY ... TOP (1)` to credit each payment to one action
@@ -135,7 +128,7 @@ SELECT * FROM marts.biller_scorecard ORDER BY collected_per_day DESC;
 
 Run settings (as-of date, scorecard period, credit window, snooze grace, tolerances) live in [`sql/00_config.sql`](sql/00_config.sql). To run on real exports, replace the files in `data/` with files that have the same columns.
 
-## Structure
+## Files
 
 ```
 claim-follow-up/
@@ -152,3 +145,7 @@ claim-follow-up/
 ## About the data
 
 The data is synthetic, generated to match the fields of the real exports: the Claim Control Worksheet, Claim User Productivity, Guarantor Collections and Guarantor Productivity column names, the aging buckets and the follow-up reason structure are the ones used in production. The payments files are my addition. Practices, payers, staff, guarantors and every amount are invented. The patterns in the findings were planted so the pipeline has something real to find.
+
+## Same data in Power BI
+
+The [collections dashboard](../../powerbi/claim-follow-up) is built on CSV exports of these tables, and every value in its two scorecards and six queue cards matches them.

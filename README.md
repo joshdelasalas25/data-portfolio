@@ -6,19 +6,19 @@ Eleven case studies that rebuild analytics work I did in production, on syntheti
 
 1. **[Revenue cycle reporting](sql/revenue-cycle)**
    - **Problem:** a medical billing export of 109,103 transactions had to become trusted reporting on charges, cash, A/R, denials and underpayments for three practices.
-   - **Found:** $2.76M of denials traced to their outcome, $737K still open. Net collection of 69% to 82% against a 95% target. One payer paid drug lines $62,031 below contract.
+   - **Found:** the A/R rebuilt from the ledger ties to the billing system within $1, after fixing a parser that had turned 304 voided charges into new charges. Two locations enter charges three times slower than the rest. One payer paid drug lines $62,031 below contract.
 
 2. **[Claim follow-up and collections](sql/claim-follow-up)**
    - **Problem:** billers and collectors were ranked on notes and calls, and nobody could see which work brought in cash or which claims sat untouched.
-   - **Found:** the biller with the most actions (34 a day, 97% status notes) ranks last on cash. $127,394 of open claims need a rebill or appeal and have only had notes. Patient balances reached within 14 days were 74% collected, against 13% after 60 days.
+   - **Found:** crediting each payment to the rebill or appeal behind it reverses the leaderboard: the biller with the most actions ranks last on cash. Each status note pushed a claim off the shared list for a week, which is how 186 claims ($127,394) that need a rebill or appeal have only ever had notes.
 
 3. **[Customer acquisition cost](sql/customer-acquisition-cost)**
    - **Problem:** ad spend, signups, billing and AI costs sat in four systems, so nobody could see what a customer cost to win or how long payback took.
-   - **Found:** $190 to win a customer, 8.8 months to pay it back. Two ad sets took a third of spend ($57,444) and returned less than they cost. Retargeting pricing-page visitors returned 5x.
+   - **Found:** $190 to win a customer, 8.8 months to pay it back. Once double-fired checkout events are removed, product analytics and billing agree buyer for buyer. AI cost is about $6 per paying customer a month, a fifth of what they pay.
 
 More SQL:
 
-- **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard and a cold call pipeline (dial, pickup, conversation, open, meeting, won) from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour, and the agent who books the most meetings sees 35% of them no-show.
+- **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard and a cold call pipeline (dial, pickup, conversation, open, meeting, won) from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour, and leads called within 5 minutes answer twice as often, yet only 4% of inbound leads got that call.
 
 ## Python (pandas, scikit-learn)
 

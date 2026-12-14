@@ -2,17 +2,9 @@
 
 A one-page Power BI report that tells the owners of three physician practices, in under a minute, whether billing is turning into cash, whether unpaid balances are getting older, and which practice needs attention first.
 
+Based on revenue cycle reporting I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data.
+
 ![Picking one practice, then another, in the practice filter](images/00_demo.gif)
-
-| | |
-|---|---|
-| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
-| **Data** | 109,103 ledger transactions, 31,588 charge lines, 2,866 denials and 13 month-end A/R snapshots for three practices, January 2024 to December 2025, synthetic |
-| **Model** | Star schema: 5 fact tables, 7 dimensions, 49 measures |
-| **Audience** | Practice owners and the billing manager, once a month |
-| **Based on** | revenue cycle reporting I built for an insurance billing company that serves healthcare providers, rebuilt here on synthetic data |
-
-**Terms used here.** *Charge*: a billed service at the practice's list price. *A/R* (accounts receivable): money billed and not yet collected. *Days in A/R*: open A/R divided by average daily charges over the last three months; lower means cash arrives sooner. *Net collection rate*: cash collected divided by what was collectible (charges minus the discounts payer contracts require). *Denial rate*: share of claim lines the payer decided on that it refused. *Aging bucket*: how long a balance has been open, counted from the date of service.
 
 ## The problem
 
@@ -24,9 +16,9 @@ A billing company runs the revenue cycle for three practices: an orthopedic grou
 
 The answers are spread across three billing system exports: the transaction ledger, the denial report and the month-end aging report. Read separately, they give every practice the same long report whether it is on track or not, and nobody can see at a glance where the problem is.
 
-## How I approached it
+**Terms used here.** *Charge*: a billed service at the practice's list price. *A/R* (accounts receivable): money billed and not yet collected. *Days in A/R*: open A/R divided by average daily charges over the last three months; lower means cash arrives sooner. *Net collection rate*: cash collected divided by what was collectible (charges minus the discounts payer contracts require). *Denial rate*: share of claim lines the payer decided on that it refused. *Aging bucket*: how long a balance has been open, counted from the date of service.
 
-I treated this as a decision problem first and a dashboard second.
+## The dashboard
 
 **Start from the decision.** The owners decide one thing each month: where the billing team spends its time next. So the page has to rank problems, and a KPI that doesn't change that decision doesn't belong on it.
 
@@ -36,9 +28,9 @@ I treated this as a decision problem first and a dashboard second.
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway for whatever month is selected, for example "3 of 3 practices miss at least one target in December 2025." Someone who reads only the titles still gets the story.
 
-**Check every number before trusting a chart.** The SQL pipeline that feeds this report computes the same KPIs per practice per month. I compared all 16 measures against it for every practice and month (72 combinations) and they match.
+## Findings
 
-## Problem 1: Is the cash keeping up with billing?
+### Is the cash keeping up with billing?
 
 ![Monthly charges and receipts](images/02_cash_trend.jpg)
 
@@ -48,7 +40,7 @@ I treated this as a decision problem first and a dashboard second.
 
 **Where the cash went.** The model behind the page shows $737K of denied charges still open, and $515K of that is already past the payer's filing limit. That points the fix at denial follow-up, which is the next page I would add.
 
-## Problem 2: Is the money we're owed getting older?
+### Is the money we're owed getting older?
 
 ![A/R by aging bucket, month by month](images/03_ar_aging.jpg)
 
@@ -58,7 +50,7 @@ I treated this as a decision problem first and a dashboard second.
 
 **What to do with it.** Use the payer filter to find which insurers hold the oldest balances, then put follow-up time there before those claims pass their filing limits.
 
-## Problem 3: Which practice needs help first?
+### Which practice needs help first?
 
 ![Practice scorecard for December 2025](images/04_practice_scorecard.jpg)
 
@@ -70,7 +62,26 @@ I treated this as a decision problem first and a dashboard second.
 
 **How I read it.** The scorecard separates two kinds of priority. Riverbend has the most broken process, with the most red cells and the highest denial rate. Cedar Valley has the most money at stake, so a few points of improvement there recover the most dollars. I'd send the denial team to Riverbend and the follow-up team to Cedar Valley's 61 to 90 day insurance claims before they age past 90.
 
-## Data model
+## Checking the numbers
+
+The SQL pipeline that feeds this report computes the same KPIs per practice per month. I compared all 16 measures against it for every practice and month (72 combinations) and they match.
+
+## Design choices
+
+- **One page, one month.** The cards and scorecard follow the month filter. The trend and aging charts always show every month, because their job is to show direction.
+- **Color has a meaning.** Teal is the default. Red text appears only on a missed target. Amber and red in the aging chart mark balances past 90 days.
+- **No scrolling.** Every visual fits its space at 1280 by 720, column headers are plain words, and the table has fixed column widths so nothing gets cut off.
+
+## Limitations
+
+- Net collection rate is cash collected in a month against that month's charges, so a single month swings with payment timing. Lakeside's December value of 138% reflects payments for earlier months' work. Read it with the trend chart, which uses the full period.
+- A/R is aged from the date of service, as the billing team reported it. Aging from the bill date would show younger balances.
+- 2024 starts with no prior A/R, so early 2024 receipts are low while the first claims get paid. Year-over-year comparisons use year-end snapshots for that reason.
+- Targets are fixed in the model. A real deployment would keep them in a table the billing manager can edit.
+
+## The DAX and data model
+
+### Data model
 
 The report reads the tables the [SQL project](../../sql/revenue-cycle) publishes, exported to CSV so the report opens and refreshes without a database.
 
@@ -110,7 +121,7 @@ RETURN DIVIDE ( [Ending A/R], DIVIDE ( Charges3m, DaysInWindow ) )
 Net Collection Rate = DIVIDE ( [Receipts], [Charges] - [Contractual Adj] )
 ```
 
-## Technique: time intelligence on one date table
+### Time intelligence on one date table
 
 Each report in this portfolio shows one technique in depth. This one shows time intelligence: making every measure read the right date.
 
@@ -139,20 +150,14 @@ RETURN CALCULATE ( SUM ( 'AR Snapshot'[total_balance] ), REMOVEFILTERS ( 'Date' 
 VAR YearAgo = CALCULATE ( [% A/R Over 90], DATEADD ( 'Date'[Date], -12, MONTH ) )
 ```
 
-## Design choices
+## Tools
 
-- **One page, one month.** The cards and scorecard follow the month filter. The trend and aging charts always show every month, because their job is to show direction.
-- **Color has a meaning.** Teal is the default. Red text appears only on a missed target. Amber and red in the aging chart mark balances past 90 days.
-- **No scrolling.** Every visual fits its space at 1280 by 720, column headers are plain words, and the table has fixed column widths so nothing gets cut off.
-
-## Limitations
-
-- Net collection rate is cash collected in a month against that month's charges, so a single month swings with payment timing. Lakeside's December value of 138% reflects payments for earlier months' work. Read it with the trend chart, which uses the full period.
-- A/R is aged from the date of service, as the billing team reported it. Aging from the bill date would show younger balances.
-- 2024 starts with no prior A/R, so early 2024 receipts are low while the first claims get paid. Year-over-year comparisons use year-end snapshots for that reason.
-- Targets are fixed in the model. A real deployment would keep them in a table the billing manager can edit.
-
-## Skills shown
+| | |
+|---|---|
+| **Built with** | Power BI Desktop (PBIP project: TMDL semantic model, PBIR report), DAX, Power Query |
+| **Data** | 109,103 ledger transactions, 31,588 charge lines, 2,866 denials and 13 month-end A/R snapshots for three practices, January 2024 to December 2025, synthetic |
+| **Model** | Star schema: 5 fact tables, 7 dimensions, 49 measures |
+| **Audience** | Practice owners and the billing manager, once a month |
 
 - Translating stakeholder questions into KPIs with definitions and targets
 - Star schema modeling: one date dimension serving service, posting, decision and month-end dates, with one active relationship per fact table
@@ -174,7 +179,7 @@ Needs [Power BI Desktop](https://www.microsoft.com/power-platform/products/power
 2. Go to **Transform data → Edit parameters** and set `DataFolder` to the full path of `powerbi/revenue-cycle/data` on your machine.
 3. Click **Refresh**.
 
-## Structure
+## Files
 
 ```
 revenue-cycle/
@@ -189,3 +194,7 @@ revenue-cycle/
 ## About the data
 
 The data is synthetic. It follows the layout of a real billing system export: the ledger grain, the month-end aging report and the denial reason codes match what production revenue cycle reporting uses. Practices, providers, payers, patients and every amount are invented, and the patterns described above were planted so the analysis has something real to find.
+
+## Same data in SQL and Python
+
+The report reads the tables published by the [revenue cycle SQL project](../../sql/revenue-cycle), which cleans the billing exports and ties A/R to the billing system's month-end report before publishing. The [cash forecast and denial risk project](../../python/revenue-cycle-forecast) loads the same ledger in Python to forecast cash and rank claims by denial risk.
