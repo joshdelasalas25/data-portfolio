@@ -34,7 +34,7 @@ The founders need answers to three questions each month:
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway for the current filters, for example "Two ad sets took $57K (34% of spend) and earn back less than they cost." Pick a campaign and the sentence is rewritten for it.
 
-**Check every number against SQL.** A DAX query over all eight segments returns the same spend, customers, cost to win, margin, cancel rate, lifetime value, value / cost and payback as `marts.unit_economics`, to the cent. The Meta Ads total row matches the SQL subtotal, and the page 2 cards match `kpi_monthly`.
+**Check every number against SQL.** A DAX query over all eight segments returns the same spend, customers, cost to win, margin, cancel rate, lifetime value, value / cost and payback as `marts.unit_economics`, to the cent. The Meta Ads total row matches the SQL subtotal, and the page 2 cards match the SQL `kpi_monthly` table.
 
 ## Problem 1: Which ad sets earn back more than they cost?
 
@@ -66,14 +66,16 @@ The founders need answers to three questions each month:
 
 ```mermaid
 erDiagram
-    dim_segment ||--o{ fct_users : "ad set or channel"
-    dim_segment ||--o{ adset_monthly : "ad set"
-    dim_month ||--o{ fct_users : "signup month"
-    dim_month ||--o{ adset_monthly : "spend month"
-    dim_month ||--o{ kpi_monthly : "month"
+    CampaignSegment["Campaign Segment"] ||--o{ Users : "ad set or channel"
+    CampaignSegment ||--o{ AdSetsByMonth["Ad Sets by Month"] : "ad set"
+    Month ||--o{ Users : "signup month"
+    Month ||--o{ AdSetsByMonth : "spend month"
+    Month ||--o{ MonthlyKPIs["Monthly KPIs"] : "month"
 ```
 
-`fct_users` has one row per signup with source, revenue, AI cost and whether they paid. `adset_monthly` has one row per ad set and month with spend. Both dimensions are built in Power Query: `dim_segment` is the distinct ad sets from the user table, with organic signups as a segment of their own, and `dim_month` is the reporting months. `cohort_retention` and `provider_comparison` stand alone, because they describe subscriptions and AI usage, which no ad set or signup month filters.
+`Users` has one row per signup with source, revenue, AI cost and whether they paid. `Ad Sets by Month` has one row per ad set and month with spend. Both dimensions are built in Power Query: `Campaign Segment` is the distinct ad sets from the user table, with organic signups as a segment of their own, and `Month` is the reporting months. `Cohort Retention` and `AI Provider Costs` stand alone, because they describe subscriptions and AI usage, which no ad set or signup month filters.
+
+Tables and columns carry the names a report user would say, such as `Users` and `Campaign Name`. The CSV exports keep their warehouse names, and the model maps each column to its source. Keys and raw amounts that have a measure are hidden, so the field list offers the measure.
 
 The cost to win a customer counts free users' AI cost along with ad spend:
 
@@ -89,19 +91,44 @@ The spend chart's title finds every ad set below 1x in the current filters and s
 
 ```dax
 Title Losing Spend =
-VAR Sets = ADDCOLUMNS ( VALUES ( dim_segment[segment] ), "@r", [LTV to CAC], "@s", [Ad Spend] )
+VAR Sets = ADDCOLUMNS ( VALUES ( 'Campaign Segment'[Segment] ), "@r", [LTV to CAC], "@s", [Ad Spend] )
 VAR Losers = FILTER ( Sets, NOT ISBLANK ( [@r] ) && [@r] < 1 )
 VAR N = COUNTROWS ( Losers )
 VAR Lost = SUMX ( Losers, [@s] )
 VAR Who = SWITCH ( N, 1, "One ad set", 2, "Two ad sets", 3, "Three ad sets", N & " ad sets" )
 RETURN IF ( N = 0, "Every ad set earns back more than it costs",
     Who & " took $" & FORMAT ( Lost / 1000, "#,0" ) & "K (" & FORMAT ( DIVIDE ( Lost, [Ad Spend] ), "0%" )
-    & " of spend) and earn back less than they cost" )
+    & " of spend) and " & IF ( N = 1, "earns back less than it costs", "earn back less than they cost" ) )
 ```
+
+## Technique: unit economics, on dimensions built in Power Query
+
+Each report in this portfolio shows one technique in depth. This one shows unit economics in DAX, on a model whose shared dimensions are built in Power Query.
+
+**A chain of small measures.** Cost to win a customer, margin a month, cancel rate, lifetime value and payback each get their own measure, and each one builds on the ones before it:
+
+```dax
+Monthly Churn = DIVIDE ( [Cancellations], [Paid Months] )
+
+LTV to CAC = DIVIDE ( [LTV], [CAC] )
+
+Payback Months = DIVIDE ( [CAC], [Margin per Month] )
+```
+
+Every measure divides one sum by another. The total row and each campaign subtotal therefore recompute from the underlying rows for any filter, which is why the Meta Ads total matches the SQL subtotal to the cent. Each step can also be checked on its own when a number looks wrong.
+
+**Dimensions the source doesn't have.** Spend arrives per ad set and month, and signups arrive per user. Neither export includes a list of ad sets or months to join them. Power Query builds both from the facts. `Campaign Segment` reads the user export, gives signups with no ad set their channel as a segment (so organic signups count as their own group), and keeps the distinct rows:
+
+```powerquery
+Add_segment = Table.AddColumn(Data, "segment", each if [adset_name] = null then [channel] else [adset_name], type text),
+Result = Table.Distinct(Table.SelectColumns(Add_segment, {"channel", "campaign_name", "segment"}))
+```
+
+The spend table computes the same `segment` key, so both fact tables join to one dimension, and one campaign slicer filters spend and signups together.
 
 ## Design choices
 
-- **A palette marketers already know.** The report is styled after Meta Ads Manager: Meta blue for the main series, cool greys, white cards on a light grey canvas and a white header bar. It carries no Meta logo or branding.
+- **A palette marketers already know.** The report is styled after Meta Ads Manager: Meta blue for the main series, cool greys, a blue header band that holds the page buttons and the headline numbers on white cards, and white chart panels on a light grey canvas. It carries no Meta logo or branding.
 - **Written for the person reading it.** Labels use plain words ("cost to win a customer", "months to pay back") with the standard terms defined above, and each title leads with the number that matters.
 - **Color has a meaning.** Blue is the default. Red marks an ad set that earns back less than it costs, on the spend chart and in the table. In the table, a green tag marks 3x or better, a red tag marks below 1x, and red text marks payback longer than a year. The retention grid darkens as more of a cohort is still paying.
 - **The decision page is filtered to Meta Ads.** Organic signups cost almost nothing to win, so their 149x return would flatten every chart. With a page filter, the table total is exactly the "All Meta Ads" figure finance reports.

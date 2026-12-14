@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_user"
+                      "Entity": "Staff"
                     }
                   },
-                  "Property": "user_name"
+                  "Property": "Name"
                 }
               },
-              "queryRef": "dim_user.user_name",
-              "nativeQueryRef": "user_name",
+              "queryRef": "Staff.Name",
+              "nativeQueryRef": "Name",
               "displayName": "Biller"
             },
             {
@@ -165,7 +165,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C5CDD8'"
+                      "Value": "'#1E5A5E'"
                     }
                   }
                 }
@@ -176,7 +176,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -187,7 +187,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -210,7 +210,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -239,7 +239,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -250,7 +250,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -261,7 +261,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -272,7 +272,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -288,16 +288,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Note Share",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fontColor": {
               "solid": {
@@ -315,19 +305,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Note Share",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Note Share"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -345,19 +335,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Cash per Day",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Note Share"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -375,19 +365,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Cash per Day",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Cash per Day"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -405,6 +395,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Cash per Day"
           }
         }
       ],
@@ -437,7 +437,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7ED'"
+                      "Value": "'#164A50'"
                     }
                   }
                 }
@@ -448,7 +448,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#123E44'"
                     }
                   }
                 }
@@ -472,7 +472,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -511,7 +511,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C97A8'"
+                      "Value": "'#2DD4BF'"
                     }
                   }
                 }
@@ -522,7 +522,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -540,9 +540,6 @@
       ],
       "columnFormatting": [
         {
-          "selector": {
-            "metadata": "dim_user.user_name"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -572,62 +569,97 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Staff.Name"
           }
         },
         {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#1E5A5E'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#1E5A5E'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#0B2E34'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "_Measures.Actions per Day"
-          },
+          }
+        },
+        {
           "properties": {
-            "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "negativeColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#E4E8EE'"
-                      }
-                    }
-                  }
-                }
-              },
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#E4E8EE'"
-                      }
-                    }
-                  }
-                }
-              },
-              "axisColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#FFFFFF'"
-                      }
-                    }
-                  }
-                }
-              }
-            },
             "styleHeader": {
               "expr": {
                 "Literal": {
@@ -656,12 +688,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Note Share"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -691,60 +723,22 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Share on Claims Over 60"
-          },
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Cash After Fixes"
-          },
           "properties": {
             "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#1E6F6A'"
+                      }
+                    }
                   }
                 }
               },
@@ -753,18 +747,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#D3E2F8'"
-                      }
-                    }
-                  }
-                }
-              },
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#D3E2F8'"
+                        "Value": "'#1E6F6A'"
                       }
                     }
                   }
@@ -775,9 +758,23 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#FFFFFF'"
+                        "Value": "'#0B2E34'"
                       }
                     }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
                   }
                 }
               }
@@ -810,47 +807,47 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Cash After Fixes"
           }
         },
         {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "_Measures.Cash per Day"
-          },
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Share of Team Cash"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -880,6 +877,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Share of Team Cash"
           }
         }
       ],
@@ -895,7 +895,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_user.user_name"
+            "metadata": "Staff.Name"
           }
         },
         {
@@ -1040,7 +1040,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "accent",
   "position": {
-    "x": 20,
-    "y": 18,
+    "x": 22,
+    "y": 20,
     "z": 20,
     "height": 28,
     "width": 5,
@@ -37,7 +37,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9A93E'"
+                      "Value": "'#E3B341'"
                     }
                   }
                 }

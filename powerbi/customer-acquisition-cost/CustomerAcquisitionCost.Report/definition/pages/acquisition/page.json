@@ -12,10 +12,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_segment"
+                "Entity": "Campaign Segment"
               }
             },
-            "Property": "channel"
+            "Property": "Channel"
           }
         },
         "name": "meta_ads_only",
@@ -33,7 +33,7 @@
                             "Source": "f"
                           }
                         },
-                        "Property": "channel"
+                        "Property": "Channel"
                       }
                     }
                   ],
@@ -53,7 +53,7 @@
           "From": [
             {
               "Name": "f",
-              "Entity": "dim_segment",
+              "Entity": "Campaign Segment",
               "Type": 0
             }
           ],

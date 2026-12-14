@@ -3,3 +3,4 @@ expression DataFolder = "\\Mac\Home\data-portfolio\powerbi\call-center-agent-kpi
 	lineageTag: 9df972f6-c2bf-d776-fd63-e048f682a75a
 
 	annotation PBI_ResultType = Text
+

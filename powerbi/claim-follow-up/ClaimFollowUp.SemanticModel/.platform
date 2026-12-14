@@ -1,11 +1,11 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ClaimFollowUp"
+  },
   "config": {
     "version": "2.0",
     "logicalId": "4cd78820-60c5-3920-9fcc-7347f7bd933e"
-  },
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
-  "metadata": {
-    "displayName": "ClaimFollowUp",
-    "type": "SemanticModel"
   }
 }

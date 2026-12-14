@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "header",
   "position": {
-    "x": 0,
-    "y": 0,
-    "z": 0,
-    "width": 1280,
+    "x": 24,
+    "y": 26,
+    "z": 3001,
+    "width": 168,
     "height": 64,
     "tabOrder": 1
   },
@@ -20,9 +20,9 @@
                 "textRuns": [
                   {
                     "textStyle": {
-                      "color": "#FFFFFF",
+                      "color": "#0B4F5C",
                       "fontWeight": "bold",
-                      "fontSize": "20pt"
+                      "fontSize": "16pt"
                     },
                     "value": "Revenue Cycle Performance"
                   }
@@ -58,7 +58,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -84,7 +84,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "0D"
                 }
               }
             },
@@ -105,7 +105,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "0D"
                 }
               }
             }

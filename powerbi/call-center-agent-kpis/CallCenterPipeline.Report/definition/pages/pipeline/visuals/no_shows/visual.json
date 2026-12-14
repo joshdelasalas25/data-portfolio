@@ -13,6 +13,25 @@
     "visualType": "lineClusteredColumnComboChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Week"
+                }
+              },
+              "queryRef": "Date.Week",
+              "nativeQueryRef": "Week",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -29,24 +48,6 @@
               "queryRef": "_Measures.Meetings Due",
               "nativeQueryRef": "Meetings Due",
               "displayName": "Meetings that came due"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "week_label"
-                }
-              },
-              "queryRef": "dim_date.week_label",
-              "nativeQueryRef": "week_label"
             }
           ]
         },
@@ -77,10 +78,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_date"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "week_label"
+                "Property": "Week"
               }
             },
             "direction": "Ascending"
@@ -98,7 +99,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -129,7 +130,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1C2A45'"
+                      "Value": "'#222226'"
                     }
                   }
                 }
@@ -140,7 +141,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -210,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -282,27 +283,24 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "metadata": "_Measures.Meetings Due"
-          },
           "properties": {
             "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9A93E'"
+                      "Value": "'#E3B341'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Meetings Due"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.No Show Rate"
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -315,6 +313,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.No Show Rate"
           }
         }
       ]
@@ -375,7 +376,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

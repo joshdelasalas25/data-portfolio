@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_campaign",
   "position": {
-    "x": 1130,
-    "y": 4,
-    "z": 40,
-    "height": 56,
-    "width": 140,
+    "x": 1036,
+    "y": 10,
+    "z": 320,
+    "height": 60,
+    "width": 214,
     "tabOrder": 40
   },
   "visual": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_segment"
+                      "Entity": "Campaign Segment"
                     }
                   },
-                  "Property": "campaign_name"
+                  "Property": "Campaign Name"
                 }
               },
-              "queryRef": "dim_segment.campaign_name",
-              "nativeQueryRef": "campaign_name"
+              "queryRef": "Campaign Segment.Campaign Name",
+              "nativeQueryRef": "Campaign Name",
+              "active": true
             }
           ]
         }
@@ -75,16 +76,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#65676B'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             },
@@ -113,16 +107,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F0F2F5'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },

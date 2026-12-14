@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_claims"
+                      "Entity": "Claims"
                     }
                   },
-                  "Property": "bill_age_bucket"
+                  "Property": "Days Since Bill Bucket"
                 }
               },
-              "queryRef": "fct_claims.bill_age_bucket",
-              "nativeQueryRef": "bill_age_bucket"
+              "queryRef": "Claims.Days Since Bill Bucket",
+              "nativeQueryRef": "Days Since Bill Bucket",
+              "active": true
             }
           ]
         },
@@ -57,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fct_claims"
+                    "Entity": "Claims"
                   }
                 },
-                "Property": "bill_age_bucket"
+                "Property": "Days Since Bill Bucket"
               }
             },
             "direction": "Ascending"
@@ -78,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -109,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -161,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -206,15 +207,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -232,6 +224,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -292,7 +293,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }

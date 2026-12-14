@@ -1,0 +1,54 @@
+table Payer
+	lineageTag: 0d52e879-ee42-9674-5298-c618c021171a
+
+	column carrier_code
+		dataType: string
+		isHidden
+		lineageTag: 95f7c8a5-ff5c-b238-7a32-68d94c2ff479
+		summarizeBy: none
+		sourceColumn: carrier_code
+
+	column Payer
+		dataType: string
+		lineageTag: f4362efb-6c2c-f66a-18f7-5d706e6f90bf
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: a297055b-0c2c-ac7a-2c6e-b1a6c8763f53
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column Plan
+		dataType: string
+		lineageTag: 69bc285a-520f-fb94-b09c-bfe5bb8d856b
+		summarizeBy: none
+		sourceColumn: plan_name
+
+	column 'Financial Class'
+		dataType: string
+		lineageTag: c80bd53b-16e6-bd1f-1b8a-3e9b84131d2b
+		summarizeBy: none
+		sourceColumn: financial_class
+
+	column 'Timely Filing Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd864d9f-f9b2-f122-b9e9-a21ba288a7ab
+		summarizeBy: none
+		sourceColumn: timely_filing_days
+
+	partition Payer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_payer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"carrier_code", type text}, {"carrier_name", type text}, {"plan_code", type text}, {"plan_name", type text}, {"financial_class", type text}, {"timely_filing_days", Int64.Type}}, "en-US"),
+				    Result = Table.SelectColumns(Data, {"carrier_code", "carrier_name", "plan_code", "plan_name", "financial_class", "timely_filing_days"})
+				in
+				    Result
+

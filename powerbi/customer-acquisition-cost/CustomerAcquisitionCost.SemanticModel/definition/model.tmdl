@@ -6,17 +6,18 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolder","dim_month","dim_segment","fct_users","adset_monthly","kpi_monthly","cohort_retention","provider_comparison","_Measures"]
+annotation PBI_QueryOrder = ["DataFolder","Month","Campaign Segment","Users","Ad Sets by Month","Monthly KPIs","Cohort Retention","AI Provider Costs","_Measures"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table dim_month
-ref table dim_segment
-ref table fct_users
-ref table adset_monthly
-ref table kpi_monthly
-ref table cohort_retention
-ref table provider_comparison
+ref table Month
+ref table 'Campaign Segment'
+ref table Users
+ref table 'Ad Sets by Month'
+ref table 'Monthly KPIs'
+ref table 'Cohort Retention'
+ref table 'AI Provider Costs'
 ref table _Measures
+

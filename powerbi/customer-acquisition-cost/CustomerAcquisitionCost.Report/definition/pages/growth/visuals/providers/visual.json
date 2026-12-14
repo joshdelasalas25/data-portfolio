@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "provider_comparison"
+                      "Entity": "AI Provider Costs"
                     }
                   },
-                  "Property": "model"
+                  "Property": "AI Model"
                 }
               },
-              "queryRef": "provider_comparison.model",
-              "nativeQueryRef": "model",
+              "queryRef": "AI Provider Costs.AI Model",
+              "nativeQueryRef": "AI Model",
               "displayName": "Model"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "provider_comparison"
+                      "Entity": "AI Provider Costs"
                     }
                   },
-                  "Property": "provider"
+                  "Property": "Provider"
                 }
               },
-              "queryRef": "provider_comparison.provider",
-              "nativeQueryRef": "provider",
+              "queryRef": "AI Provider Costs.Provider",
+              "nativeQueryRef": "Provider",
               "displayName": "Provider"
             },
             {
@@ -100,10 +100,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "provider_comparison"
+                    "Entity": "AI Provider Costs"
                   }
                 },
-                "Property": "model"
+                "Property": "AI Model"
               }
             },
             "direction": "Ascending"
@@ -180,7 +180,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -390,9 +390,6 @@
       ],
       "columnFormatting": [
         {
-          "selector": {
-            "metadata": "provider_comparison.model"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -422,12 +419,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "AI Provider Costs.AI Model"
           }
         },
         {
-          "selector": {
-            "metadata": "provider_comparison.provider"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -457,12 +454,47 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "AI Provider Costs.Provider"
           }
         },
         {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "_Measures.Cost per Unit"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -492,64 +524,15 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Provider Cost"
-          },
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Savings If Moved"
-          },
           "properties": {
             "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "negativeColor": {
+              "positiveColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -560,7 +543,7 @@
                   }
                 }
               },
-              "positiveColor": {
+              "negativeColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -581,6 +564,20 @@
                     }
                   }
                 }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
               }
             },
             "styleHeader": {
@@ -611,6 +608,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Savings If Moved"
           }
         }
       ],
@@ -626,7 +626,7 @@
             }
           },
           "selector": {
-            "metadata": "provider_comparison.model"
+            "metadata": "AI Provider Costs.AI Model"
           }
         },
         {
@@ -640,7 +640,7 @@
             }
           },
           "selector": {
-            "metadata": "provider_comparison.provider"
+            "metadata": "AI Provider Costs.Provider"
           }
         },
         {

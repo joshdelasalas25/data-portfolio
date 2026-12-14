@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1516.6952201233005,
+            "y": 510.07345624700929
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "24255ccf-09e0-720f-a1c5-5bdb631680ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 970.14691249401869
+          },
+          "nodeIndex": "Claim Activity",
+          "nodeLineageTag": "70d5df6b-41ba-67cd-f98c-4fd1dfc39f37",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 995.71043861544422,
+            "y": 525.76343135607863
+          },
+          "nodeIndex": "Claims",
+          "nodeLineageTag": "0d4541c6-a5b5-183d-2fd0-42afdd620cbe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 415.91359909695086,
+            "y": 299.728038884247
+          },
+          "nodeIndex": "Collection Accounts",
+          "nodeLineageTag": "031b2ed6-8c75-f038-4484-914677c575b8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 533.05630027504594,
+            "y": -50
+          },
+          "nodeIndex": "Collection Activity",
+          "nodeLineageTag": "a2c2b2e1-2c37-c319-72ef-e1e15a452038",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 130.22684117338878,
+            "y": 261.69540172567622
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "c27c0da4-b571-eb3c-b65d-3f751c64103b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 526.50542656568018,
+            "y": 651.78119118430118
+          },
+          "nodeIndex": "Follow-up Reason",
+          "nodeLineageTag": "641f9134-368e-f744-bdc0-fb055beab10a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1066.2313118445754,
+            "y": 917.75501374986061
+          },
+          "nodeIndex": "Payer",
+          "nodeLineageTag": "0d52e879-ee42-9674-5298-c618c021171a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 780.54705301593162,
+            "y": 878.36997258898452
+          },
+          "nodeIndex": "Practice",
+          "nodeLineageTag": "70202ebd-0c92-ec61-affe-2512073f7b8f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1282.6952201233005,
+            "y": 321.75935649020596
+          },
+          "nodeIndex": "Service Center",
+          "nodeLineageTag": "52457f54-50b3-3d7c-8c16-86dbb2c937d9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 239.84175042211803,
+            "y": 741.04698162065665
+          },
+          "nodeIndex": "Staff",
+          "nodeLineageTag": "9215e508-0dbe-15e9-9b9b-7ed966a287ff",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

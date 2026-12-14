@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
   "name": "queue",
-  "displayName": "Claim follow-up",
+  "displayName": "Insurance",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -12,10 +12,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_date"
+                "Entity": "Date"
               }
             },
-            "Property": "date_key"
+            "Property": "Date"
           }
         },
         "name": "scorecard_period",
@@ -32,7 +32,7 @@
                           "Source": "d"
                         }
                       },
-                      "Property": "date_key"
+                      "Property": "Date"
                     }
                   },
                   "Right": {
@@ -48,7 +48,7 @@
           "From": [
             {
               "Name": "d",
-              "Entity": "dim_date",
+              "Entity": "Date",
               "Type": 0
             }
           ],

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "header",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 20,
+    "y": 12,
     "z": 10,
-    "height": 64,
-    "width": 1280,
+    "height": 46,
+    "width": 240,
     "tabOrder": 10
   },
   "visual": {
@@ -20,11 +20,11 @@
                 "textRuns": [
                   {
                     "textStyle": {
-                      "color": "#FFFFFF",
+                      "color": "#E6FFFB",
                       "fontWeight": "bold",
                       "fontSize": "20pt"
                     },
-                    "value": "Claim Follow-up"
+                    "value": "COLLECTIONS"
                   }
                 ]
               }
@@ -37,28 +37,10 @@
       "background": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#14213D'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -84,7 +66,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "4D"
                 }
               }
             },
@@ -105,7 +87,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "4D"
                 }
               }
             }

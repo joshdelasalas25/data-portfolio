@@ -1,48 +1,48 @@
 {
-  "name": "Claim Follow-up",
+  "name": "Collections",
   "dataColors": [
-    "#2F6FD0",
-    "#6B7585",
-    "#A9B1BD",
-    "#1B2430",
-    "#8FB3E8",
-    "#D3D8DF",
-    "#C2413B",
-    "#4A5363"
+    "#2DD4BF",
+    "#3E8E90",
+    "#FF8A65",
+    "#A7D3CF",
+    "#1E6F6A",
+    "#8FB7B5",
+    "#FFB59E",
+    "#E6FFFB"
   ],
-  "foreground": "#1B2430",
-  "foregroundNeutralSecondary": "#6B7585",
-  "foregroundNeutralTertiary": "#A9B1BD",
-  "background": "#FFFFFF",
-  "backgroundLight": "#F1F3F6",
-  "backgroundNeutral": "#D3D8DF",
-  "tableAccent": "#2F6FD0",
-  "good": "#2F6FD0",
-  "neutral": "#6B7585",
-  "bad": "#C2413B",
-  "maximum": "#2F6FD0",
-  "center": "#D3D8DF",
-  "minimum": "#FFFFFF",
+  "foreground": "#E6FFFB",
+  "foregroundNeutralSecondary": "#8FB7B5",
+  "foregroundNeutralTertiary": "#5C8784",
+  "background": "#0B2E34",
+  "backgroundLight": "#051619",
+  "backgroundNeutral": "#164A50",
+  "tableAccent": "#2DD4BF",
+  "good": "#2DD4BF",
+  "neutral": "#8FB7B5",
+  "bad": "#FF8A65",
+  "maximum": "#2DD4BF",
+  "center": "#164A50",
+  "minimum": "#0B2E34",
   "textClasses": {
     "callout": {
-      "fontSize": 24,
+      "color": "#5EEAD4",
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "fontSize": 24
     },
     "title": {
-      "fontSize": 12,
+      "color": "#E6FFFB",
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "fontSize": 12
     },
     "header": {
-      "fontSize": 11,
+      "color": "#E6FFFB",
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "fontSize": 11
     },
     "label": {
-      "fontSize": 10,
+      "color": "#8FB7B5",
       "fontFace": "Segoe UI",
-      "color": "#6B7585"
+      "fontSize": 10
     }
   },
   "visualStyles": {
@@ -50,17 +50,17 @@
       "*": {
         "title": [
           {
-            "show": true,
+            "titleWrap": true,
             "alignment": "left",
-            "titleWrap": true
+            "show": true
           }
         ],
         "border": [
           {
-            "radius": 10,
+            "radius": 14,
             "color": {
               "solid": {
-                "color": "#E3E7ED"
+                "color": "#1F8F84"
               }
             },
             "show": true
@@ -68,15 +68,54 @@
         ],
         "background": [
           {
-            "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#0B2E34"
               }
             },
-            "transparency": 0
+            "transparency": 0,
+            "show": true
           }
         ],
+        "dropShadow": [
+          {
+            "show": true,
+            "position": "Outer",
+            "color": {
+              "solid": {
+                "color": "#2DD4BF"
+              }
+            },
+            "shadowSpread": 0,
+            "transparency": 80,
+            "preset": "Custom",
+            "shadowBlur": 16,
+            "angle": 90,
+            "shadowDistance": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "pageNavigator": {
+      "*": {
         "dropShadow": [
           {
             "show": false
@@ -91,7 +130,17 @@
             "transparency": 0,
             "color": {
               "solid": {
-                "color": "#F1F3F6"
+                "color": "#051619"
+              }
+            }
+          }
+        ],
+        "outspace": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#051619"
               }
             }
           }

@@ -1,48 +1,48 @@
 {
   "name": "Revenue Cycle",
   "dataColors": [
-    "#2F6FD0",
-    "#6B7585",
-    "#A9B1BD",
-    "#1B2430",
-    "#8FB3E8",
-    "#D3D8DF",
+    "#0F8B8D",
+    "#55727A",
+    "#9DB7BC",
+    "#12313A",
+    "#7CC8CC",
+    "#D9EEF1",
     "#C2413B",
-    "#4A5363"
+    "#3E6670"
   ],
-  "foreground": "#1B2430",
-  "foregroundNeutralSecondary": "#6B7585",
-  "foregroundNeutralTertiary": "#A9B1BD",
+  "foreground": "#12313A",
+  "foregroundNeutralSecondary": "#55727A",
+  "foregroundNeutralTertiary": "#9DB7BC",
   "background": "#FFFFFF",
-  "backgroundLight": "#F1F3F6",
-  "backgroundNeutral": "#D3D8DF",
-  "tableAccent": "#2F6FD0",
-  "good": "#2F6FD0",
-  "neutral": "#6B7585",
+  "backgroundLight": "#EAF6F7",
+  "backgroundNeutral": "#D9EEF1",
+  "tableAccent": "#0F8B8D",
+  "good": "#0F8B8D",
+  "neutral": "#55727A",
   "bad": "#C2413B",
-  "maximum": "#2F6FD0",
-  "center": "#D3D8DF",
+  "maximum": "#0F8B8D",
+  "center": "#D9EEF1",
   "minimum": "#FFFFFF",
   "textClasses": {
     "callout": {
       "fontSize": 24,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "color": "#0B4F5C"
     },
     "title": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "color": "#12313A"
     },
     "header": {
       "fontSize": 11,
       "fontFace": "Segoe UI Semibold",
-      "color": "#1B2430"
+      "color": "#12313A"
     },
     "label": {
       "fontSize": 10,
       "fontFace": "Segoe UI",
-      "color": "#6B7585"
+      "color": "#55727A"
     }
   },
   "visualStyles": {
@@ -57,10 +57,10 @@
         ],
         "border": [
           {
-            "radius": 10,
+            "radius": 14,
             "color": {
               "solid": {
-                "color": "#E3E7ED"
+                "color": "#D9EEF1"
               }
             },
             "show": true
@@ -79,6 +79,36 @@
         ],
         "dropShadow": [
           {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0B4F5C"
+              }
+            },
+            "position": "Outer",
+            "preset": "Custom",
+            "shadowSpread": 0,
+            "shadowBlur": 16,
+            "angle": 90,
+            "shadowDistance": 4,
+            "transparency": 92
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "dropShadow": [
+          {
             "show": false
           }
         ]
@@ -91,7 +121,17 @@
             "transparency": 0,
             "color": {
               "solid": {
-                "color": "#F1F3F6"
+                "color": "#E4F3F5"
+              }
+            }
+          }
+        ],
+        "outspace": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#E4F3F5"
               }
             }
           }

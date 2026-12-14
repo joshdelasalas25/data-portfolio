@@ -32,7 +32,7 @@ I treated this as a decision problem first and a dashboard second.
 
 **Pick a few KPIs and give each one a target.** Six numbers cover the cycle from billing to cash: charges, receipts, net collection rate, days in A/R, denial rate and the share of A/R over 90 days old. Three carry explicit targets the billing team already reported against: days in A/R at 45 or less, denial rate at 8% or less, and no more than 6% of insurance A/R sitting in the 61 to 90 day bucket. A number turns red only when it misses its target, so red always means "act on this."
 
-**Order the page the way the conversation goes.** Top row: how did this month go? Middle: is it a trend, and which practice is behind? Bottom: why, in terms of how old the unpaid balances are. The month, practice and payer filters sit in the header so anyone can narrow the page without hunting for them.
+**Order the page the way the conversation goes.** Top row: how did this month go? Middle: is it a trend, and which practice is behind? Bottom: why, in terms of how old the unpaid balances are. The month, practice and payer filters sit in a panel down the left side, with a Clear filters button, so anyone can narrow the page without hunting for them.
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway for whatever month is selected, for example "3 of 3 practices miss at least one target in December 2025." Someone who reads only the titles still gets the story.
 
@@ -54,7 +54,7 @@ I treated this as a decision problem first and a dashboard second.
 
 **What the dashboard shows.** At the end of 2025, 39% of A/R was more than 90 days old, up from 25% a year earlier. Total A/R grew 36% in the same year ($1.99M to $2.69M) while charges grew 10%. Days in A/R went from 46.3 to 54.8, against a target of 45.
 
-**How I read it.** Balances over 90 days are the hardest to collect, so I colored them amber (91 to 120 days) and red (over 120) and kept the younger buckets in blue. The red band widening from left to right is the whole story in one glance: A/R is growing faster than billing because old balances aren't getting worked.
+**How I read it.** Balances over 90 days are the hardest to collect, so I colored them amber (91 to 120 days) and red (over 120) and kept the younger buckets in shades of teal. The red band widening from left to right is the whole story in one glance: A/R is growing faster than billing because old balances aren't getting worked.
 
 **What to do with it.** Use the payer filter to find which insurers hold the oldest balances, then put follow-up time there before those claims pass their filing limits.
 
@@ -76,21 +76,23 @@ The report reads the tables the [SQL project](../../sql/revenue-cycle) publishes
 
 ```mermaid
 erDiagram
-    dim_date ||--o{ fct_transactions : "service date"
-    dim_date ||--o{ fct_ar_snapshot : "month end"
-    dim_date ||--o{ fct_denials : "denial date"
-    dim_date ||--o{ fct_charges : "decision date"
-    dim_date ||--o{ kpi_monthly : "month end"
-    dim_payer ||--o{ fct_transactions : ""
-    dim_payer ||--o{ fct_ar_snapshot : ""
-    dim_payer ||--o{ fct_denials : ""
-    dim_service_center ||--o{ fct_transactions : ""
-    dim_service_center ||--o{ fct_ar_snapshot : ""
-    dim_practice ||--o{ dim_service_center : ""
-    dim_practice ||--o{ kpi_monthly : ""
+    Date ||--o{ Transactions : "posting date"
+    Date ||--o{ ARSnapshot["AR Snapshot"] : "month end"
+    Date ||--o{ Denials : "denial date"
+    Date ||--o{ ChargeLines["Charge Lines"] : "charge post date"
+    Date ||--o{ MonthlyKPIs["Monthly KPIs"] : "month end"
+    Payer ||--o{ Transactions : ""
+    Payer ||--o{ ARSnapshot : ""
+    Payer ||--o{ Denials : ""
+    ServiceCenter["Service Center"] ||--o{ Transactions : ""
+    ServiceCenter ||--o{ ARSnapshot : ""
+    Practice ||--o{ ServiceCenter : ""
+    Practice ||--o{ MonthlyKPIs : ""
 ```
 
 Provider, procedure and adjustment type dimensions connect to the fact tables the same way. Each fact table keeps one grain: one row per ledger transaction, per charge line, per charge per month-end, per denial, and per practice per month.
+
+Tables and columns carry the names a report user would say, such as `Charge Lines` and `Payer`. The CSV exports keep their warehouse names, and the model maps each column to its source. Keys, sort columns and raw amounts that have a measure are hidden, so the field list offers the measure.
 
 Two measures show how the KPIs are built. A/R is a balance, so it is read at a single month-end instead of summed across months:
 
@@ -98,8 +100,8 @@ Two measures show how the KPIs are built. A/R is a balance, so it is read at a s
 Days in A/R =
 VAR Snap = [Last Snapshot Date]
 VAR Charges3m =
-    CALCULATE ( [Charges], REMOVEFILTERS ( dim_date ),
-        DATESBETWEEN ( dim_date[date], EOMONTH ( Snap, -3 ) + 1, Snap ) )
+    CALCULATE ( [Charges], REMOVEFILTERS ( 'Date' ),
+        DATESBETWEEN ( 'Date'[Date], EOMONTH ( Snap, -3 ) + 1, Snap ) )
 VAR DaysInWindow = INT ( Snap - EDATE ( Snap, -3 ) )
 RETURN DIVIDE ( [Ending A/R], DIVIDE ( Charges3m, DaysInWindow ) )
 ```
@@ -108,10 +110,39 @@ RETURN DIVIDE ( [Ending A/R], DIVIDE ( Charges3m, DaysInWindow ) )
 Net Collection Rate = DIVIDE ( [Receipts], [Charges] - [Contractual Adj] )
 ```
 
+## Technique: time intelligence on one date table
+
+Each report in this portfolio shows one technique in depth. This one shows time intelligence: making every measure read the right date.
+
+**One date table, several roles.** A transaction has a posting date and a service date. A charge line has a post date, a service date and a decision date, the day the payer paid or denied it. All of them connect to the same `Date` table. The posting dates are the active relationships, so charges and cash land in the month they were posted, as in the billing system's month-end report. The other dates are inactive relationships, and the measure that needs one switches it on:
+
+```dax
+Adjudicated Lines =
+CALCULATE ( COUNTROWS ( 'Charge Lines' ),
+    USERELATIONSHIP ( 'Charge Lines'[decision_date], 'Date'[Date] ),
+    NOT ISBLANK ( 'Charge Lines'[decision_date] ) )
+```
+
+Denial rate divides denied lines by this count, so it is reported in the month the payer decided.
+
+**Balances read at one point in time.** A/R is a balance, and adding up month-end balances would count the same dollars many times. `Ending A/R` reads the snapshot at the last month-end in the filter, and Days in A/R above builds on it:
+
+```dax
+Ending A/R =
+VAR Snap = [Last Snapshot Date]
+RETURN CALCULATE ( SUM ( 'AR Snapshot'[total_balance] ), REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
+```
+
+**Comparisons written into the titles.** `DATEADD` moves the filter back a month or a year. The aging chart's title compares the selected month with the same month a year earlier, which is how it writes "39% of A/R is over 90 days old, up from 25% a year earlier":
+
+```dax
+VAR YearAgo = CALCULATE ( [% A/R Over 90], DATEADD ( 'Date'[Date], -12, MONTH ) )
+```
+
 ## Design choices
 
 - **One page, one month.** The cards and scorecard follow the month filter. The trend and aging charts always show every month, because their job is to show direction.
-- **Color has a meaning.** Blue is the default. Red text appears only on a missed target. Amber and red in the aging chart mark balances past 90 days.
+- **Color has a meaning.** Teal is the default. Red text appears only on a missed target. Amber and red in the aging chart mark balances past 90 days.
 - **No scrolling.** Every visual fits its space at 1280 by 720, column headers are plain words, and the table has fixed column widths so nothing gets cut off.
 
 ## Limitations

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_2",
   "position": {
-    "x": 436,
-    "y": 76,
-    "z": 70,
-    "height": 84,
-    "width": 198,
+    "x": 441,
+    "y": 72,
+    "z": 102,
+    "height": 86,
+    "width": 195,
     "tabOrder": 70
   },
   "visual": {
@@ -119,6 +119,50 @@
               "expr": {
                 "Literal": {
                   "Value": "'Ad spend plus free users AI cost, over customers won'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_segment"
+                      "Entity": "Campaign Segment"
                     }
                   },
-                  "Property": "segment"
+                  "Property": "Segment"
                 }
               },
-              "queryRef": "dim_segment.segment",
-              "nativeQueryRef": "segment",
+              "queryRef": "Campaign Segment.Segment",
+              "nativeQueryRef": "Segment",
               "displayName": "Ad set"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_segment"
+                      "Entity": "Campaign Segment"
                     }
                   },
-                  "Property": "campaign_name"
+                  "Property": "Campaign Name"
                 }
               },
-              "queryRef": "dim_segment.campaign_name",
-              "nativeQueryRef": "campaign_name",
+              "queryRef": "Campaign Segment.Campaign Name",
+              "nativeQueryRef": "Campaign Name",
               "displayName": "Campaign"
             },
             {
@@ -270,7 +270,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -348,16 +348,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.LTV to CAC",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fontColor": {
               "solid": {
@@ -375,19 +365,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.LTV to CAC",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.LTV to CAC"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -405,19 +395,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Payback Months",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.LTV to CAC"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -435,6 +425,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Payback Months"
           }
         }
       ],
@@ -570,9 +570,6 @@
       ],
       "columnFormatting": [
         {
-          "selector": {
-            "metadata": "dim_segment.segment"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -602,12 +599,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Campaign Segment.Segment"
           }
         },
         {
-          "selector": {
-            "metadata": "dim_segment.campaign_name"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -637,29 +634,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Campaign Segment.Campaign Name"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Ad Spend"
-          },
           "properties": {
             "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "negativeColor": {
+              "positiveColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -670,7 +653,7 @@
                   }
                 }
               },
-              "positiveColor": {
+              "negativeColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -691,6 +674,20 @@
                     }
                   }
                 }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
               }
             },
             "styleHeader": {
@@ -721,12 +718,47 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Ad Spend"
           }
         },
         {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "_Measures.Customers"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -756,12 +788,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Signup to Paid"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -791,12 +823,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.CAC"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -826,12 +858,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Margin per Month"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -861,12 +893,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Monthly Churn"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -896,12 +928,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.LTV"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -931,47 +963,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.LTV to CAC"
-          },
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Payback Months"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1001,6 +998,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Payback Months"
           }
         }
       ],
@@ -1016,7 +1016,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_segment.segment"
+            "metadata": "Campaign Segment.Segment"
           }
         },
         {
@@ -1030,7 +1030,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_segment.campaign_name"
+            "metadata": "Campaign Segment.Campaign Name"
           }
         },
         {

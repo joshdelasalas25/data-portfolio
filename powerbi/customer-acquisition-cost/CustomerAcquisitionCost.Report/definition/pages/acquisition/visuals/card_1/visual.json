@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_1",
   "position": {
-    "x": 228,
-    "y": 76,
-    "z": 60,
-    "height": 84,
-    "width": 198,
+    "x": 235,
+    "y": 72,
+    "z": 101,
+    "height": 86,
+    "width": 195,
     "tabOrder": 60
   },
   "visual": {
@@ -119,6 +119,50 @@
               "expr": {
                 "Literal": {
                   "Value": "'Signups from ads who started a paid subscription'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

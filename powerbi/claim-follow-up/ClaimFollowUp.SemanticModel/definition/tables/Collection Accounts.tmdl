@@ -1,0 +1,175 @@
+table 'Collection Accounts'
+	lineageTag: 031b2ed6-8c75-f038-4484-914677c575b8
+
+	column 'Account Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f2f0969a-2e13-d24d-0a88-e25c68e647fe
+		summarizeBy: none
+		sourceColumn: account_no
+
+	column practice_name
+		dataType: string
+		isHidden
+		lineageTag: ed49c702-c786-fb18-901e-8d168ce16b5e
+		summarizeBy: none
+		sourceColumn: practice_name
+
+	column agent_key
+		dataType: string
+		isHidden
+		lineageTag: 84b353cc-c09d-dfe7-6c07-e3aafc39e94b
+		summarizeBy: none
+		sourceColumn: agent_key
+
+	column 'Date Placed'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 54717a63-efd9-0b82-e125-2bf29f2577fa
+		summarizeBy: none
+		sourceColumn: date_in
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Original Balance'
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3ff3ef56-be73-9920-fed5-a5c60d1eec1b
+		summarizeBy: none
+		sourceColumn: original_balance
+
+	column collected
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c9e559fd-6b44-0d80-4042-48b631929df9
+		summarizeBy: none
+		sourceColumn: collected
+
+	column Balance
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 320b32ad-ab9e-9cec-f06d-c1e26a1c5b99
+		summarizeBy: none
+		sourceColumn: balance
+
+	column ledger_balance
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8e36aedc-ea24-eeec-9943-cb61b5f52a61
+		summarizeBy: none
+		sourceColumn: ledger_balance
+
+	column Activities
+		dataType: int64
+		formatString: 0
+		lineageTag: c50e8681-cb98-838b-624f-86cfe8c0a15b
+		summarizeBy: none
+		sourceColumn: activities
+
+	column Calls
+		dataType: int64
+		formatString: 0
+		lineageTag: a0d93e60-1af4-a66f-28aa-497f6ca89393
+		summarizeBy: none
+		sourceColumn: calls
+
+	column 'First Activity Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9f324ea6-e20a-61da-64ef-297a65a1cd67
+		summarizeBy: none
+		sourceColumn: first_activity_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'First Live Contact Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2da1391e-e709-616c-feb9-37cd8899f0b8
+		summarizeBy: none
+		sourceColumn: first_live_contact_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'First Payment Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 60359a9f-a9d2-2012-f424-23517c55b745
+		summarizeBy: none
+		sourceColumn: first_payment_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Days to Live Contact'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55446c18-d8f2-747d-2696-6f7c7559f419
+		summarizeBy: none
+		sourceColumn: days_to_live_contact
+
+	column 'First Contact Bucket'
+		dataType: string
+		lineageTag: 3dac8a5d-11d5-b89f-d7e3-6094b2603707
+		summarizeBy: none
+		sourceColumn: contact_bucket
+		sortByColumn: contact_order
+
+	column 'Has Payment Plan'
+		dataType: int64
+		formatString: 0
+		lineageTag: 36aafb93-2347-af06-ff4b-4e61165ffb23
+		summarizeBy: none
+		sourceColumn: has_payment_plan
+
+	column 'Account Status'
+		dataType: string
+		lineageTag: 88e7789d-c2d0-cb0c-66ba-9a6b296738d8
+		summarizeBy: none
+		sourceColumn: account_status
+
+	column 'Days Since Placed'
+		dataType: int64
+		formatString: 0
+		lineageTag: f77f1ddf-5be4-0edf-2327-642d8f5fcd25
+		summarizeBy: none
+		sourceColumn: days_since_date_in
+
+	column 'Days Since Placed Bucket'
+		dataType: string
+		lineageTag: e91f6508-aa7a-46d9-ee33-15cea600af56
+		summarizeBy: none
+		sourceColumn: age_bucket
+		sortByColumn: age_order
+
+	column contact_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 91ecd256-0179-a73f-a3b6-6ebd40ae9cf9
+		summarizeBy: none
+		sourceColumn: contact_order
+
+	column age_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb012988-5fab-309f-a873-a1e15ab8f7f6
+		summarizeBy: none
+		sourceColumn: age_order
+
+	partition 'Collection Accounts' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_guarantor_accounts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"account_no", Int64.Type}, {"practice_name", type text}, {"agent_key", type text}, {"date_in", type date}, {"original_balance", Currency.Type}, {"collected", Currency.Type}, {"balance", Currency.Type}, {"ledger_balance", Currency.Type}, {"activities", Int64.Type}, {"calls", Int64.Type}, {"first_activity_date", type date}, {"first_live_contact_date", type date}, {"first_payment_date", type date}, {"days_to_live_contact", Int64.Type}, {"contact_bucket", type text}, {"has_payment_plan", Int64.Type}, {"account_status", type text}, {"days_since_date_in", Int64.Type}, {"age_bucket", type text}}, "en-US"),
+				    Add_contact_order = Table.AddColumn(Data, "contact_order", each List.PositionOf({"0-14 days", "15-30 days", "31-60 days", "Over 60 days", "Never reached"}, [contact_bucket]) + 1, Int64.Type),
+				    Add_age_order = Table.AddColumn(Add_contact_order, "age_order", each List.PositionOf({"0-30", "31-60", "61-90", "91-120", "Over 120"}, [age_bucket]) + 1, Int64.Type),
+				    Result = Table.SelectColumns(Add_age_order, {"account_no", "practice_name", "agent_key", "date_in", "original_balance", "collected", "balance", "ledger_balance", "activities", "calls", "first_activity_date", "first_live_contact_date", "first_payment_date", "days_to_live_contact", "contact_bucket", "has_payment_plan", "account_status", "days_since_date_in", "age_bucket", "contact_order", "age_order"})
+				in
+				    Result
+

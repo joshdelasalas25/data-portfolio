@@ -3,9 +3,9 @@
   "name": "return",
   "position": {
     "x": 640,
-    "y": 172,
+    "y": 182,
     "z": 120,
-    "height": 232,
+    "height": 222,
     "width": 620,
     "tabOrder": 120
   },
@@ -13,6 +13,43 @@
     "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Campaign Segment"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              },
+              "queryRef": "Campaign Segment.Segment",
+              "nativeQueryRef": "Segment",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "LTV to CAC"
+                }
+              },
+              "queryRef": "_Measures.LTV to CAC",
+              "nativeQueryRef": "LTV to CAC"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -44,42 +81,6 @@
               "queryRef": "_Measures.CAC",
               "nativeQueryRef": "CAC",
               "displayName": "Cost to win a customer"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_segment"
-                    }
-                  },
-                  "Property": "segment"
-                }
-              },
-              "queryRef": "dim_segment.segment",
-              "nativeQueryRef": "segment"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "LTV to CAC"
-                }
-              },
-              "queryRef": "_Measures.LTV to CAC",
-              "nativeQueryRef": "LTV to CAC"
             }
           ]
         }
@@ -272,27 +273,24 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "metadata": "_Measures.LTV"
-          },
           "properties": {
             "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0866FF'"
+                      "Value": "'#1877F2'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.LTV"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.CAC"
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -305,6 +303,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.CAC"
           }
         }
       ]

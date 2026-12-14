@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "scorecard",
   "position": {
-    "x": 642,
-    "y": 190,
+    "x": 746,
+    "y": 128,
     "z": 21,
-    "height": 282,
-    "width": 618,
+    "height": 272,
+    "width": 520,
     "tabOrder": 21
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_practice"
+                      "Entity": "Practice"
                     }
                   },
-                  "Property": "practice_name"
+                  "Property": "Practice"
                 }
               },
-              "queryRef": "dim_practice.practice_name",
-              "nativeQueryRef": "practice_name",
+              "queryRef": "Practice.Practice",
+              "nativeQueryRef": "Practice",
               "displayName": "Practice"
             },
             {
@@ -150,7 +150,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -174,7 +174,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F7F9FB'"
+                      "Value": "'#F3FAFB'"
                     }
                   }
                 }
@@ -196,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }
@@ -207,7 +207,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }
@@ -342,7 +342,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#E3F1F3'"
                     }
                   }
                 }
@@ -353,7 +353,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7ED'"
+                      "Value": "'#D9EEF1'"
                     }
                   }
                 }
@@ -377,7 +377,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }
@@ -388,7 +388,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F3F6'"
+                      "Value": "'#EAF6F7'"
                     }
                   }
                 }
@@ -410,13 +410,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "204D"
+                  "Value": "120D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "dim_practice.practice_name"
+            "metadata": "Practice.Practice"
           }
         },
         {
@@ -424,7 +424,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "76D"
+                  "Value": "74D"
                 }
               }
             }
@@ -466,7 +466,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "76D"
+                  "Value": "74D"
                 }
               }
             }
@@ -500,7 +500,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }

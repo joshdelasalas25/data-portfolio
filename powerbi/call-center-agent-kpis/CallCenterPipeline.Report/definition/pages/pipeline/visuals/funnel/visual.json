@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "pipeline_stage"
+                      "Entity": "Pipeline Stage"
                     }
                   },
-                  "Property": "stage"
+                  "Property": "Stage"
                 }
               },
-              "queryRef": "pipeline_stage.stage",
-              "nativeQueryRef": "stage"
+              "queryRef": "Pipeline Stage.Stage",
+              "nativeQueryRef": "Stage",
+              "active": true
             }
           ]
         },
@@ -58,10 +59,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "pipeline_stage"
+                    "Entity": "Pipeline Stage"
                   }
                 },
-                "Property": "stage"
+                "Property": "Stage"
               }
             },
             "direction": "Ascending"
@@ -79,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -117,7 +118,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -155,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -180,15 +181,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -206,6 +198,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -266,7 +267,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -295,6 +296,37 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B5520'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

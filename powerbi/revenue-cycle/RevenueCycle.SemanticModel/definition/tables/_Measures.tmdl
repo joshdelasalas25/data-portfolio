@@ -2,39 +2,39 @@ table _Measures
 	lineageTag: fe816e91-8548-47d5-93be-f421597c0e47
 
 	/// Charges for services performed in the period (date of service), as in kpi_monthly.
-	measure Charges = SUM ( fct_transactions[charge_amount] )
+	measure Charges = SUM ( Transactions[charge_amount] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: b3ad560d-f1db-4930-a14d-fc8680053fdf
 
-	measure Receipts = SUM ( fct_transactions[receipt_amount] )
+	measure Receipts = SUM ( Transactions[receipt_amount] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: 099aa8e1-f082-4497-8b80-f0ca3ce4ca2d
 
-	measure 'Insurance Receipts' = CALCULATE ( [Receipts], fct_transactions[resp_party] = "Insurance" )
+	measure 'Insurance Receipts' = CALCULATE ( [Receipts], Transactions[Responsible Party] = "Insurance" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: 850a79a7-3e12-448c-bacc-28db2ef57de0
 
-	measure 'Patient Receipts' = CALCULATE ( [Receipts], fct_transactions[resp_party] = "Guarantor" )
+	measure 'Patient Receipts' = CALCULATE ( [Receipts], Transactions[Responsible Party] = "Guarantor" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: e889a1f3-cf27-477a-b5cc-739834920a13
 
 	/// Adjustments are stored as positive amounts that reduce A/R.
-	measure Adjustments = SUM ( fct_transactions[adjustment_amount] )
+	measure Adjustments = SUM ( Transactions[adjustment_amount] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: 1a4718d3-10e2-4297-907f-58a0cd07c753
 
-	measure 'Contractual Adj' = CALCULATE ( [Adjustments], fct_transactions[adjustment_category] = "Contractual" )
+	measure 'Contractual Adj' = CALCULATE ( [Adjustments], Transactions[Adjustment Category] = "Contractual" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: b0abcf17-179d-45a4-80f1-3270306c6753
 
 	/// Write-offs a better process could have prevented: denials, bad debt, small balances.
-	measure 'Avoidable Write-offs' = CALCULATE ( [Adjustments], fct_transactions[adjustment_category] IN { "Denial write-off", "Bad debt", "Small balance" } )
+	measure 'Avoidable Write-offs' = CALCULATE ( [Adjustments], Transactions[Adjustment Category] IN { "Denial write-off", "Bad debt", "Small balance" } )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 1 Flows
 		lineageTag: c11e524d-4d02-43c4-92a9-99f3e3bf8d8d
@@ -47,10 +47,10 @@ table _Measures
 
 	/// Last month-end on or before the end of the selected period. A/R is a balance, so it is read at one date.
 	measure 'Last Snapshot Date' =
-			VAR MaxDate = MAX ( dim_date[date] )
+			VAR MaxDate = MAX ( 'Date'[Date] )
 			VAR LastEnd = IF ( MaxDate = EOMONTH ( MaxDate, 0 ), MaxDate, EOMONTH ( MaxDate, -1 ) )
-			VAR DataEnd = CALCULATE ( MAX ( fct_ar_snapshot[month_end] ), REMOVEFILTERS () )
-			RETURN IF ( LastEnd >= MIN ( dim_date[date] ), MIN ( LastEnd, DataEnd ) )
+			VAR DataEnd = CALCULATE ( MAX ( 'AR Snapshot'[month_end] ), REMOVEFILTERS () )
+			RETURN IF ( LastEnd >= MIN ( 'Date'[Date] ), MIN ( LastEnd, DataEnd ) )
 		formatString: yyyy-mm-dd
 		isHidden
 		displayFolder: 2 A/R
@@ -58,21 +58,21 @@ table _Measures
 
 	measure 'Ending A/R' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN CALCULATE ( SUM ( fct_ar_snapshot[total_balance] ), REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN CALCULATE ( SUM ( 'AR Snapshot'[total_balance] ), REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: d8d75419-5722-40ac-9466-3b98b79d302a
 
 	measure 'Insurance A/R' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN CALCULATE ( SUM ( fct_ar_snapshot[ins_balance] ), fct_ar_snapshot[ins_balance] > 0, REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN CALCULATE ( SUM ( 'AR Snapshot'[ins_balance] ), 'AR Snapshot'[ins_balance] > 0, REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: 5154e345-b13b-431c-8f15-1a225744d977
 
 	measure 'Patient A/R' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN CALCULATE ( SUM ( fct_ar_snapshot[patient_balance] ), fct_ar_snapshot[patient_balance] > 0, REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN CALCULATE ( SUM ( 'AR Snapshot'[patient_balance] ), 'AR Snapshot'[patient_balance] > 0, REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: 891f542d-7254-4874-91b1-4af8306ca0be
@@ -80,14 +80,14 @@ table _Measures
 	/// Credit balances owed back to payers or patients.
 	measure 'Credit Balances' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN - CALCULATE ( SUM ( fct_ar_snapshot[total_balance] ), fct_ar_snapshot[total_balance] < 0, REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN - CALCULATE ( SUM ( 'AR Snapshot'[total_balance] ), 'AR Snapshot'[total_balance] < 0, REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: 1d68fb4b-8015-43bb-a892-4aaea7b6fcbf
 
 	measure 'A/R Over 90' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN CALCULATE ( SUM ( fct_ar_snapshot[total_balance] ), fct_ar_snapshot[aging_bucket_order] >= 4, REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN CALCULATE ( SUM ( 'AR Snapshot'[total_balance] ), 'AR Snapshot'[aging_bucket_order] >= 4, REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: 7b41b3e6-d043-45f7-a149-b9d87b7b12ca
@@ -99,7 +99,7 @@ table _Measures
 
 	measure 'Ins A/R 61-90' =
 			VAR Snap = [Last Snapshot Date]
-			RETURN CALCULATE ( SUM ( fct_ar_snapshot[ins_balance] ), fct_ar_snapshot[ins_balance] > 0, fct_ar_snapshot[aging_bucket_order] = 3, REMOVEFILTERS ( dim_date ), dim_date[date] = Snap )
+			RETURN CALCULATE ( SUM ( 'AR Snapshot'[ins_balance] ), 'AR Snapshot'[ins_balance] > 0, 'AR Snapshot'[aging_bucket_order] = 3, REMOVEFILTERS ( 'Date' ), 'Date'[Date] = Snap )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 2 A/R
 		lineageTag: 4cc66e0a-8170-44ff-837e-a56591aca80c
@@ -112,7 +112,7 @@ table _Measures
 	/// Ending A/R over average daily charges for the three months ending at the snapshot, as in kpi_monthly.
 	measure 'Days in A/R' =
 			VAR Snap = [Last Snapshot Date]
-			VAR Charges3m = CALCULATE ( [Charges], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[date], EOMONTH ( Snap, -3 ) + 1, Snap ) )
+			VAR Charges3m = CALCULATE ( [Charges], REMOVEFILTERS ( 'Date' ), DATESBETWEEN ( 'Date'[Date], EOMONTH ( Snap, -3 ) + 1, Snap ) )
 			VAR DaysInWindow = INT ( Snap - EDATE ( Snap, -3 ) )
 			RETURN DIVIDE ( [Ending A/R], DIVIDE ( Charges3m, DaysInWindow ) )
 		formatString: 0.0
@@ -120,12 +120,12 @@ table _Measures
 		lineageTag: 1bccb0c5-eb42-4239-82c5-0c0ef4a8322a
 
 	/// Lines the payer decided on in the period: first denial, or first payment if never denied.
-	measure 'Adjudicated Lines' = CALCULATE ( COUNTROWS ( fct_charges ), USERELATIONSHIP ( fct_charges[decision_date], dim_date[date] ), NOT ISBLANK ( fct_charges[decision_date] ) )
+	measure 'Adjudicated Lines' = CALCULATE ( COUNTROWS ( 'Charge Lines' ), USERELATIONSHIP ( 'Charge Lines'[decision_date], 'Date'[Date] ), NOT ISBLANK ( 'Charge Lines'[decision_date] ) )
 		formatString: #,0
 		displayFolder: 3 Denials
 		lineageTag: 7cc68045-137f-49eb-bcbe-800ac44d5970
 
-	measure 'Denied Lines' = CALCULATE ( [Adjudicated Lines], fct_charges[is_denied] = TRUE () )
+	measure 'Denied Lines' = CALCULATE ( [Adjudicated Lines], 'Charge Lines'[is_denied] = TRUE () )
 		formatString: #,0
 		displayFolder: 3 Denials
 		lineageTag: e6a4471a-d62c-4532-9024-da64bc21d00e
@@ -135,68 +135,68 @@ table _Measures
 		displayFolder: 3 Denials
 		lineageTag: 2263fdf9-6f11-4a02-8e24-c3c3ba34ad66
 
-	measure 'Denied $' = SUM ( fct_denials[denied_amount] )
+	measure 'Denied $' = SUM ( Denials[Denied Amount] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: ab0e0cf5-2192-47a2-a87b-5fde4e5ce29d
 
-	measure 'Overturned $' = CALCULATE ( [Denied $], fct_denials[outcome] = "Overturned" )
+	measure 'Overturned $' = CALCULATE ( [Denied $], Denials[Outcome] = "Overturned" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: 0781763e-92f2-41ea-93e2-50b517694c51
 
-	measure 'Written Off $' = CALCULATE ( [Denied $], fct_denials[outcome] = "Written off" )
+	measure 'Written Off $' = CALCULATE ( [Denied $], Denials[Outcome] = "Written off" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: 7c543765-3824-4a5e-b552-8f9808d39d26
 
-	measure 'Open $' = CALCULATE ( [Denied $], fct_denials[outcome] = "Open" )
+	measure 'Open $' = CALCULATE ( [Denied $], Denials[Outcome] = "Open" )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: 3dcd6c3f-5ba6-4ec9-ac92-75035654c1f7
 
-	measure 'Past Filing Limit $' = CALCULATE ( [Denied $], fct_denials[past_filing_limit] = TRUE () )
+	measure 'Past Filing Limit $' = CALCULATE ( [Denied $], Denials[Past Filing Limit] = TRUE () )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: b5b956dd-09dd-4359-a4cd-b4083a9fbc76
 
-	measure 'At Filing Risk $' = CALCULATE ( [Denied $], fct_denials[at_filing_risk] = TRUE () )
+	measure 'At Filing Risk $' = CALCULATE ( [Denied $], Denials[At Filing Risk] = TRUE () )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 3 Denials
 		lineageTag: 4980b6e9-d6be-4663-98c9-64314a0b30b0
 
 	/// Days from date of service to charge entry, voided charges excluded.
-	measure 'Median Charge Lag' = CALCULATE ( MEDIAN ( fct_charges[charge_lag_days] ), fct_charges[is_voided] = FALSE () )
+	measure 'Median Charge Lag' = CALCULATE ( MEDIAN ( 'Charge Lines'[Charge Lag Days] ), 'Charge Lines'[Is Voided] = FALSE () )
 		formatString: 0.0
 		displayFolder: 4 Charge capture
 		lineageTag: 21a57831-43f8-4936-ac46-511e0a34bc21
 
 	measure '% Charges Over 10 Days' =
 			DIVIDE (
-				CALCULATE ( COUNTROWS ( fct_charges ), fct_charges[is_voided] = FALSE (), fct_charges[charge_lag_days] > 10 ),
-				CALCULATE ( COUNTROWS ( fct_charges ), fct_charges[is_voided] = FALSE () )
+				CALCULATE ( COUNTROWS ( 'Charge Lines' ), 'Charge Lines'[Is Voided] = FALSE (), 'Charge Lines'[Charge Lag Days] > 10 ),
+				CALCULATE ( COUNTROWS ( 'Charge Lines' ), 'Charge Lines'[Is Voided] = FALSE () )
 			)
 		formatString: 0.0%
 		displayFolder: 4 Charge capture
 		lineageTag: 1c746b64-55e8-4ac7-abd5-4863aa251909
 
-	measure 'Avg Days to Ins Payment' = AVERAGE ( fct_charges[days_to_ins_payment] )
+	measure 'Avg Days to Ins Payment' = AVERAGE ( 'Charge Lines'[Days to Insurance Payment] )
 		formatString: 0.0
 		displayFolder: 4 Charge capture
 		lineageTag: a2260c1c-1f81-44c3-8a34-ab3f10a08b88
 
-	measure 'Expected Ins Paid' = SUM ( fct_charges[expected_ins_paid] )
+	measure 'Expected Ins Paid' = SUM ( 'Charge Lines'[Expected Insurance Paid] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 5 Reimbursement
 		lineageTag: 65080af3-a4ce-4c07-b3b6-fe234a4cdd5f
 
-	measure 'Actual Ins Paid' = SUM ( fct_charges[ins_paid] )
+	measure 'Actual Ins Paid' = SUM ( 'Charge Lines'[Insurance Paid] )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 5 Reimbursement
 		lineageTag: 773f70be-56e4-4f1c-ae01-70069631b96c
 
 	/// Short payments against the contract rate, ignoring rounding under $1.
-	measure 'Underpaid $' = - CALCULATE ( SUM ( fct_charges[ins_paid_variance] ), fct_charges[ins_paid_variance] < -1 )
+	measure 'Underpaid $' = - CALCULATE ( SUM ( 'Charge Lines'[Insurance Paid Variance] ), 'Charge Lines'[Insurance Paid Variance] < -1 )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 5 Reimbursement
 		lineageTag: f6977c42-86fe-43d8-81ef-685f0d4e2644
@@ -229,17 +229,17 @@ table _Measures
 		displayFolder: 6 Targets
 		lineageTag: 25eb3145-7fab-4505-91ac-96c5959213d9
 
-	measure 'Charges PM' = CALCULATE ( [Charges], DATEADD ( dim_date[date], -1, MONTH ) )
+	measure 'Charges PM' = CALCULATE ( [Charges], DATEADD ( 'Date'[Date], -1, MONTH ) )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 7 Prior period
 		lineageTag: 1f0871cb-12e4-4b66-92d4-be4175c61923
 
-	measure 'Receipts PM' = CALCULATE ( [Receipts], DATEADD ( dim_date[date], -1, MONTH ) )
+	measure 'Receipts PM' = CALCULATE ( [Receipts], DATEADD ( 'Date'[Date], -1, MONTH ) )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 7 Prior period
 		lineageTag: 6bb6720f-5087-432c-a962-45e620071d8a
 
-	measure 'Ending A/R PM' = CALCULATE ( [Ending A/R], DATEADD ( dim_date[date], -1, MONTH ) )
+	measure 'Ending A/R PM' = CALCULATE ( [Ending A/R], DATEADD ( 'Date'[Date], -1, MONTH ) )
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: 7 Prior period
 		lineageTag: b82459c7-28f7-4286-bd6c-aa693a785b38
@@ -266,8 +266,8 @@ table _Measures
 
 	/// Describes whatever range the visual shows; the trend chart ignores the month slicer.
 	measure 'Title Cash' =
-			VAR FirstPost = CALCULATE ( MIN ( fct_transactions[post_date] ) )
-			VAR LastPost = CALCULATE ( MAX ( fct_transactions[post_date] ) )
+			VAR FirstPost = CALCULATE ( MIN ( Transactions[post_date] ) )
+			VAR LastPost = CALCULATE ( MAX ( Transactions[post_date] ) )
 			RETURN "Receipts were " & FORMAT ( [Net Collection Rate], "0%" ) & " of collectible charges, "
 				& FORMAT ( FirstPost, "mmm yyyy" ) & " to " & FORMAT ( LastPost, "mmm yyyy" )
 		displayFolder: 8 Titles
@@ -279,22 +279,22 @@ table _Measures
 				CALCULATE (
 					COUNTROWS (
 						FILTER (
-							VALUES ( dim_practice[practice_name] ),
+							VALUES ( Practice[Practice] ),
 							[Days in A/R] > [Target Days in A/R]
 								|| [Denial Rate] > [Target Denial Rate]
 								|| [% Ins A/R 61-90] > [Target % Ins A/R 61-90]
 						)
 					),
-					REMOVEFILTERS ( dim_practice )
+					REMOVEFILTERS ( Practice )
 				)
-			VAR Total = CALCULATE ( DISTINCTCOUNT ( dim_practice[practice_name] ), REMOVEFILTERS ( dim_practice ) )
+			VAR Total = CALCULATE ( DISTINCTCOUNT ( Practice[Practice] ), REMOVEFILTERS ( Practice ) )
 			RETURN FORMAT ( Off + 0, "0" ) & " of " & Total & " practices miss at least one target in " & [Selected Month]
 		displayFolder: 8 Titles
 		lineageTag: ba6251dc-fcb9-46f0-a891-d62bbd56ee5f
 
 	measure 'Title Aging' =
 			VAR Now = [% A/R Over 90]
-			VAR YearAgo = CALCULATE ( [% A/R Over 90], DATEADD ( dim_date[date], -12, MONTH ) )
+			VAR YearAgo = CALCULATE ( [% A/R Over 90], DATEADD ( 'Date'[Date], -12, MONTH ) )
 			RETURN
 				IF (
 					ISBLANK ( YearAgo ),

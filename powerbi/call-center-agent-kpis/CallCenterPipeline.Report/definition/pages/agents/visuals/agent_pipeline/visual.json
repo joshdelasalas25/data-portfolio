@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_agents"
+                      "Entity": "Agents"
                     }
                   },
-                  "Property": "agent_name"
+                  "Property": "Agent"
                 }
               },
-              "queryRef": "dim_agents.agent_name",
-              "nativeQueryRef": "agent_name",
+              "queryRef": "Agents.Agent",
+              "nativeQueryRef": "Agent",
               "displayName": "Agent"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_agents"
+                      "Entity": "Agents"
                     }
                   },
-                  "Property": "team"
+                  "Property": "Team"
                 }
               },
-              "queryRef": "dim_agents.team",
-              "nativeQueryRef": "team",
+              "queryRef": "Agents.Team",
+              "nativeQueryRef": "Team",
               "displayName": "Team"
             },
             {
@@ -255,7 +255,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E4166'"
+                      "Value": "'#3A3A42'"
                     }
                   }
                 }
@@ -266,7 +266,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -277,7 +277,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -300,7 +300,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -329,7 +329,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -340,7 +340,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -351,7 +351,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -362,7 +362,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -378,16 +378,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Pickup Rate",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fontColor": {
               "solid": {
@@ -405,19 +395,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Pickup Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Pickup Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -435,19 +425,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Conversation Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Pickup Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -465,19 +455,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Conversation Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Conversation Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -495,19 +485,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Open Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Conversation Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -525,19 +515,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Open Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Open Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -555,19 +545,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Meeting Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Open Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -585,19 +575,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Meeting Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Meeting Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -615,19 +605,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Show Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Meeting Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -645,19 +635,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Show Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Show Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -675,19 +665,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Win Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Show Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -705,19 +695,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Win Rate",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Win Rate"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -735,19 +725,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Weak Step",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Win Rate"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -765,6 +755,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Weak Step"
           }
         }
       ],
@@ -797,7 +797,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22324F'"
+                      "Value": "'#2A2A30'"
                     }
                   }
                 }
@@ -808,7 +808,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1C2A45'"
+                      "Value": "'#222226'"
                     }
                   }
                 }
@@ -832,7 +832,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -871,7 +871,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9A93E'"
+                      "Value": "'#E3B341'"
                     }
                   }
                 }
@@ -882,7 +882,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9A93E'"
+                      "Value": "'#E3B341'"
                     }
                   }
                 }
@@ -900,9 +900,6 @@
       ],
       "columnFormatting": [
         {
-          "selector": {
-            "metadata": "dim_agents.agent_name"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -932,12 +929,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Agents.Agent"
           }
         },
         {
-          "selector": {
-            "metadata": "dim_agents.team"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -967,29 +964,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Agents.Team"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Dials"
-          },
           "properties": {
             "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "negativeColor": {
+              "positiveColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -1000,7 +983,7 @@
                   }
                 }
               },
-              "positiveColor": {
+              "negativeColor": {
                 "solid": {
                   "color": {
                     "expr": {
@@ -1016,9 +999,23 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#111E36'"
+                        "Value": "'#161618'"
                       }
                     }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
                   }
                 }
               }
@@ -1051,12 +1048,47 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Dials"
           }
         },
         {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
           "selector": {
             "metadata": "_Measures.Dials per Hour"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1086,12 +1118,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Pickup Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1121,12 +1153,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Conversation Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1156,12 +1188,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Open Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1191,12 +1223,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Meeting Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1226,12 +1258,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Show Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1261,12 +1293,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Win Rate"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1296,12 +1328,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Meetings per 100 Dials"
-          },
+          }
+        },
+        {
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1331,47 +1363,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "metadata": "_Measures.Won Revenue"
-          },
-          "properties": {
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Weak Step"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -1401,6 +1398,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Weak Step"
           }
         }
       ],
@@ -1416,7 +1416,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_agents.agent_name"
+            "metadata": "Agents.Agent"
           }
         },
         {
@@ -1430,7 +1430,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_agents.team"
+            "metadata": "Agents.Team"
           }
         },
         {
@@ -1645,7 +1645,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

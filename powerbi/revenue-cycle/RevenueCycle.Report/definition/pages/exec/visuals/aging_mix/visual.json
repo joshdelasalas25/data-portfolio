@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "aging_mix",
   "position": {
-    "x": 20,
-    "y": 484,
+    "x": 214,
+    "y": 412,
     "z": 22,
-    "height": 224,
-    "width": 1240,
+    "height": 294,
+    "width": 1052,
     "tabOrder": 22
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "month_label"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "dim_date.month_label",
-              "nativeQueryRef": "month_label",
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month",
               "active": true
             }
           ]
@@ -39,14 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_ar_snapshot"
+                      "Entity": "AR Snapshot"
                     }
                   },
-                  "Property": "aging_bucket"
+                  "Property": "Aging Bucket"
                 }
               },
-              "queryRef": "fct_ar_snapshot.aging_bucket",
-              "nativeQueryRef": "aging_bucket"
+              "queryRef": "AR Snapshot.Aging Bucket",
+              "nativeQueryRef": "Aging Bucket"
             }
           ]
         },
@@ -79,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D6E2F5'"
+                      "Value": "'#CDEBEE'"
                     }
                   }
                 }
@@ -96,10 +96,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "fct_ar_snapshot"
+                            "Entity": "AR Snapshot"
                           }
                         },
-                        "Property": "aging_bucket"
+                        "Property": "Aging Bucket"
                       }
                     },
                     "Right": {
@@ -120,7 +120,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9DBBE9'"
+                      "Value": "'#7CC8CC'"
                     }
                   }
                 }
@@ -137,10 +137,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "fct_ar_snapshot"
+                            "Entity": "AR Snapshot"
                           }
                         },
-                        "Property": "aging_bucket"
+                        "Property": "Aging Bucket"
                       }
                     },
                     "Right": {
@@ -161,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F6FD0'"
+                      "Value": "'#0F8B8D'"
                     }
                   }
                 }
@@ -178,10 +178,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "fct_ar_snapshot"
+                            "Entity": "AR Snapshot"
                           }
                         },
-                        "Property": "aging_bucket"
+                        "Property": "Aging Bucket"
                       }
                     },
                     "Right": {
@@ -219,10 +219,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "fct_ar_snapshot"
+                            "Entity": "AR Snapshot"
                           }
                         },
-                        "Property": "aging_bucket"
+                        "Property": "Aging Bucket"
                       }
                     },
                     "Right": {
@@ -260,10 +260,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "fct_ar_snapshot"
+                            "Entity": "AR Snapshot"
                           }
                         },
-                        "Property": "aging_bucket"
+                        "Property": "Aging Bucket"
                       }
                     },
                     "Right": {
@@ -293,7 +293,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -331,7 +331,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -362,7 +362,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -373,7 +373,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#E3F1F3'"
                     }
                   }
                 }
@@ -406,7 +406,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }

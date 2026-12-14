@@ -1,0 +1,205 @@
+table Transactions
+	lineageTag: 76c048c7-313f-4ae5-9787-81867e815a8a
+
+	column transaction_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8fb9864f-4748-4f16-a236-506c3526082c
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column charge_sid
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: caf6e562-0ed1-4453-b553-d7a3f4679e47
+		summarizeBy: none
+		sourceColumn: charge_sid
+
+	column activity_cnt
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba911596-89e7-4fc3-a02c-63bbb683398f
+		summarizeBy: none
+		sourceColumn: activity_cnt
+
+	column payment_sid
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e627013f-7cc4-4485-9ea7-6cdf476a22cf
+		summarizeBy: none
+		sourceColumn: payment_sid
+
+	column 'Record Type'
+		dataType: string
+		lineageTag: 64eba8bf-a768-43ec-8d26-1aded2de1350
+		summarizeBy: none
+		sourceColumn: record_type
+
+	column 'Responsible Party'
+		dataType: string
+		lineageTag: 80ecaf99-d4dd-4415-85fb-239a2ed2379c
+		summarizeBy: none
+		sourceColumn: resp_party
+
+	column service_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: df01f6d0-35b8-4013-8d0a-9a21c6d913ee
+		summarizeBy: none
+		sourceColumn: service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column post_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 12986e73-d277-4fcb-9b49-1b5695550d8d
+		summarizeBy: none
+		sourceColumn: post_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column practice_code
+		dataType: string
+		isHidden
+		lineageTag: 34b0a506-8f3c-483b-a026-4ea35b74c33a
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column svc_cntr_code
+		dataType: string
+		isHidden
+		lineageTag: 46e0f414-fc39-4b2c-9469-04b7a8082f04
+		summarizeBy: none
+		sourceColumn: svc_cntr_code
+
+	column provider_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dd0fb936-803e-475f-a1e6-b4fcf6f0957d
+		summarizeBy: none
+		sourceColumn: provider_id
+
+	column plan_code
+		dataType: string
+		isHidden
+		lineageTag: ad8d7301-0568-49d8-ad0f-fc50bfe46396
+		summarizeBy: none
+		sourceColumn: plan_code
+
+	column procedure_code
+		dataType: string
+		isHidden
+		lineageTag: b18860b2-ddcb-4dab-8433-39214ff14f41
+		summarizeBy: none
+		sourceColumn: procedure_code
+
+	column Modifier
+		dataType: string
+		lineageTag: b0a986ad-f8a3-48f0-82b7-55bc825eea57
+		summarizeBy: none
+		sourceColumn: modifier
+
+	column units
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70e05270-fb6a-4ee4-8eda-435fe4282cab
+		summarizeBy: sum
+		sourceColumn: units
+
+	column charge_amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 095a3a50-da3b-4fd7-8cd9-38fce221ff67
+		summarizeBy: sum
+		sourceColumn: charge_amount
+
+	column receipt_amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cd1d568a-08e1-4d9c-b0a2-cc3419606833
+		summarizeBy: sum
+		sourceColumn: receipt_amount
+
+	column adjustment_amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a4467dcb-a0da-4c00-ac40-e7f047335aba
+		summarizeBy: sum
+		sourceColumn: adjustment_amount
+
+	column gl_acct_tag
+		dataType: string
+		isHidden
+		lineageTag: ae98b1d4-b151-47cd-a846-7509ae92c83e
+		summarizeBy: none
+		sourceColumn: gl_acct_tag
+
+	column 'Adjustment Category'
+		dataType: string
+		lineageTag: 3ea2f74c-f79a-4595-be2b-904f3ed19584
+		summarizeBy: none
+		sourceColumn: adjustment_category
+
+	column amt_approved
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d34f3b3e-2b13-449c-8b1d-7553795ec227
+		summarizeBy: sum
+		sourceColumn: amt_approved
+
+	column pat_resp_amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7af3151f-2477-489e-90f6-329762dd4edc
+		summarizeBy: sum
+		sourceColumn: pat_resp_amount
+
+	column lag_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d5ac55f5-b75c-418d-b83a-57b60a8ae08e
+		summarizeBy: none
+		sourceColumn: lag_days
+
+	column 'Lag Bucket'
+		dataType: string
+		lineageTag: a9d87494-e91e-4821-9104-9f985fdb7e15
+		summarizeBy: none
+		sourceColumn: lag_bucket
+		sortByColumn: lag_bucket_order
+
+	column lag_bucket_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ebd02947-a823-4784-b522-a5ae211395fd
+		summarizeBy: none
+		sourceColumn: lag_bucket_order
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fct_transactions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"transaction_id", Int64.Type}, {"charge_sid", Int64.Type}, {"activity_cnt", Int64.Type}, {"payment_sid", Int64.Type}, {"record_type", type text}, {"resp_party", type text}, {"service_date", type date}, {"post_date", type date}, {"practice_code", type text}, {"svc_cntr_code", type text}, {"provider_id", Int64.Type}, {"plan_code", type text}, {"procedure_code", type text}, {"modifier", type text}, {"units", Int64.Type}, {"charge_amount", Currency.Type}, {"receipt_amount", Currency.Type}, {"adjustment_amount", Currency.Type}, {"gl_acct_tag", type text}, {"adjustment_category", type text}, {"amt_approved", Currency.Type}, {"pat_resp_amount", Currency.Type}, {"lag_days", Int64.Type}, {"lag_bucket", type text}, {"lag_bucket_order", Int64.Type}}, "en-US"),
+				    Result = Data
+				in
+				    Result
+

@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_month"
+                      "Entity": "Month"
                     }
                   },
-                  "Property": "month_label"
+                  "Property": "Month Name"
                 }
               },
-              "queryRef": "dim_month.month_label",
-              "nativeQueryRef": "month_label"
+              "queryRef": "Month.Month Name",
+              "nativeQueryRef": "Month Name",
+              "active": true
             }
           ]
         },
@@ -57,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_month"
+                    "Entity": "Month"
                   }
                 },
-                "Property": "month_label"
+                "Property": "Month Name"
               }
             },
             "direction": "Ascending"
@@ -206,15 +207,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -232,6 +224,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]

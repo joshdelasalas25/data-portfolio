@@ -3,9 +3,9 @@
   "name": "revenue",
   "position": {
     "x": 20,
-    "y": 172,
+    "y": 182,
     "z": 100,
-    "height": 304,
+    "height": 294,
     "width": 610,
     "tabOrder": 100
   },
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_month"
+                      "Entity": "Month"
                     }
                   },
-                  "Property": "month_label"
+                  "Property": "Month Name"
                 }
               },
-              "queryRef": "dim_month.month_label",
-              "nativeQueryRef": "month_label"
+              "queryRef": "Month.Month Name",
+              "nativeQueryRef": "Month Name",
+              "active": true
             }
           ]
         },
@@ -72,10 +73,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_month"
+                    "Entity": "Month"
                   }
                 },
-                "Property": "month_label"
+                "Property": "Month Name"
               }
             },
             "direction": "Ascending"
@@ -225,27 +226,24 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "metadata": "_Measures.Revenue"
-          },
           "properties": {
             "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0866FF'"
+                      "Value": "'#1877F2'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Revenue"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Ad Spend"
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -258,6 +256,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Ad Spend"
           }
         }
       ]

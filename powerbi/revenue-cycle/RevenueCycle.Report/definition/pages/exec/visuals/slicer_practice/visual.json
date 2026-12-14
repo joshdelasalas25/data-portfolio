@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_practice",
   "position": {
-    "x": 980,
-    "y": 4,
-    "z": 2,
-    "height": 56,
-    "width": 140,
+    "x": 24,
+    "y": 182,
+    "z": 3003,
+    "height": 80,
+    "width": 168,
     "tabOrder": 2
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_practice"
+                      "Entity": "Practice"
                     }
                   },
-                  "Property": "practice_name"
+                  "Property": "Practice"
                 }
               },
-              "queryRef": "dim_practice.practice_name",
-              "nativeQueryRef": "practice_name",
+              "queryRef": "Practice.Practice",
+              "nativeQueryRef": "Practice",
               "active": true
             }
           ]
@@ -61,7 +61,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -90,7 +90,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AEB9CA'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -118,13 +118,25 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }
               }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -203,5 +215,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9ef66f82b3ff5b30e370",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Practice"
+              }
+            },
+            "Property": "Practice"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

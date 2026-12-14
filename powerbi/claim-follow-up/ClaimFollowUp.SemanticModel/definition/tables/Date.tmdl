@@ -1,0 +1,65 @@
+table Date
+	lineageTag: c27c0da4-b571-eb3c-b65d-3f751c64103b
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 387c9dc7-e263-0452-7394-f5e93d648ab6
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 954d5932-6e02-1df8-19fb-e182691415ea
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quarter
+		dataType: string
+		lineageTag: 705a6eda-1535-42ae-6ff7-d8486dbc1c38
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 184b56e8-ff10-5050-9eda-bb2f82ffc5d7
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_weekday
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e52458a9-0ec7-39b9-e17d-e13f5a752912
+		summarizeBy: none
+		sourceColumn: is_weekday
+
+	column Month = FORMAT ( [month_start], "MMM" ) & " '" & FORMAT ( [month_start], "yy" )
+		dataType: string
+		lineageTag: 43b2fb2c-9d53-cd15-aa1d-4730726647ef
+		summarizeBy: none
+		sortByColumn: month_start
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Data = Table.TransformColumnTypes(Blanks, {{"date_key", type date}, {"month_start", type date}, {"quarter_label", type text}, {"week_start", type date}, {"is_weekday", Int64.Type}}, "en-US"),
+				    Result = Table.SelectColumns(Data, {"date_key", "month_start", "quarter_label", "week_start", "is_weekday"})
+				in
+				    Result
+

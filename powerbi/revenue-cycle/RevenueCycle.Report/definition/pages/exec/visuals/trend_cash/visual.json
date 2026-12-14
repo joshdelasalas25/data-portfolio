@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "trend_cash",
   "position": {
-    "x": 20,
-    "y": 190,
+    "x": 214,
+    "y": 128,
     "z": 20,
-    "height": 282,
-    "width": 612,
+    "height": 272,
+    "width": 520,
     "tabOrder": 20
   },
   "visual": {
@@ -20,15 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "Date"
                     }
                   },
                   "Property": "month_start"
                 }
               },
-              "queryRef": "dim_date.month_start",
+              "queryRef": "Date.month_start",
               "nativeQueryRef": "month_start",
-              "active": true
+              "active": true,
+              "displayName": "Month"
             }
           ]
         },
@@ -75,7 +76,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A3ADBC'"
+                      "Value": "'#9DB7BC'"
                     }
                   }
                 }
@@ -93,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F6FD0'"
+                      "Value": "'#0F8B8D'"
                     }
                   }
                 }
@@ -120,7 +121,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -158,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -224,7 +225,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#E3F1F3'"
                     }
                   }
                 }
@@ -242,7 +243,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -288,7 +289,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
                 }

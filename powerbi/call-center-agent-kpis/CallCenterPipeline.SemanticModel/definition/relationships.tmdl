@@ -1,32 +1,32 @@
 relationship fct_calls__agent_id
-	fromColumn: fct_calls.agent_id
-	toColumn: dim_agents.agent_id
+	fromColumn: Calls.agent_id
+	toColumn: Agents.agent_id
 
 relationship fct_meetings__agent_id
-	fromColumn: fct_meetings.agent_id
-	toColumn: dim_agents.agent_id
+	fromColumn: Meetings.agent_id
+	toColumn: Agents.agent_id
 
 relationship agent_daily__agent_id
-	fromColumn: agent_daily.agent_id
-	toColumn: dim_agents.agent_id
+	fromColumn: 'Agent Daily'.agent_id
+	toColumn: Agents.agent_id
 
 relationship fct_calls__call_date
-	fromColumn: fct_calls.call_date
-	toColumn: dim_date.work_date
+	fromColumn: Calls.call_date
+	toColumn: Date.work_date
 
 relationship fct_meetings__set_date
-	fromColumn: fct_meetings.set_date
-	toColumn: dim_date.work_date
+	fromColumn: Meetings.set_date
+	toColumn: Date.work_date
 
 relationship agent_daily__work_date
-	fromColumn: agent_daily.work_date
-	toColumn: dim_date.work_date
+	fromColumn: 'Agent Daily'.work_date
+	toColumn: Date.work_date
 
 relationship fct_calls__source
-	fromColumn: fct_calls.source
-	toColumn: dim_source.source
+	fromColumn: Calls.source
+	toColumn: 'Lead Source'.'Lead Source'
 
 relationship fct_meetings__source
-	fromColumn: fct_meetings.source
-	toColumn: dim_source.source
+	fromColumn: Meetings.source
+	toColumn: 'Lead Source'.'Lead Source'
 

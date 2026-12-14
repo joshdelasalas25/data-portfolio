@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 907.34437985415957,
+            "y": 268.40854529072874
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "6ad30f82-98d6-a8aa-3394-b3d05ca16002",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 156.288915105476,
+            "y": 486.81709058145748
+          },
+          "nodeIndex": "Ad Sets by Month",
+          "nodeLineageTag": "3f7b3c8c-a203-21a5-0759-97e420b76987",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1191.3443798541596,
+            "y": 294.40854529072874
+          },
+          "nodeIndex": "AI Provider Costs",
+          "nodeLineageTag": "452ebe41-a063-1735-ac9c-83ace3fcfb32",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 279.0704944892708
+          },
+          "nodeIndex": "Campaign Segment",
+          "nodeLineageTag": "c736865f-8a7a-6744-51b7-c15c8f78d9fa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1475.3443798541596,
+            "y": 306.40854529072874
+          },
+          "nodeIndex": "Cohort Retention",
+          "nodeLineageTag": "2e2633cb-622c-faee-3e71-9c7859bf56af",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 421.2022015536802,
+            "y": 304.03767725036255
+          },
+          "nodeIndex": "Month",
+          "nodeLineageTag": "a300a5c7-a85d-4792-b39a-a7a390592c4f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 673.34437985415957,
+            "y": 484.282510400176
+          },
+          "nodeIndex": "Monthly KPIs",
+          "nodeLineageTag": "2b2859e6-8583-8956-c8f9-fe852cec8f52",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 421.01265336899189,
+            "y": -50
+          },
+          "nodeIndex": "Users",
+          "nodeLineageTag": "7a7332dc-d5ba-213f-045d-f600975d8206",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

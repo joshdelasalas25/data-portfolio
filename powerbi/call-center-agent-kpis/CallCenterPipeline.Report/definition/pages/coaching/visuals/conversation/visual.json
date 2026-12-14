@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_agents"
+                      "Entity": "Agents"
                     }
                   },
-                  "Property": "agent_name"
+                  "Property": "Agent"
                 }
               },
-              "queryRef": "dim_agents.agent_name",
-              "nativeQueryRef": "agent_name"
+              "queryRef": "Agents.Agent",
+              "nativeQueryRef": "Agent",
+              "active": true
             }
           ]
         },
@@ -78,7 +79,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -109,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -161,7 +162,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -206,15 +207,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -232,6 +224,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -292,7 +293,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

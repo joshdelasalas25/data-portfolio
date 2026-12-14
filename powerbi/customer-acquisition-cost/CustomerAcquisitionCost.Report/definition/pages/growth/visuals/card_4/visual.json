@@ -3,10 +3,10 @@
   "name": "card_4",
   "position": {
     "x": 852,
-    "y": 76,
-    "z": 80,
-    "height": 84,
-    "width": 198,
+    "y": 72,
+    "z": 104,
+    "height": 86,
+    "width": 195,
     "tabOrder": 80
   },
   "visual": {
@@ -126,6 +126,50 @@
               "expr": {
                 "Literal": {
                   "Value": "'Cost of every generation, free and paying users'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

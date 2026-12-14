@@ -1,48 +1,48 @@
 {
   "name": "Call Center Pipeline",
   "dataColors": [
-    "#D9A93E",
-    "#5E7CA8",
+    "#E3B341",
+    "#7C7C88",
     "#EF6F5E",
-    "#9FB3D1",
+    "#C8C8CF",
     "#8A6C2E",
-    "#8E9BB4",
-    "#3E5A86",
-    "#E9EEF6"
+    "#9A9AA3",
+    "#4A4A52",
+    "#F4F4F5"
   ],
-  "foreground": "#E9EEF6",
-  "foregroundNeutralSecondary": "#8E9BB4",
-  "foregroundNeutralTertiary": "#5D6A82",
-  "background": "#111E36",
-  "backgroundLight": "#0A1428",
-  "backgroundNeutral": "#22324F",
-  "tableAccent": "#D9A93E",
-  "good": "#D9A93E",
-  "neutral": "#8E9BB4",
+  "foreground": "#F4F4F5",
+  "foregroundNeutralSecondary": "#9A9AA3",
+  "foregroundNeutralTertiary": "#6A6A74",
+  "background": "#161618",
+  "backgroundLight": "#0B0B0D",
+  "backgroundNeutral": "#2A2A30",
+  "tableAccent": "#E3B341",
+  "good": "#E3B341",
+  "neutral": "#9A9AA3",
   "bad": "#EF6F5E",
-  "maximum": "#D9A93E",
-  "center": "#22324F",
-  "minimum": "#111E36",
+  "maximum": "#E3B341",
+  "center": "#2A2A30",
+  "minimum": "#161618",
   "textClasses": {
     "callout": {
-      "fontSize": 24,
+      "color": "#F4F4F5",
       "fontFace": "Segoe UI Semibold",
-      "color": "#E9EEF6"
+      "fontSize": 24
     },
     "title": {
-      "fontSize": 12,
+      "color": "#F4F4F5",
       "fontFace": "Segoe UI Semibold",
-      "color": "#E9EEF6"
+      "fontSize": 12
     },
     "header": {
-      "fontSize": 11,
+      "color": "#F4F4F5",
       "fontFace": "Segoe UI Semibold",
-      "color": "#E9EEF6"
+      "fontSize": 11
     },
     "label": {
-      "fontSize": 10,
+      "color": "#9A9AA3",
       "fontFace": "Segoe UI",
-      "color": "#8E9BB4"
+      "fontSize": 10
     }
   },
   "visualStyles": {
@@ -50,17 +50,17 @@
       "*": {
         "title": [
           {
-            "show": true,
+            "titleWrap": true,
             "alignment": "left",
-            "titleWrap": true
+            "show": true
           }
         ],
         "border": [
           {
-            "radius": 8,
+            "radius": 12,
             "color": {
               "solid": {
-                "color": "#22324F"
+                "color": "#2A2A30"
               }
             },
             "show": true
@@ -68,15 +68,54 @@
         ],
         "background": [
           {
-            "show": true,
             "color": {
               "solid": {
-                "color": "#111E36"
+                "color": "#161618"
               }
             },
-            "transparency": 0
+            "transparency": 0,
+            "show": true
           }
         ],
+        "dropShadow": [
+          {
+            "show": true,
+            "position": "Outer",
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "shadowSpread": 0,
+            "transparency": 55,
+            "preset": "Custom",
+            "shadowBlur": 18,
+            "angle": 90,
+            "shadowDistance": 6
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "pageNavigator": {
+      "*": {
         "dropShadow": [
           {
             "show": false
@@ -91,7 +130,7 @@
             "transparency": 0,
             "color": {
               "solid": {
-                "color": "#0A1428"
+                "color": "#0B0B0D"
               }
             }
           }
@@ -101,7 +140,7 @@
             "transparency": 0,
             "color": {
               "solid": {
-                "color": "#0A1428"
+                "color": "#0B0B0D"
               }
             }
           }

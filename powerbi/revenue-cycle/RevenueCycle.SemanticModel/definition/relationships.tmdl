@@ -1,119 +1,119 @@
 relationship fct_transactions__post_date
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_transactions.post_date
-	toColumn: dim_date.date
+	fromColumn: Transactions.post_date
+	toColumn: Date.Date
 
 relationship fct_transactions__service_date
 	isActive: false
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_transactions.service_date
-	toColumn: dim_date.date
+	fromColumn: Transactions.service_date
+	toColumn: Date.Date
 
 relationship fct_transactions__svc_cntr_code
-	fromColumn: fct_transactions.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: Transactions.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_transactions__provider_id
-	fromColumn: fct_transactions.provider_id
-	toColumn: dim_provider.provider_id
+	fromColumn: Transactions.provider_id
+	toColumn: Provider.provider_id
 
 relationship fct_transactions__plan_code
-	fromColumn: fct_transactions.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: Transactions.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_transactions__procedure_code
-	fromColumn: fct_transactions.procedure_code
-	toColumn: dim_procedure.procedure_code
+	fromColumn: Transactions.procedure_code
+	toColumn: Procedure.'Procedure Code'
 
 relationship fct_transactions__gl_acct_tag
-	fromColumn: fct_transactions.gl_acct_tag
-	toColumn: dim_adjustment_type.gl_acct_tag
+	fromColumn: Transactions.gl_acct_tag
+	toColumn: 'Adjustment Type'.gl_acct_tag
 
 relationship fct_charges__charge_post_date
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_charges.charge_post_date
-	toColumn: dim_date.date
+	fromColumn: 'Charge Lines'.'Charge Post Date'
+	toColumn: Date.Date
 
 relationship fct_charges__service_date
 	isActive: false
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_charges.service_date
-	toColumn: dim_date.date
+	fromColumn: 'Charge Lines'.'Service Date'
+	toColumn: Date.Date
 
 relationship fct_charges__decision_date
 	isActive: false
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_charges.decision_date
-	toColumn: dim_date.date
+	fromColumn: 'Charge Lines'.decision_date
+	toColumn: Date.Date
 
 relationship fct_charges__svc_cntr_code
-	fromColumn: fct_charges.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: 'Charge Lines'.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_charges__provider_id
-	fromColumn: fct_charges.provider_id
-	toColumn: dim_provider.provider_id
+	fromColumn: 'Charge Lines'.provider_id
+	toColumn: Provider.provider_id
 
 relationship fct_charges__plan_code
-	fromColumn: fct_charges.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: 'Charge Lines'.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_charges__procedure_code
-	fromColumn: fct_charges.procedure_code
-	toColumn: dim_procedure.procedure_code
+	fromColumn: 'Charge Lines'.procedure_code
+	toColumn: Procedure.'Procedure Code'
 
 relationship fct_ar_snapshot__month_end
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_ar_snapshot.month_end
-	toColumn: dim_date.date
+	fromColumn: 'AR Snapshot'.month_end
+	toColumn: Date.Date
 
 relationship fct_ar_snapshot__svc_cntr_code
-	fromColumn: fct_ar_snapshot.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: 'AR Snapshot'.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_ar_snapshot__provider_id
-	fromColumn: fct_ar_snapshot.provider_id
-	toColumn: dim_provider.provider_id
+	fromColumn: 'AR Snapshot'.provider_id
+	toColumn: Provider.provider_id
 
 relationship fct_ar_snapshot__plan_code
-	fromColumn: fct_ar_snapshot.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: 'AR Snapshot'.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_ar_snapshot__procedure_code
-	fromColumn: fct_ar_snapshot.procedure_code
-	toColumn: dim_procedure.procedure_code
+	fromColumn: 'AR Snapshot'.procedure_code
+	toColumn: Procedure.'Procedure Code'
 
 relationship fct_denials__denial_date
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_denials.denial_date
-	toColumn: dim_date.date
+	fromColumn: Denials.'Denial Date'
+	toColumn: Date.Date
 
 relationship fct_denials__svc_cntr_code
-	fromColumn: fct_denials.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: Denials.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_denials__provider_id
-	fromColumn: fct_denials.provider_id
-	toColumn: dim_provider.provider_id
+	fromColumn: Denials.provider_id
+	toColumn: Provider.provider_id
 
 relationship fct_denials__plan_code
-	fromColumn: fct_denials.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: Denials.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_denials__procedure_code
-	fromColumn: fct_denials.procedure_code
-	toColumn: dim_procedure.procedure_code
+	fromColumn: Denials.procedure_code
+	toColumn: Procedure.'Procedure Code'
 
 relationship kpi_monthly__month_end
 	joinOnDateBehavior: datePartOnly
-	fromColumn: kpi_monthly.month_end
-	toColumn: dim_date.date
+	fromColumn: 'Monthly KPIs'.month_end
+	toColumn: Date.Date
 
 relationship kpi_monthly__practice_code
-	fromColumn: kpi_monthly.practice_code
-	toColumn: dim_practice.practice_code
+	fromColumn: 'Monthly KPIs'.practice_code
+	toColumn: Practice.practice_code
 
 relationship dim_service_center__practice_code
-	fromColumn: dim_service_center.practice_code
-	toColumn: dim_practice.practice_code
+	fromColumn: 'Service Center'.practice_code
+	toColumn: Practice.practice_code
 

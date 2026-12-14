@@ -1,11 +1,11 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CustomerAcquisitionCost"
+  },
   "config": {
     "version": "2.0",
     "logicalId": "8e61ecb5-b29f-0c95-5e95-6a1fefdad845"
-  },
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
-  "metadata": {
-    "displayName": "CustomerAcquisitionCost",
-    "type": "Report"
   }
 }

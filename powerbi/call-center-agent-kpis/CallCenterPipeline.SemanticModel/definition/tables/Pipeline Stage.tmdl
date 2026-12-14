@@ -1,0 +1,22 @@
+table 'Pipeline Stage'
+	lineageTag: 5d8d9248-5223-931d-75e2-f903b7bb35df
+
+	column stage_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: f9e08278-7273-bd5b-26f4-b4d6247618f7
+		summarizeBy: none
+		sourceColumn: stage_order
+
+	column Stage
+		dataType: string
+		lineageTag: ae50b33b-998b-c83c-7879-fdfa586746fb
+		summarizeBy: none
+		sourceColumn: stage
+		sortByColumn: stage_order
+
+	partition 'Pipeline Stage' = m
+		mode: import
+		source = #table(type table [stage_order = Int64.Type, stage = text], {{1, "Dialed"}, {2, "Picked up"}, {3, "Conversation"}, {4, "Open"}, {5, "Meeting set"}, {6, "Meeting held"}, {7, "Won"}})
+

@@ -4,8 +4,8 @@
   "position": {
     "x": 830,
     "y": 4,
-    "z": 30,
-    "height": 56,
+    "z": 310,
+    "height": 60,
     "width": 140,
     "tabOrder": 30
   },
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_practice"
+                      "Entity": "Practice"
                     }
                   },
-                  "Property": "practice_name"
+                  "Property": "Practice"
                 }
               },
-              "queryRef": "dim_practice.practice_name",
-              "nativeQueryRef": "practice_name"
+              "queryRef": "Practice.Practice",
+              "nativeQueryRef": "Practice",
+              "active": true
             }
           ]
         }
@@ -75,16 +76,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AEB9CA'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             },
@@ -108,30 +102,23 @@
       "items": [
         {
           "properties": {
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F3A40'"
                     }
                   }
                 }

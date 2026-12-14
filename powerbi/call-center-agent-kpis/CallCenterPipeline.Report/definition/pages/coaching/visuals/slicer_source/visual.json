@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_source",
   "position": {
-    "x": 1130,
+    "x": 1090,
     "y": 4,
-    "z": 50,
-    "height": 56,
-    "width": 140,
+    "z": 320,
+    "height": 60,
+    "width": 170,
     "tabOrder": 50
   },
   "visual": {
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_source"
+                      "Entity": "Lead Source"
                     }
                   },
-                  "Property": "source"
+                  "Property": "Lead Source"
                 }
               },
-              "queryRef": "dim_source.source",
-              "nativeQueryRef": "source"
+              "queryRef": "Lead Source.Lead Source",
+              "nativeQueryRef": "Lead Source",
+              "active": true
             }
           ]
         }
@@ -75,16 +76,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             },
@@ -113,16 +107,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
                 }
               }
             },
@@ -131,7 +118,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

@@ -3,9 +3,9 @@
   "name": "retention",
   "position": {
     "x": 640,
-    "y": 172,
+    "y": 182,
     "z": 110,
-    "height": 304,
+    "height": 294,
     "width": 620,
     "tabOrder": 110
   },
@@ -13,6 +13,46 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cohort Retention"
+                    }
+                  },
+                  "Property": "Months Since Start"
+                }
+              },
+              "queryRef": "Cohort Retention.Months Since Start",
+              "nativeQueryRef": "Months Since Start",
+              "active": true,
+              "displayName": "Months since start"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cohort Retention"
+                    }
+                  },
+                  "Property": "Cohort"
+                }
+              },
+              "queryRef": "Cohort Retention.Cohort",
+              "nativeQueryRef": "Cohort",
+              "active": true,
+              "displayName": "Started"
+            }
+          ]
+        },
         "Values": {
           "projections": [
             {
@@ -28,44 +68,6 @@
               },
               "queryRef": "_Measures.Retention",
               "nativeQueryRef": "Retention"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "cohort_retention"
-                    }
-                  },
-                  "Property": "months_since_start"
-                }
-              },
-              "queryRef": "cohort_retention.months_since_start",
-              "nativeQueryRef": "months_since_start",
-              "displayName": "Months since start"
-            }
-          ]
-        },
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "cohort_retention"
-                    }
-                  },
-                  "Property": "cohort_label"
-                }
-              },
-              "queryRef": "cohort_retention.cohort_label",
-              "nativeQueryRef": "cohort_label",
-              "displayName": "Started"
             }
           ]
         }
@@ -129,16 +131,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Retention",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "backColor": {
               "solid": {
@@ -156,6 +148,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Retention"
           }
         }
       ],
@@ -431,23 +433,32 @@
   "filterConfig": {
     "filters": [
       {
+        "name": "from_month_1",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "cohort_retention"
+                "Entity": "Cohort Retention"
               }
             },
-            "Property": "months_since_start"
+            "Property": "Months Since Start"
           }
         },
-        "name": "from_month_1",
         "type": "Advanced",
         "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "Cohort Retention",
+              "Type": 0
+            }
+          ],
           "Where": [
             {
               "Condition": {
                 "Comparison": {
+                  "ComparisonKind": 2,
                   "Left": {
                     "Column": {
                       "Expression": {
@@ -455,27 +466,18 @@
                           "Source": "f"
                         }
                       },
-                      "Property": "months_since_start"
+                      "Property": "Months Since Start"
                     }
                   },
                   "Right": {
                     "Literal": {
                       "Value": "1L"
                     }
-                  },
-                  "ComparisonKind": 2
+                  }
                 }
               }
             }
-          ],
-          "From": [
-            {
-              "Name": "f",
-              "Entity": "cohort_retention",
-              "Type": 0
-            }
-          ],
-          "Version": 2
+          ]
         }
       }
     ]

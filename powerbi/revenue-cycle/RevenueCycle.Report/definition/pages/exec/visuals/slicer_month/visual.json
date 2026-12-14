@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicer_month",
   "position": {
-    "x": 830,
-    "y": 4,
-    "z": 2,
+    "x": 24,
+    "y": 106,
+    "z": 3002,
     "height": 56,
-    "width": 140,
+    "width": 168,
     "tabOrder": 2
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "year_month"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "dim_date.year_month",
-              "nativeQueryRef": "year_month",
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month",
               "active": true
             }
           ]
@@ -44,7 +44,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_date",
+                    "Entity": "Date",
                     "Type": 0
                   }
                 ],
@@ -60,7 +60,7 @@
                                   "Source": "d"
                                 }
                               },
-                              "Property": "year_month"
+                              "Property": "Year Month"
                             }
                           }
                         ],
@@ -137,7 +137,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AEB9CA'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }
@@ -165,9 +165,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#12313A'"
                     }
                   }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

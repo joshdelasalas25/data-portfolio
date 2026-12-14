@@ -3,9 +3,9 @@
   "name": "spend",
   "position": {
     "x": 20,
-    "y": 172,
+    "y": 182,
     "z": 110,
-    "height": 232,
+    "height": 222,
     "width": 610,
     "tabOrder": 110
   },
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_segment"
+                      "Entity": "Campaign Segment"
                     }
                   },
-                  "Property": "segment"
+                  "Property": "Segment"
                 }
               },
-              "queryRef": "dim_segment.segment",
-              "nativeQueryRef": "segment"
+              "queryRef": "Campaign Segment.Segment",
+              "nativeQueryRef": "Segment",
+              "active": true
             }
           ]
         },
@@ -206,15 +207,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -232,6 +224,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]

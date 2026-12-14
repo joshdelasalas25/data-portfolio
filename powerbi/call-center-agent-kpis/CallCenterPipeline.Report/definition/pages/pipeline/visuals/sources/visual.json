@@ -13,6 +13,46 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pipeline Stage"
+                    }
+                  },
+                  "Property": "Stage"
+                }
+              },
+              "queryRef": "Pipeline Stage.Stage",
+              "nativeQueryRef": "Stage",
+              "active": true,
+              "displayName": "Stage"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lead Source"
+                    }
+                  },
+                  "Property": "Lead Source"
+                }
+              },
+              "queryRef": "Lead Source.Lead Source",
+              "nativeQueryRef": "Lead Source",
+              "active": true,
+              "displayName": "Lead source"
+            }
+          ]
+        },
         "Values": {
           "projections": [
             {
@@ -31,44 +71,6 @@
               "displayName": "Reached"
             }
           ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "pipeline_stage"
-                    }
-                  },
-                  "Property": "stage"
-                }
-              },
-              "queryRef": "pipeline_stage.stage",
-              "nativeQueryRef": "stage",
-              "displayName": "Stage"
-            }
-          ]
-        },
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_source"
-                    }
-                  },
-                  "Property": "source"
-                }
-              },
-              "queryRef": "dim_source.source",
-              "nativeQueryRef": "source",
-              "displayName": "Lead source"
-            }
-          ]
         }
       }
     },
@@ -81,7 +83,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -92,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -103,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -114,7 +116,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -130,16 +132,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Stage Share of Dialed",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "backColor": {
               "solid": {
@@ -157,19 +149,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "_Measures.Stage Share of Dialed",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "_Measures.Stage Share of Dialed"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -187,6 +179,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Stage Share of Dialed"
           }
         }
       ],
@@ -198,7 +200,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -223,7 +225,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -234,7 +236,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E4166'"
+                      "Value": "'#3A3A42'"
                     }
                   }
                 }
@@ -265,7 +267,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -283,7 +285,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -300,7 +302,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -325,7 +327,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9A93E'"
+                      "Value": "'#E3B341'"
                     }
                   }
                 }
@@ -342,7 +344,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -353,7 +355,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111E36'"
+                      "Value": "'#161618'"
                     }
                   }
                 }
@@ -385,7 +387,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22324F'"
+                      "Value": "'#2A2A30'"
                     }
                   }
                 }
@@ -465,7 +467,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

@@ -3,10 +3,10 @@
   "name": "card_4",
   "position": {
     "x": 852,
-    "y": 76,
-    "z": 90,
-    "height": 84,
-    "width": 198,
+    "y": 72,
+    "z": 104,
+    "height": 86,
+    "width": 195,
     "tabOrder": 90
   },
   "visual": {
@@ -119,6 +119,50 @@
               "expr": {
                 "Literal": {
                   "Value": "'Lifetime value over cost to win a customer'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

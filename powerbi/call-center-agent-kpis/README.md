@@ -64,25 +64,27 @@ The manager needs answers to three questions each week:
 
 ```mermaid
 erDiagram
-    dim_agents ||--o{ fct_calls : "agent"
-    dim_agents ||--o{ fct_meetings : "agent"
-    dim_agents ||--o{ agent_daily : "agent"
-    dim_date ||--o{ fct_calls : "call date"
-    dim_date ||--o{ fct_meetings : "booking date"
-    dim_date ||--o{ agent_daily : "work date"
-    dim_source ||--o{ fct_calls : "lead source"
-    dim_source ||--o{ fct_meetings : "lead source"
+    Agents ||--o{ Calls : "agent"
+    Agents ||--o{ Meetings : "agent"
+    Agents ||--o{ AgentDaily["Agent Daily"] : "agent"
+    Date ||--o{ Calls : "call date"
+    Date ||--o{ Meetings : "booking date"
+    Date ||--o{ AgentDaily : "work date"
+    LeadSource["Lead Source"] ||--o{ Calls : "lead source"
+    LeadSource ||--o{ Meetings : "lead source"
 ```
 
-`fct_calls` has one row per dial with its pipeline flags and stage. `fct_meetings` has one row per booked meeting with its status and the lead's outcome in the CRM. `agent_daily` has one row per agent and day with logged time, for dials an hour. `dim_date` and `dim_source` are built in Power Query from the fact files. `pipeline_stage` is a seven-row table typed in M that gives the funnel its stages in order; it has no relationships, and a `SWITCH` measure returns the right count for each stage.
+`Calls` has one row per dial with its pipeline flags and stage. `Meetings` has one row per booked meeting with its status and the lead's outcome in the CRM. `Agent Daily` has one row per agent and day with logged time, for dials an hour. `Date` and `Lead Source` are built in Power Query from the fact files. `Pipeline Stage` is a seven-row table typed in M that gives the funnel its stages in order; it has no relationships, and a `SWITCH` measure returns the right count for each stage.
+
+Tables and columns carry the names a report user would say, such as `Calls` and `Agent`. The CSV exports keep their warehouse names, and the model maps each column to its source. Keys, flags and raw amounts that have a measure are hidden, so the field list offers the measure.
 
 Leads are counted once at each stage they reached, whatever the number of calls:
 
 ```dax
-Leads in Conversation = CALCULATE ( [Leads Dialed], fct_calls[is_conversation] = TRUE () )
+Leads in Conversation = CALCULATE ( [Leads Dialed], Calls[is_conversation] = TRUE () )
 
 Leads at Stage =
-SWITCH ( SELECTEDVALUE ( pipeline_stage[stage_order] ),
+SWITCH ( SELECTEDVALUE ( 'Pipeline Stage'[stage_order] ),
     1, [Leads Dialed], 2, [Leads Picked Up], 3, [Leads in Conversation], 4, [Leads Open],
     5, [Leads Meeting Set], 6, [Leads Meeting Held], 7, [Leads Won] )
 ```
@@ -97,12 +99,36 @@ VAR Steps = UNION (
     ...
     ROW ( "Step", "Win", "R", DIVIDE ( [Win Rate], [Median Win Rate] ) ) )
 VAR Weakest = TOPN ( 1, FILTER ( Steps, [R] < 1 / 1.3 ), [R], ASC )
-RETURN IF ( HASONEVALUE ( dim_agents[agent_id] ), MAXX ( Weakest, [Step] ) )
+RETURN IF ( HASONEVALUE ( Agents[agent_id] ), MAXX ( Weakest, [Step] ) )
 ```
+
+## Technique: benchmarking each agent against the floor
+
+Each report in this portfolio shows one technique in depth. This one shows benchmarking. A rate on its own says little: a 74% pickup rate could be strong or weak. Every agent rate in this report is read against the floor median for the same step, under the same filters.
+
+```dax
+Median Conversation Rate = MEDIANX ( ALL ( Agents ), [Conversation Rate] )
+```
+
+`ALL ( Agents )` removes the agent filter only. On any agent's row the measure returns the middle agent's rate, and the team, lead source and date filters still apply, so the benchmark moves with the page. The median keeps one extreme agent from pulling the benchmark the way an average would.
+
+Six of these medians, one per pipeline step, feed three parts of the report:
+
+- **The weak step.** `Weak Step` above divides each of an agent's rates by its median and names the step furthest below the flag line.
+- **The colors.** Color rules are measures too. A bar or cell turns coral only when the agent's rate is below 77% of the median (`1 / 1.3`):
+
+  ```dax
+  Color Conversation Bar =
+  IF ( DIVIDE ( [Conversation Rate], [Median Conversation Rate] ) < 1 / 1.3, "#EF6F5E", "#D9A93E" )
+  ```
+
+- **The titles.** "Kevin Walsh turns 48% of pickups into a conversation; median 78%" quotes the same median.
+
+The table, the colors and the titles all use the same median and the same flag line, so they always point at the same agents.
 
 ## Design choices
 
-- **Dark navy and gold.** Calling floors put dashboards on wall screens, and a dark canvas reads well from across the room. Gold carries the pipeline and coral marks a leak: the biggest drop in the funnel, the no-show line, flagged agents and flagged cells. Nothing else is colored.
+- **Black and gold.** Calling floors put dashboards on wall screens, and a dark canvas reads well from across the room. Gold carries the pipeline and coral marks a leak: the biggest drop in the funnel, the no-show line, flagged agents and flagged cells. Nothing else is colored.
 - **A chart for each question.** A funnel for where leads drop, a heatmap for how far each source gets (deeper gold for more of the dialed leads still in), a combo chart for meeting volume against the no-show rate, a scatter for booking against winning, and ranked bars for the conversation gap. The detail table is the last page, for the manager who wants every number.
 - **Written for the person reading it.** Labels use the words agents use on the floor ("picked up", "open to more", "showed up"), and each title leads with the number that matters.
 - **The median is the floor's, whatever is filtered.** Picking a team keeps the comparison against the whole floor, so a team lead sees their agents against the whole floor.

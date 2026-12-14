@@ -13,6 +13,43 @@
     "visualType": "barChart",
     "query": {
       "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Staff"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "Staff.Name",
+              "nativeQueryRef": "Name",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Collection Activity"
+                    }
+                  },
+                  "Property": "Activity Type"
+                }
+              },
+              "queryRef": "Collection Activity.Activity Type",
+              "nativeQueryRef": "Activity Type"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -28,42 +65,6 @@
               },
               "queryRef": "_Measures.Guarantor Activities",
               "nativeQueryRef": "Guarantor Activities"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_user"
-                    }
-                  },
-                  "Property": "user_name"
-                }
-              },
-              "queryRef": "dim_user.user_name",
-              "nativeQueryRef": "user_name"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_guarantor_activity"
-                    }
-                  },
-                  "Property": "activity_type"
-                }
-              },
-              "queryRef": "fct_guarantor_activity.activity_type",
-              "nativeQueryRef": "activity_type"
             }
           ]
         }
@@ -96,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -127,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -138,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#123E44'"
                     }
                   }
                 }
@@ -176,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -263,7 +264,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }

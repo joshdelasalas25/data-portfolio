@@ -1,4 +1,4 @@
-# Claim follow-up and collections dashboard in Power BI
+# Collections dashboard in Power BI
 
 A two-page Power BI report that shows a billing team's manager which claims in the follow-up queue need work now, which billers turn their work into cash, and which collectors get patient balances paid.
 
@@ -28,9 +28,9 @@ The manager needs answers to three questions each week:
 
 **Put volume and cash side by side.** Each biller row shows actions a day next to cash a day. A leaderboard of either one alone misleads; together they show who is busy and who is effective.
 
-**Turn the queue into a work list.** The SQL pipeline flags two kinds of stuck claims: claims whose reason code needs a rebill or appeal but that only ever got notes, and claims whose snooze date passed more than a week ago, which no biller's list shows any more. The bottom of page 1 lists them by balance with the last person who touched each one, so the manager can hand them out in the weekly meeting.
+**Turn the queue into a work list.** The SQL pipeline flags two kinds of stuck claims: claims whose reason code needs a rebill or appeal but that only ever got notes, and claims whose snooze date passed more than a week ago, which no biller's list shows any more. The bottom of the Insurance page lists them by balance with the last person who touched each one, so the manager can hand them out in the weekly meeting.
 
-**Give each team its own page.** Page 1 is insurance claims and billers. Page 2 is patient balances and collectors. Practice, payer and reason filters sit in the header.
+**Give each team its own page.** The Insurance page covers claims and billers. The Patients page covers patient balances and collectors. Buttons at the top switch pages, and the filters sit at the top right.
 
 **Let the titles say the finding.** Each chart title is a DAX measure that writes the takeaway in plain words for the current filters, for example "Brianna Holt is the busiest biller (34 actions a day) but ranks last of 6 on cash recovered." Pick a practice or payer and the sentence is rewritten for it.
 
@@ -66,28 +66,30 @@ The manager needs answers to three questions each week:
 
 ```mermaid
 erDiagram
-    dim_date ||--o{ fct_claim_activity : "action date"
-    dim_user ||--o{ fct_claim_activity : "biller"
-    dim_user ||--o{ fct_claims : "last worked by"
-    dim_user ||--o{ fct_guarantor_accounts : "collector"
-    dim_payer ||--o{ fct_claims : ""
-    dim_payer ||--o{ fct_claim_activity : ""
-    dim_furc ||--o{ fct_claims : "follow-up reason"
-    dim_furc ||--o{ fct_claim_activity : ""
-    dim_service_center ||--o{ fct_claims : ""
-    dim_service_center ||--o{ fct_claim_activity : ""
-    dim_practice ||--o{ dim_service_center : ""
-    dim_practice ||--o{ fct_guarantor_accounts : ""
-    fct_guarantor_accounts ||--o{ fct_guarantor_activity : "account"
+    Date ||--o{ ClaimActivity["Claim Activity"] : "action date"
+    Staff ||--o{ ClaimActivity : "biller"
+    Staff ||--o{ Claims : "last worked by"
+    Staff ||--o{ CollectionAccounts["Collection Accounts"] : "collector"
+    Payer ||--o{ Claims : ""
+    Payer ||--o{ ClaimActivity : ""
+    FollowUpReason["Follow-up Reason"] ||--o{ Claims : "follow-up reason"
+    FollowUpReason ||--o{ ClaimActivity : ""
+    ServiceCenter["Service Center"] ||--o{ Claims : ""
+    ServiceCenter ||--o{ ClaimActivity : ""
+    Practice ||--o{ ServiceCenter : ""
+    Practice ||--o{ CollectionAccounts : ""
+    CollectionAccounts ||--o{ CollectionActivity["Collection Activity"] : "account"
 ```
 
-Each fact table keeps one grain: one row per queued claim, per biller action, per patient account and per collector activity. The claim queue is a snapshot at the export date, so `fct_claims` has no date relationship; the page's period filter (July to December 2025, the same period as the SQL scorecard) applies only to biller actions.
+Each fact table keeps one grain: one row per queued claim, per biller action, per patient account and per collector activity. The claim queue is a snapshot at the export date, so `Claims` has no date relationship; the page's period filter (July to December 2025, the same period as the SQL scorecard) applies only to biller actions.
+
+Tables and columns carry the names a report user would say, such as `Claims` and `Payer`. The CSV exports keep their warehouse names, and the model maps each column to its source. Keys, sort columns and raw amounts that have a measure are hidden, so the field list offers the measure.
 
 Cash a day divides by person-days worked, so a biller who works fewer days isn't penalized:
 
 ```dax
 Active Days =
-COUNTROWS ( SUMMARIZE ( fct_claim_activity, fct_claim_activity[user_key], fct_claim_activity[act_date] ) )
+COUNTROWS ( SUMMARIZE ( 'Claim Activity', 'Claim Activity'[user_key], 'Claim Activity'[act_date] ) )
 
 Cash per Day = DIVIDE ( [Cash After Fixes], [Active Days] )
 ```
@@ -96,25 +98,57 @@ The biller title finds the busiest biller in the current filters and ranks them 
 
 ```dax
 Title Billers =
-VAR Billers = FILTER ( ADDCOLUMNS ( VALUES ( dim_user[user_name] ),
+VAR Billers = FILTER ( ADDCOLUMNS ( VALUES ( Staff[Name] ),
         "@apd", [Actions per Day], "@cpd", [Cash per Day] ), NOT ISBLANK ( [@apd] ) )
 VAR Busiest = TOPN ( 1, Billers, [@apd], DESC )
 VAR BusiestCash = MAXX ( Busiest, [@cpd] )
 VAR CashRank = COUNTROWS ( FILTER ( Billers, [@cpd] >= BusiestCash ) )
 VAR N = COUNTROWS ( Billers )
 VAR RankText = SWITCH ( CashRank, N, "last", 1, "first", "number " & CashRank )
-RETURN MAXX ( Busiest, dim_user[user_name] ) & " is the busiest biller ("
+RETURN MAXX ( Busiest, Staff[Name] ) & " is the busiest biller ("
     & FORMAT ( MAXX ( Busiest, [@apd] ), "0" ) & " actions a day)"
     & IF ( CashRank > N / 2, " but ranks ", " and ranks " ) & RankText
     & " of " & N & " on cash recovered"
+```
+
+## Technique: titles that write the finding
+
+Each report in this portfolio shows one technique in depth. This one shows chart titles written by DAX. Each of the ten title and header measures does the comparison a reader would otherwise make by eye, writes the answer as a sentence, and rewrites it for whatever practice, payer or reason is filtered. A manager who reads only the titles still gets the week's story.
+
+Every title follows the same four steps, as in `Title Billers` above:
+
+1. **List the candidates.** `VALUES` and `ADDCOLUMNS` build a small table, such as each biller with their actions and cash a day.
+2. **Pick the one that matters.** `TOPN` finds the leader, or the largest group.
+3. **Compare it.** Rank it against the others, or set it against a total.
+4. **Write the sentence.** `FORMAT` turns the numbers into words and amounts.
+
+A shorter example names the follow-up reason with the most money waiting:
+
+```dax
+Title Reasons =
+VAR TopGroup = TOPN ( 1, VALUES ( 'Follow-up Reason'[Reason Group] ), [Open Balance], DESC )
+VAR GroupName = MAXX ( TopGroup, 'Follow-up Reason'[Reason Group] )
+VAR Plural = SWITCH ( GroupName, "Denial", "Denials", "Rejection", "Rejections", "Underpayment", "Underpayments",
+    "Pending", "Claims pending at the payer", "No response", "Claims with no payer response", GroupName )
+RETURN Plural & " hold the most: $" & FORMAT ( CALCULATE ( [Open Balance], TopGroup ) / 1000, "#,0" ) & "K in "
+    & FORMAT ( CALCULATE ( [Open Claims], TopGroup ), "#,0" ) & " claims"
+```
+
+The work list uses the same idea at row level. A calculated column on `Claims` states the action each claim needs, and the list shows it in its own column:
+
+```dax
+Work Flag =
+SWITCH ( TRUE (),
+    [Notes Only] = 1, "Needs rebill or appeal",
+    [Snooze Overdue] = 1, "Overdue follow-up" )
 ```
 
 ## Design choices
 
 - **Written for the person reading it.** Titles and labels use the words a billing director would use in a meeting ("cash recovered", "overdue for follow-up", "needs rebill or appeal") instead of system field names, and each title leads with the number that matters.
 - **Two pages, one per team.** Billers and collectors work different queues and answer to different numbers, so each gets its own cards, scorecard and work view.
-- **Color has a meaning.** Blue is the default. In the aging charts, amber marks the bucket about to cross a follow-up line and red marks balances past it. In the tables, a red tag marks the lowest cash a day and a notes share over 80%, and red text marks a collection rate under 25% and claims billed more than 60 days ago. On the work list, the action needed is tagged red for a rebill or appeal and amber for an overdue follow-up.
-- **Tables built to be scanned.** Data bars sit behind the columns the story turns on: grey for volume (actions a day, days to first contact) and blue for results (cash recovered, collection rate, balance). So the busiest biller's long grey bar sits next to a short blue one. Numbers are right-aligned under right-aligned headers, rows are split by hairlines without striping, and the total row sits under a darker rule.
+- **Color has a meaning.** On a dark canvas, teal is the default. In the aging charts, amber marks the bucket about to cross a follow-up line and coral marks balances past it. In the tables, a coral tag marks the lowest cash a day and a notes share over 80%, and coral text marks a collection rate under 25% and claims billed more than 60 days ago. On the work list, the action needed is tagged coral for a rebill or appeal and amber for an overdue follow-up.
+- **Tables built to be scanned.** Data bars sit behind the columns the story turns on: slate for volume (actions a day, days to first contact) and teal for results (cash recovered, collection rate, balance). So the busiest biller's long slate bar sits next to a short teal one. Numbers are right-aligned under right-aligned headers, rows are split by hairlines without striping, and the total row sits under a darker rule.
 - **Bucket order is set in Power Query.** Aging and contact buckets sort by an order column added at load, so charts read left to right from youngest to oldest.
 - **No scrolling on the scorecards.** Both scorecard tables show every person and the team total at 1280 by 720.
 

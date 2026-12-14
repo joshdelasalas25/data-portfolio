@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1156.4140296496705,
+            "y": 174.82619101538739
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "1eb89b70-e25d-3b39-c80c-20bf69f83d1d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 922.41402964967051,
+            "y": 73.657210595752986
+          },
+          "nodeIndex": "Agent Daily",
+          "nodeLineageTag": "c67e0837-ecad-e900-cd40-8181c4839dd0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 635.385527428423,
+            "y": -13.977410098376026
+          },
+          "nodeIndex": "Agents",
+          "nodeLineageTag": "1b83296b-a998-7914-c302-920f7cf89595",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 348.36584957117771,
+            "y": -50
+          },
+          "nodeIndex": "Calls",
+          "nodeLineageTag": "196a0777-6241-be9c-a9b4-9a8bed8c6a5a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 635.39171367154461,
+            "y": 289.24367262580324
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "63200a5f-6e09-65fd-e7fc-be47477d4b7f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 197.492811183237
+          },
+          "nodeIndex": "Lead Source",
+          "nodeLineageTag": "5f116718-e567-ed45-9214-e0684938404f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.726612400525,
+            "y": 303.65238203077467
+          },
+          "nodeIndex": "Meetings",
+          "nodeLineageTag": "d81be419-2eed-8174-5de7-899ef1320613",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1440.4140296496705,
+            "y": 260.82619101538739
+          },
+          "nodeIndex": "Pipeline Stage",
+          "nodeLineageTag": "5d8d9248-5223-931d-75e2-f903b7bb35df",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

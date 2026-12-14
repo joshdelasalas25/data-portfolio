@@ -13,25 +13,6 @@
     "visualType": "scatterChart",
     "query": {
       "queryState": {
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Win Rate"
-                }
-              },
-              "queryRef": "_Measures.Win Rate",
-              "nativeQueryRef": "Win Rate",
-              "displayName": "Win rate of held meetings"
-            }
-          ]
-        },
         "Category": {
           "projections": [
             {
@@ -39,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_agents"
+                      "Entity": "Agents"
                     }
                   },
-                  "Property": "agent_name"
+                  "Property": "Agent"
                 }
               },
-              "queryRef": "dim_agents.agent_name",
-              "nativeQueryRef": "agent_name"
+              "queryRef": "Agents.Agent",
+              "nativeQueryRef": "Agent",
+              "active": true
             }
           ]
         },
@@ -65,7 +47,27 @@
               },
               "queryRef": "_Measures.Meetings per 100 Dials",
               "nativeQueryRef": "Meetings per 100 Dials",
+              "active": true,
               "displayName": "Meetings booked per 100 dials"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Win Rate",
+              "nativeQueryRef": "Win Rate",
+              "displayName": "Win rate of held meetings"
             }
           ]
         }
@@ -80,7 +82,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1C2A45'"
+                      "Value": "'#222226'"
                     }
                   }
                 }
@@ -91,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -130,7 +132,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -147,7 +149,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1C2A45'"
+                      "Value": "'#222226'"
                     }
                   }
                 }
@@ -158,7 +160,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -190,7 +192,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8E9BB4'"
+                      "Value": "'#9A9AA3'"
                     }
                   }
                 }
@@ -207,7 +209,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }
@@ -258,15 +260,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -284,6 +277,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ]
@@ -344,7 +346,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E9EEF6'"
+                      "Value": "'#F4F4F5'"
                     }
                   }
                 }

@@ -3,3 +3,4 @@ expression DataFolder = "\\Mac\Home\data-portfolio\powerbi\claim-follow-up\data"
 	lineageTag: 4276c93c-ec11-df3a-7adb-7584882235fd
 
 	annotation PBI_ResultType = Text
+

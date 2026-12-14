@@ -6,17 +6,18 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolder","dim_agents","dim_date","dim_source","pipeline_stage","fct_calls","fct_meetings","agent_daily","_Measures"]
+annotation PBI_QueryOrder = ["DataFolder","Agents","Date","Lead Source","Pipeline Stage","Calls","Meetings","Agent Daily","_Measures"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table dim_agents
-ref table dim_date
-ref table dim_source
-ref table pipeline_stage
-ref table fct_calls
-ref table fct_meetings
-ref table agent_daily
+ref table Agents
+ref table Date
+ref table 'Lead Source'
+ref table 'Pipeline Stage'
+ref table Calls
+ref table Meetings
+ref table 'Agent Daily'
 ref table _Measures
+

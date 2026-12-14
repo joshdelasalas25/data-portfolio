@@ -1,7 +1,7 @@
 {
   "name": "Customer Acquisition Cost",
   "dataColors": [
-    "#0866FF",
+    "#1877F2",
     "#BCC0C4",
     "#1C2B33",
     "#65676B",
@@ -14,13 +14,13 @@
   "foregroundNeutralSecondary": "#65676B",
   "foregroundNeutralTertiary": "#BCC0C4",
   "background": "#FFFFFF",
-  "backgroundLight": "#F0F2F5",
+  "backgroundLight": "#EDF1F7",
   "backgroundNeutral": "#DADDE1",
-  "tableAccent": "#0866FF",
-  "good": "#0866FF",
+  "tableAccent": "#1877F2",
+  "good": "#1877F2",
   "neutral": "#65676B",
   "bad": "#E41E3F",
-  "maximum": "#0866FF",
+  "maximum": "#1877F2",
   "center": "#DADDE1",
   "minimum": "#FFFFFF",
   "textClasses": {
@@ -57,10 +57,10 @@
         ],
         "border": [
           {
-            "radius": 8,
+            "radius": 16,
             "color": {
               "solid": {
-                "color": "#DADDE1"
+                "color": "#E1E7F0"
               }
             },
             "show": true
@@ -79,7 +79,19 @@
         ],
         "dropShadow": [
           {
-            "show": false
+            "show": true,
+            "position": "Outer",
+            "color": {
+              "solid": {
+                "color": "#10295A"
+              }
+            },
+            "shadowSpread": 0,
+            "transparency": 92,
+            "preset": "Custom",
+            "shadowBlur": 18,
+            "angle": 90,
+            "shadowDistance": 6
           }
         ]
       }
@@ -91,9 +103,46 @@
             "transparency": 0,
             "color": {
               "solid": {
-                "color": "#F0F2F5"
+                "color": "#EDF1F7"
               }
             }
+          }
+        ],
+        "outspace": [
+          {
+            "transparency": 0,
+            "color": {
+              "solid": {
+                "color": "#EDF1F7"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": false
           }
         ]
       }

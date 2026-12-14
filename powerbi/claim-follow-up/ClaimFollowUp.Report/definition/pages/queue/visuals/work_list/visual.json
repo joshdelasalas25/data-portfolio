@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_claims"
+                      "Entity": "Claims"
                     }
                   },
-                  "Property": "claim_no"
+                  "Property": "Claim Number"
                 }
               },
-              "queryRef": "fct_claims.claim_no",
-              "nativeQueryRef": "claim_no",
+              "queryRef": "Claims.Claim Number",
+              "nativeQueryRef": "Claim Number",
               "displayName": "Claim #"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_payer"
+                      "Entity": "Payer"
                     }
                   },
-                  "Property": "carrier_name"
+                  "Property": "Payer"
                 }
               },
-              "queryRef": "dim_payer.carrier_name",
-              "nativeQueryRef": "carrier_name",
+              "queryRef": "Payer.Payer",
+              "nativeQueryRef": "Payer",
               "displayName": "Payer"
             },
             {
@@ -50,14 +50,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_furc"
+                      "Entity": "Follow-up Reason"
                     }
                   },
-                  "Property": "furc_desc"
+                  "Property": "Reason"
                 }
               },
-              "queryRef": "dim_furc.furc_desc",
-              "nativeQueryRef": "furc_desc",
+              "queryRef": "Follow-up Reason.Reason",
+              "nativeQueryRef": "Reason",
               "displayName": "Reason"
             },
             {
@@ -65,14 +65,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_claims"
+                      "Entity": "Claims"
                     }
                   },
-                  "Property": "work_flag"
+                  "Property": "Work Flag"
                 }
               },
-              "queryRef": "fct_claims.work_flag",
-              "nativeQueryRef": "work_flag",
+              "queryRef": "Claims.Work Flag",
+              "nativeQueryRef": "Work Flag",
               "displayName": "Action needed"
             },
             {
@@ -80,14 +80,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_claims"
+                      "Entity": "Claims"
                     }
                   },
-                  "Property": "days_since_bill"
+                  "Property": "Days Since Bill"
                 }
               },
-              "queryRef": "fct_claims.days_since_bill",
-              "nativeQueryRef": "days_since_bill",
+              "queryRef": "Claims.Days Since Bill",
+              "nativeQueryRef": "Days Since Bill",
               "displayName": "Days since billed"
             },
             {
@@ -95,14 +95,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_user"
+                      "Entity": "Staff"
                     }
                   },
-                  "Property": "user_name"
+                  "Property": "Name"
                 }
               },
-              "queryRef": "dim_user.user_name",
-              "nativeQueryRef": "user_name",
+              "queryRef": "Staff.Name",
+              "nativeQueryRef": "Name",
               "displayName": "Last worked by"
             },
             {
@@ -165,7 +165,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C5CDD8'"
+                      "Value": "'#1E5A5E'"
                     }
                   }
                 }
@@ -176,7 +176,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
                 }
@@ -187,7 +187,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -210,7 +210,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -239,7 +239,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -250,7 +250,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -261,7 +261,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -272,7 +272,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -288,16 +288,6 @@
           }
         },
         {
-          "selector": {
-            "metadata": "fct_claims.work_flag",
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ]
-          },
           "properties": {
             "fontColor": {
               "solid": {
@@ -315,19 +305,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "fct_claims.work_flag",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "Claims.Work Flag"
+          }
+        },
+        {
           "properties": {
             "backColor": {
               "solid": {
@@ -345,19 +335,19 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
-            "metadata": "fct_claims.days_since_bill",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
-          },
+            ],
+            "metadata": "Claims.Work Flag"
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -375,6 +365,16 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Claims.Days Since Bill"
           }
         }
       ],
@@ -407,7 +407,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7ED'"
+                      "Value": "'#164A50'"
                     }
                   }
                 }
@@ -418,7 +418,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EDF0F4'"
+                      "Value": "'#123E44'"
                     }
                   }
                 }
@@ -442,7 +442,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0B2E34'"
                     }
                   }
                 }
@@ -481,7 +481,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C97A8'"
+                      "Value": "'#2DD4BF'"
                     }
                   }
                 }
@@ -492,7 +492,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }
@@ -510,9 +510,6 @@
       ],
       "columnFormatting": [
         {
-          "selector": {
-            "metadata": "fct_claims.claim_no"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -542,12 +539,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Claims.Claim Number"
           }
         },
         {
-          "selector": {
-            "metadata": "dim_payer.carrier_name"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -577,12 +574,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Payer.Payer"
           }
         },
         {
-          "selector": {
-            "metadata": "dim_furc.furc_desc"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -612,12 +609,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Follow-up Reason.Reason"
           }
         },
         {
-          "selector": {
-            "metadata": "fct_claims.work_flag"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -647,12 +644,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Claims.Work Flag"
           }
         },
         {
-          "selector": {
-            "metadata": "fct_claims.days_since_bill"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -682,12 +679,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Claims.Days Since Bill"
           }
         },
         {
-          "selector": {
-            "metadata": "dim_user.user_name"
-          },
           "properties": {
             "styleHeader": {
               "expr": {
@@ -717,25 +714,22 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Staff.Name"
           }
         },
         {
-          "selector": {
-            "metadata": "_Measures.Balance to Work"
-          },
           "properties": {
             "dataBars": {
-              "hideText": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
-                  }
-                }
-              },
-              "reverseDirection": {
-                "expr": {
-                  "Literal": {
-                    "Value": "false"
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#1E6F6A'"
+                      }
+                    }
                   }
                 }
               },
@@ -744,18 +738,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#D3E2F8'"
-                      }
-                    }
-                  }
-                }
-              },
-              "positiveColor": {
-                "solid": {
-                  "color": {
-                    "expr": {
-                      "Literal": {
-                        "Value": "'#D3E2F8'"
+                        "Value": "'#1E6F6A'"
                       }
                     }
                   }
@@ -766,9 +749,23 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#FFFFFF'"
+                        "Value": "'#0B2E34'"
                       }
                     }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
                   }
                 }
               }
@@ -801,6 +798,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Balance to Work"
           }
         }
       ],
@@ -816,7 +816,7 @@
             }
           },
           "selector": {
-            "metadata": "fct_claims.claim_no"
+            "metadata": "Claims.Claim Number"
           }
         },
         {
@@ -830,7 +830,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_payer.carrier_name"
+            "metadata": "Payer.Payer"
           }
         },
         {
@@ -844,7 +844,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_furc.furc_desc"
+            "metadata": "Follow-up Reason.Reason"
           }
         },
         {
@@ -858,7 +858,7 @@
             }
           },
           "selector": {
-            "metadata": "fct_claims.work_flag"
+            "metadata": "Claims.Work Flag"
           }
         },
         {
@@ -872,7 +872,7 @@
             }
           },
           "selector": {
-            "metadata": "fct_claims.days_since_bill"
+            "metadata": "Claims.Days Since Bill"
           }
         },
         {
@@ -886,7 +886,7 @@
             }
           },
           "selector": {
-            "metadata": "dim_user.user_name"
+            "metadata": "Staff.Name"
           }
         },
         {
@@ -961,7 +961,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
                     }
                   }
                 }

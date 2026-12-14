@@ -1,53 +1,53 @@
 relationship fct_claims__plan_code
-	fromColumn: fct_claims.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: Claims.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_claims__svc_cntr_code
-	fromColumn: fct_claims.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: Claims.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_claims__furc_code
-	fromColumn: fct_claims.furc_code
-	toColumn: dim_furc.furc_code
+	fromColumn: Claims.furc_code
+	toColumn: 'Follow-up Reason'.furc_code
 
 relationship fct_claims__last_user_key
-	fromColumn: fct_claims.last_user_key
-	toColumn: dim_user.user_key
+	fromColumn: Claims.last_user_key
+	toColumn: Staff.user_key
 
 relationship fct_claim_activity__user_key
-	fromColumn: fct_claim_activity.user_key
-	toColumn: dim_user.user_key
+	fromColumn: 'Claim Activity'.user_key
+	toColumn: Staff.user_key
 
 relationship fct_claim_activity__act_date
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_claim_activity.act_date
-	toColumn: dim_date.date_key
+	fromColumn: 'Claim Activity'.act_date
+	toColumn: Date.Date
 
 relationship fct_claim_activity__plan_code
-	fromColumn: fct_claim_activity.plan_code
-	toColumn: dim_payer.plan_code
+	fromColumn: 'Claim Activity'.plan_code
+	toColumn: Payer.plan_code
 
 relationship fct_claim_activity__svc_cntr_code
-	fromColumn: fct_claim_activity.svc_cntr_code
-	toColumn: dim_service_center.svc_cntr_code
+	fromColumn: 'Claim Activity'.svc_cntr_code
+	toColumn: 'Service Center'.svc_cntr_code
 
 relationship fct_claim_activity__furc_code
-	fromColumn: fct_claim_activity.furc_code
-	toColumn: dim_furc.furc_code
+	fromColumn: 'Claim Activity'.furc_code
+	toColumn: 'Follow-up Reason'.furc_code
 
 relationship dim_service_center__practice_code
-	fromColumn: dim_service_center.practice_code
-	toColumn: dim_practice.practice_code
+	fromColumn: 'Service Center'.practice_code
+	toColumn: Practice.practice_code
 
 relationship fct_guarantor_accounts__practice_name
-	fromColumn: fct_guarantor_accounts.practice_name
-	toColumn: dim_practice.practice_name
+	fromColumn: 'Collection Accounts'.practice_name
+	toColumn: Practice.Practice
 
 relationship fct_guarantor_accounts__agent_key
-	fromColumn: fct_guarantor_accounts.agent_key
-	toColumn: dim_user.user_key
+	fromColumn: 'Collection Accounts'.agent_key
+	toColumn: Staff.user_key
 
 relationship fct_guarantor_activity__account_no
-	fromColumn: fct_guarantor_activity.account_no
-	toColumn: fct_guarantor_accounts.account_no
+	fromColumn: 'Collection Activity'.account_no
+	toColumn: 'Collection Accounts'.'Account Number'
 

@@ -4,8 +4,8 @@
   "position": {
     "x": 1130,
     "y": 4,
-    "z": 50,
-    "height": 56,
+    "z": 310,
+    "height": 60,
     "width": 140,
     "tabOrder": 50
   },
@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_furc"
+                      "Entity": "Follow-up Reason"
                     }
                   },
-                  "Property": "furc_group"
+                  "Property": "Reason Group"
                 }
               },
-              "queryRef": "dim_furc.furc_group",
-              "nativeQueryRef": "furc_group"
+              "queryRef": "Follow-up Reason.Reason Group",
+              "nativeQueryRef": "Reason Group",
+              "active": true
             }
           ]
         }
@@ -75,16 +76,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#AEB9CA'"
+                      "Value": "'#8FB7B5'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             },
@@ -108,30 +102,23 @@
       "items": [
         {
           "properties": {
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2430'"
+                      "Value": "'#E6FFFB'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F3A40'"
                     }
                   }
                 }

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "card_4",
   "position": {
-    "x": 852,
-    "y": 76,
+    "x": 924,
+    "y": 14,
     "z": 14,
-    "width": 198,
+    "width": 165,
     "height": 102,
     "tabOrder": 14
   },
@@ -92,7 +92,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B7585'"
+                      "Value": "'#55727A'"
                     }
                   }
                 }

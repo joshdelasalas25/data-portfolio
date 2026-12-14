@@ -1,11 +1,11 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CallCenterPipeline"
+  },
   "config": {
     "version": "2.0",
     "logicalId": "bc1e2194-b3c7-6bda-7063-4df16bf60e9b"
-  },
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
-  "metadata": {
-    "displayName": "CallCenterPipeline",
-    "type": "Report"
   }
 }
