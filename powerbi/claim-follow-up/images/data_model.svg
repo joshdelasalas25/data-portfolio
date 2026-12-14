@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="650" fill="#0B2E34"/>
+<g transform="translate(0,-100)">
+<rect x="380" y="130" width="440" height="270" rx="10" fill="#123F47" stroke="#4E7D83" stroke-width="1.5"/>
+<text x="400" y="158" font-size="15" font-weight="600" fill="#A7CFCF">Lines to this box join both tables</text>
+<g stroke="#8FB8BC" stroke-width="2" fill="none">
+<line x1="280" y1="170" x2="380" y2="170"/>
+<line x1="280" y1="255" x2="380" y2="255"/>
+<line x1="280" y1="342" x2="400" y2="342"/>
+<line x1="960" y1="200" x2="820" y2="200"/>
+<line x1="520" y1="450" x2="520" y2="400"/>
+<line x1="620" y1="480" x2="680" y2="480"/>
+<line x1="1050" y1="450" x2="1050" y2="230"/>
+<line x1="960" y1="480" x2="900" y2="480"/>
+<line x1="790" y1="522" x2="790" y2="580"/>
+</g>
+<g fill="#8FB8BC" font-size="15" font-weight="600">
+<text x="296" y="185" text-anchor="middle">1</text>
+<text x="364" y="165" text-anchor="middle">*</text>
+<text x="296" y="270" text-anchor="middle">1</text>
+<text x="364" y="250" text-anchor="middle">*</text>
+<text x="296" y="357" text-anchor="middle">1</text>
+<text x="384" y="337" text-anchor="middle">*</text>
+<text x="944" y="195" text-anchor="middle">1</text>
+<text x="836" y="215" text-anchor="middle">*</text>
+<text x="530" y="439" text-anchor="middle">1</text>
+<text x="510" y="421" text-anchor="middle">*</text>
+<text x="636" y="495" text-anchor="middle">1</text>
+<text x="664" y="475" text-anchor="middle">*</text>
+<text x="1060" y="439" text-anchor="middle">1</text>
+<text x="1040" y="251" text-anchor="middle">*</text>
+<text x="944" y="475" text-anchor="middle">1</text>
+<text x="916" y="495" text-anchor="middle">*</text>
+<text x="780" y="543" text-anchor="middle">1</text>
+<text x="800" y="569" text-anchor="middle">*</text>
+</g>
+<rect x="400" y="172" width="400" height="84" rx="8" fill="#2DD4BF"/>
+<text x="418" y="200" font-size="18" font-weight="700" fill="#0B2E34">Claims</text>
+<text x="418" y="222" font-size="15" fill="#0B2E34">One row per queued claim</text>
+<text x="418" y="242" font-size="15" fill="#0B2E34">Snapshot at export, no date link</text>
+<rect x="400" y="300" width="400" height="84" rx="8" fill="#2DD4BF"/>
+<text x="418" y="328" font-size="18" font-weight="700" fill="#0B2E34">Claim Activity</text>
+<text x="418" y="350" font-size="15" fill="#0B2E34">One row per biller action</text>
+<text x="418" y="370" font-size="15" fill="#0B2E34">Date: action date</text>
+<rect x="60" y="140" width="220" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="170.0" y="176.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Payer</text>
+<rect x="60" y="225" width="220" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="170.0" y="261.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Follow-up Reason</text>
+<rect x="60" y="312" width="220" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="170.0" y="348.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Date</text>
+<rect x="960" y="170" width="180" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="1050.0" y="206.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Service Center</text>
+<rect x="420" y="450" width="200" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="520.0" y="486.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Staff</text>
+<rect x="960" y="450" width="180" height="60" rx="8" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="1050.0" y="486.0" text-anchor="middle" font-size="18" font-weight="700" fill="#E6FFFB">Practice</text>
+<rect x="680" y="438" width="220" height="84" rx="8" fill="#2DD4BF"/>
+<text x="698" y="466" font-size="18" font-weight="700" fill="#0B2E34">Collection Accounts</text>
+<text x="698" y="488" font-size="15" fill="#0B2E34">One row per</text>
+<text x="698" y="508" font-size="15" fill="#0B2E34">patient account</text>
+<rect x="680" y="580" width="220" height="84" rx="8" fill="#2DD4BF"/>
+<text x="698" y="608" font-size="18" font-weight="700" fill="#0B2E34">Collection Activity</text>
+<text x="698" y="630" font-size="15" fill="#0B2E34">One row per</text>
+<text x="698" y="650" font-size="15" fill="#0B2E34">collector activity</text>
+<rect x="60" y="640" width="22" height="16" rx="3" fill="#2DD4BF"/>
+<text x="92" y="653" font-size="15" fill="#A7CFCF">Fact table</text>
+<rect x="60" y="670" width="22" height="16" rx="3" fill="#0B2E34" stroke="#4E7D83" stroke-width="2"/>
+<text x="92" y="683" font-size="15" fill="#A7CFCF">Dimension</text>
+<text x="210" y="653" font-size="15" fill="#A7CFCF">1 to * : one to many</text>
+<text x="210" y="683" font-size="15" fill="#A7CFCF">Staff is the biller on claims and the collector on accounts</text>
+</g>
+</svg>
