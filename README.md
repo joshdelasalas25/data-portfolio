@@ -1,6 +1,6 @@
 # Data portfolio
 
-Eleven case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, three in Python and four in Power BI. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
+Eleven case studies that rebuild analytics work I did in production, on synthetic data: four in SQL, four in Power BI and three in Python. Each link opens a short write-up covering the problem, what I built, what it found, and how to run it.
 
 ## SQL (T-SQL on Microsoft SQL Server)
 
@@ -20,20 +20,6 @@ More SQL:
 
 - **[Call center agent KPIs](sql/call-center-agent-kpis):** one agent scorecard and a cold call pipeline (dial, pickup, conversation, open, meeting, won) from dialer, phone system, CRM and QA exports. The top dialer ranks 20th of 22 on closed revenue per hour, and leads called within 5 minutes answer twice as often, yet only 4% of inbound leads got that call.
 
-## Python (pandas, scikit-learn)
-
-1. **[Cash forecast and denial risk](python/revenue-cycle-forecast)**
-   - **Problem:** overlapping daily billing exports, loaded with a key that counted $43,475 of charges twice, plus a need to forecast cash and rank claims by denial risk.
-   - **Found:** every transaction kept once and every balance tied to the billing system. Next month's cash forecast within 4.7% in backtests, against 7.4% for a 3-month average. The riskiest 10% of claims were denied 2.2x as often as average.
-
-2. **[Checkout tracking audit](python/checkout-tracking-audit)**
-   - **Problem:** Meta Ads Manager, product analytics and billing each reported a different number of sales.
-   - **Found:** Ads Manager reported 2,465 purchases and billing confirms 910. 70 double-fired checkout events explain the analytics gap. The ad set Ads Manager put at $85 per purchase costs $344 per real sale.
-
-3. **[Lead list cleanup and response analysis](python/lead-list-cleanup)**
-   - **Problem:** four overlapping lead lists, with customers and unsubscribes mixed in, had to become one send list, and the team wanted to know what got replies.
-   - **Found:** 7,709 rows were 5,200 people, and 489 of them must not be emailed. The problem-first script got 19.9% positive replies, against 10.0% for the credentials-first script.
-
 ## Power BI
 
 1. **[Revenue cycle executive dashboard](powerbi/revenue-cycle)**
@@ -51,6 +37,20 @@ More SQL:
 4. **[Cold call pipeline dashboard](powerbi/call-center-agent-kpis)**
    - **Problem:** the manager of an outbound calling floor needed to see where cold call leads drop out between the first dial and a won deal, which lead sources pay off, and which agent is weak at which step.
    - **Found:** the biggest drop is the pitch: only 37% of leads who talk are open to more. Referral leads end in a deal 6.2% of the time, purchased list leads 1.4%. The agent who books the most meetings wins 11% of them against 38% for the floor. Every total and rate matches the SQL pipeline.
+
+## Python (pandas, scikit-learn)
+
+1. **[Cash forecast and denial risk](python/revenue-cycle-forecast)**
+   - **Problem:** overlapping daily billing exports, loaded with a key that counted $43,475 of charges twice, plus a need to forecast cash and rank claims by denial risk.
+   - **Found:** every transaction kept once and every balance tied to the billing system. Next month's cash forecast within 4.7% in backtests, against 7.4% for a 3-month average. The riskiest 10% of claims were denied 2.2x as often as average.
+
+2. **[Checkout tracking audit](python/checkout-tracking-audit)**
+   - **Problem:** Meta Ads Manager, product analytics and billing each reported a different number of sales.
+   - **Found:** Ads Manager reported 2,465 purchases and billing confirms 910. 70 double-fired checkout events explain the analytics gap. The ad set Ads Manager put at $85 per purchase costs $344 per real sale.
+
+3. **[Lead list cleanup and response analysis](python/lead-list-cleanup)**
+   - **Problem:** four overlapping lead lists, with customers and unsubscribes mixed in, had to become one send list, and the team wanted to know what got replies.
+   - **Found:** 7,709 rows were 5,200 people, and 489 of them must not be emailed. The problem-first script got 19.9% positive replies, against 10.0% for the credentials-first script.
 
 ## How the SQL and Python projects are built
 
